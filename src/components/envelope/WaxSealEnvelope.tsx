@@ -38,11 +38,11 @@ export function WaxSealEnvelope({
       setStage("opening");
       window.setTimeout(() => {
         setStage("emerging");
-      }, 460);
+      }, 360);
       window.setTimeout(() => {
         setStage("done");
         onComplete(playMusic);
-      }, 1350);
+      }, 1020);
     },
     [onComplete, prefersReduced, stage]
   );
@@ -64,7 +64,7 @@ export function WaxSealEnvelope({
           aria-modal="true"
           aria-label="Mở phong bì thiệp mời cưới"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: prefersReduced ? 0.15 : 0.55, ease: [0.22, 1, 0.36, 1] } }}
+          exit={{ opacity: 0, transition: { duration: prefersReduced ? 0.12 : 0.36, ease: [0.22, 1, 0.36, 1] } }}
           className="fixed inset-0 z-50 min-h-[100dvh] bg-[var(--bg-surface)] paper-grain flex flex-col items-center justify-between px-5 py-6 sm:py-10 overflow-y-auto"
         >
           {/* Top quiet editorial header + instant Skip */}

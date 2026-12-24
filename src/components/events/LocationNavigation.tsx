@@ -53,8 +53,12 @@ export function LocationNavigation({ wedding }: LocationNavigationProps) {
 
         <div
           className={`grid grid-cols-1 ${
-            enabledEvents.length > 1 ? "lg:grid-cols-2" : "max-w-2xl mx-auto"
-          } gap-6 sm:gap-8`}
+            enabledEvents.length === 2
+              ? "lg:grid-cols-2"
+              : enabledEvents.length >= 3
+                ? "md:grid-cols-2 lg:grid-cols-3"
+                : "max-w-2xl mx-auto"
+          } gap-6`}
         >
           {enabledEvents.map((ev) => {
             const isMapActive = Boolean(loadedMaps[ev.id]);

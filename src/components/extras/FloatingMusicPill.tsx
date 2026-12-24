@@ -24,7 +24,7 @@ export function FloatingMusicPill({
         onClick={onToggle}
         aria-label={playing ? `Tạm dừng nhạc: ${title}` : `Phát nhạc nền: ${title}`}
         aria-pressed={playing}
-        className="group inline-flex items-center gap-2.5 h-11 pl-1.5 pr-4 rounded-full bg-[var(--bg-elevated)]/94 backdrop-blur-md border border-[var(--border-hairline)] shadow-[var(--shadow-floating-pill)] hover:border-[var(--accent-brass-foil)] transition-all cursor-pointer max-w-[230px]"
+        className="group inline-flex items-center gap-2 sm:gap-2.5 h-11 pl-1.5 pr-3 sm:pr-4 rounded-full bg-[var(--bg-elevated)]/95 backdrop-blur-md border border-[var(--border-hairline)] shadow-[var(--shadow-floating-pill)] hover:border-[var(--accent-brass-foil)] transition-all cursor-pointer max-w-[230px]"
       >
         <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[var(--accent-wax)] text-[var(--ink-inverse)] shrink-0">
           {error ? (
@@ -65,9 +65,6 @@ export function FloatingMusicPill({
           <span className="block text-[10px] text-[var(--ink-muted)] truncate leading-tight">
             {playing ? artist : "Chạm để bật nhạc"}
           </span>
-        </span>
-        <span className="text-[11px] font-medium text-[var(--ink-primary)] sm:hidden">
-          {playing ? "Đang phát" : "Nhạc nền"}
         </span>
       </button>
     </div>

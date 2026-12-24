@@ -13,7 +13,7 @@ import { generateEventIcs } from "@/lib/utils/ics";
 describe("Sanitization, PII Protection, Countdown & Calendar Utilities", () => {
   it("strips XSS and unsafe markup from ?guest= query parameters", () => {
     expect(sanitizeGuestQueryParam("<script>alert(1)</script>Anh Nam")).toBe(
-      "alert(1)Anh Nam"
+      "Anh Nam"
     );
     expect(sanitizeGuestQueryParam("  Gia đình   Chị Lan & Anh Hùng  ")).toBe(
       "Gia đình Chị Lan & Anh Hùng"

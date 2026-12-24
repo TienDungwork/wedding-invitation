@@ -44,8 +44,8 @@ export function EditorialHero({
       ref={sectionRef}
       className="relative w-full bg-[var(--bg-canvas)] overflow-hidden"
     >
-      {/* MOBILE & TABLET (< 1024px): Full-bleed Vogue Magazine Cover */}
-      <div className="lg:hidden relative min-h-[92dvh] w-full flex flex-col justify-between">
+      {/* MOBILE & TABLET (< 1024px): Full-bleed 100dvh Vogue Magazine Cover */}
+      <div className="lg:hidden relative min-h-[100dvh] w-full flex flex-col justify-between">
         <div className="absolute inset-0 overflow-hidden">
           <Image
             src={wedding.hero.coverImage.src}
@@ -54,80 +54,80 @@ export function EditorialHero({
             priority
             sizes="100vw"
             className="object-cover"
-            style={{ objectPosition: wedding.hero.coverImage.focalPoint }}
+            style={{ objectPosition: "50% 20%" }}
           />
           <div
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(180deg, rgba(23,20,18,0.44) 0%, rgba(23,20,18,0.12) 40%, rgba(23,20,18,0.78) 100%)",
+                "linear-gradient(180deg, rgba(23,20,18,0.46) 0%, rgba(23,20,18,0.04) 24%, rgba(23,20,18,0.06) 46%, rgba(23,20,18,0.82) 76%, rgba(23,20,18,0.94) 100%)",
             }}
             aria-hidden="true"
           />
         </div>
 
-        {/* Masthead top bar */}
+        {/* Masthead top bar — keeps couple faces completely clear in upper-middle band */}
         <motion.div
           {...stagger(0.1)}
           className="relative z-10 pt-20 px-5 text-center"
         >
-          <p className="text-[11px] font-medium tracking-[0.24em] uppercase text-[#FAF7F2]/90">
+          <p className="text-[11px] font-medium tracking-[0.24em] uppercase text-[#FAF7F2]/95 drop-shadow-[0_1px_4px_rgba(0,0,0,0.4)]">
             {wedding.hero.issueLabel}
           </p>
           {guestName ? (
-            <p className="mt-2 inline-block px-3.5 py-1 rounded-full bg-[#171412]/45 backdrop-blur-sm border border-[#C5A46D]/45 text-xs text-[#FAF7F2]">
+            <p className="mt-2 inline-block px-3.5 py-1 rounded-full bg-[#171412]/55 backdrop-blur-sm border border-[#C5A46D]/50 text-xs text-[#FAF7F2]">
               {wedding.invitation.salutationPrefix} {guestName}
             </p>
           ) : null}
         </motion.div>
 
-        {/* Bottom Editorial Masthead Typography */}
-        <div className="relative z-10 px-6 pb-12 pt-16 text-center text-[#FAF7F2]">
+        {/* Lower-Third Editorial Masthead Typography */}
+        <div className="relative z-10 px-6 pb-16 pt-28 text-center text-[#FAF7F2]">
           <motion.p
             {...stagger(0.2)}
-            className="text-xs font-medium tracking-[0.22em] uppercase text-[#E9D8B8] tabular-nums"
+            className="text-xs font-medium tracking-[0.24em] uppercase text-[#EFE0C2] tabular-nums"
           >
             {wedding.couple.weddingDateDisplay} · {wedding.couple.weddingLocationShort}
           </motion.p>
 
           <motion.h1
             {...stagger(0.32)}
-            className="font-display font-normal leading-[1.18] mt-3 tracking-[0.02em]"
-            style={{ fontSize: "clamp(2.65rem, 11vw, 4rem)" }}
+            className="font-display font-normal leading-[1.18] mt-2.5 tracking-[0.02em] drop-shadow-[0_2px_10px_rgba(0,0,0,0.35)] flex flex-wrap items-baseline justify-center gap-x-2.5"
+            style={{ fontSize: "clamp(2.2rem, 9.2vw, 3.35rem)" }}
           >
-            <span className="block">{wedding.couple.partnerA.shortName}</span>
-            <span className="block font-display italic text-2xl sm:text-3xl text-[#E2C999] my-0.5">
+            <span className="whitespace-nowrap">{wedding.couple.partnerA.shortName}</span>
+            <span className="font-display italic text-2xl sm:text-3xl text-[#E5CCA0]">
               &amp;
             </span>
-            <span className="block">{wedding.couple.partnerB.shortName}</span>
+            <span className="whitespace-nowrap">{wedding.couple.partnerB.shortName}</span>
           </motion.h1>
 
           <motion.div
             {...stagger(0.42)}
-            className="w-12 h-px bg-[#C5A46D]/80 mx-auto my-5"
+            className="w-12 h-px bg-[#C5A46D]/85 mx-auto my-4"
             aria-hidden="true"
           />
 
           <motion.blockquote
             {...stagger(0.48)}
-            className="font-editorial italic text-[15px] leading-[1.7] text-[#FAF7F2]/92 max-w-sm mx-auto"
+            className="font-editorial italic text-[14.5px] leading-[1.7] text-[#FAF7F2]/92 max-w-xs mx-auto"
           >
             “{wedding.hero.openingQuote}”
           </motion.blockquote>
 
           <motion.div
             {...stagger(0.58)}
-            className="mt-7 flex items-center justify-center gap-3"
+            className="mt-6 flex items-center justify-center gap-3"
           >
             <a
               href="#rsvp"
-              className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-[4px] bg-[#FAF7F2] text-[#1F1A17] text-xs font-medium tracking-[0.14em] uppercase hover:bg-[#F3EDE2] transition-colors"
+              className="inline-flex items-center justify-center min-h-[44px] px-6 rounded-[4px] bg-[#FAF7F2] text-[#1F1A17] text-xs font-medium tracking-[0.14em] uppercase hover:bg-[#F3EDE2] transition-colors shadow-sm"
             >
               Xác Nhận Tham Dự
             </a>
             <a
               href="#gallery"
-              className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-[4px] border border-[#FAF7F2]/65 text-[#FAF7F2] text-xs font-medium tracking-[0.14em] uppercase hover:bg-[#FAF7F2]/12 transition-colors"
+              className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-[4px] border border-[#FAF7F2]/75 bg-[#171412]/30 backdrop-blur-xs text-[#FAF7F2] text-xs font-medium tracking-[0.14em] uppercase hover:bg-[#FAF7F2]/15 transition-colors"
             >
               Xem Album
             </a>
@@ -137,10 +137,10 @@ export function EditorialHero({
             {...stagger(0.66)}
             href="#invitation"
             aria-label={wedding.hero.scrollPrompt}
-            className="mt-7 inline-flex flex-col items-center gap-1 text-[11px] tracking-[0.18em] uppercase text-[#FAF7F2]/80"
+            className="mt-6 inline-flex flex-col items-center gap-1 text-[11px] tracking-[0.18em] uppercase text-[#FAF7F2]/90"
           >
             <span>{wedding.hero.scrollPrompt}</span>
-            <ChevronDown className="w-4 h-4 animate-bounce" strokeWidth={1.5} />
+            <ChevronDown className="w-4 h-4 animate-bounce" strokeWidth={1.6} />
           </motion.a>
         </div>
       </div>

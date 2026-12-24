@@ -41,7 +41,7 @@ export function GalleryModeSwitcher({
       <div
         role="tablist"
         aria-label="Chế độ hiển thị album ảnh"
-        className="flex items-center gap-1 p-1.5 rounded-full bg-[var(--bg-surface)] border border-[var(--border-hairline)] overflow-x-auto no-scrollbar max-w-full"
+        className="flex flex-wrap items-center justify-center gap-1 p-1.5 rounded-[14px] sm:rounded-full bg-[var(--bg-elevated)] border border-[var(--border-hairline)] shadow-xs max-w-full"
       >
         {MODES.map((item) => {
           const Icon = item.icon;

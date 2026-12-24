@@ -164,7 +164,7 @@ export function FullscreenLightbox({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: prefersReduced ? 0.1 : 0.25 }}
-          className="fixed inset-0 z-[70] h-[100dvh] bg-[#12100E]/96 text-[#FAF7F2] flex flex-col justify-between select-none"
+          className="fixed inset-0 z-[70] h-[100dvh] bg-[#110F0D] text-[#FAF7F2] flex flex-col justify-between select-none"
         >
           {/* Top Bar */}
           <div className="flex items-center justify-between px-4 sm:px-6 pt-[calc(0.75rem+env(safe-area-inset-top))] pb-3 border-b border-white/10">
@@ -227,7 +227,7 @@ export function FullscreenLightbox({
 
           {/* Center Photo Stage */}
           <div
-            className="relative flex-1 flex items-center justify-center overflow-hidden px-4 sm:px-16 py-4"
+            className="relative flex-1 min-h-0 w-full overflow-hidden"
             onTouchStart={handleTouchStart}
             onTouchMove={handleTouchMove}
             onTouchEnd={handleTouchEnd}
@@ -236,7 +236,7 @@ export function FullscreenLightbox({
               type="button"
               onClick={goPrev}
               aria-label="Ảnh trước"
-              className="hidden sm:inline-flex items-center justify-center w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 absolute left-5 z-20 cursor-pointer transition-colors"
+              className="hidden sm:inline-flex items-center justify-center w-12 h-12 rounded-full bg-white/12 hover:bg-white/24 border border-white/20 absolute left-5 top-1/2 -translate-y-1/2 z-20 cursor-pointer transition-colors"
             >
               <ChevronLeft className="w-6 h-6" strokeWidth={1.5} />
             </button>
@@ -246,7 +246,7 @@ export function FullscreenLightbox({
               initial={prefersReduced ? { opacity: 1 } : { opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.25 }}
-              className="relative w-full h-full max-w-5xl flex items-center justify-center"
+              className="absolute inset-4 sm:inset-x-24 sm:inset-y-6 flex items-center justify-center"
             >
               <div
                 className="relative w-full h-full transition-transform duration-200 ease-out"
@@ -269,7 +269,7 @@ export function FullscreenLightbox({
               type="button"
               onClick={goNext}
               aria-label="Ảnh tiếp theo"
-              className="hidden sm:inline-flex items-center justify-center w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 absolute right-5 z-20 cursor-pointer transition-colors"
+              className="hidden sm:inline-flex items-center justify-center w-12 h-12 rounded-full bg-white/12 hover:bg-white/24 border border-white/20 absolute right-5 top-1/2 -translate-y-1/2 z-20 cursor-pointer transition-colors"
             >
               <ChevronRight className="w-6 h-6" strokeWidth={1.5} />
             </button>

@@ -2,18 +2,20 @@ import crypto from "node:crypto";
 import { getPiiPepper } from "./secrets";
 
 const CONTROL_CHARS_RE = /[\u0000-\u001F\u007F-\u009F]/g;
+const SCRIPT_STYLE_BLOCK_RE = /<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi;
 const HTML_TAG_RE = /<[^>]*>/g;
 const UNSAFE_GUEST_CHARS_RE = /[^\p{L}\p{N}\s&.,'’\-()]/gu;
 
 /**
  * Sanitizes an untrusted `?guest=` query parameter for plain-text display.
- * Strips HTML tags, angle brackets, control characters, and unexpected symbols.
+ * Removes script/style blocks completely, then strips HTML tags, control chars, and unexpected symbols.
  */
 export function sanitizeGuestQueryParam(raw: unknown): string | null {
   if (typeof raw !== "string") return null;
   const cleaned = raw
     .replace(CONTROL_CHARS_RE, " ")
-    .replace(HTML_TAG_RE, "")
+    .replace(SCRIPT_STYLE_BLOCK_RE, " ")
+    .replace(HTML_TAG_RE, " ")
     .replace(UNSAFE_GUEST_CHARS_RE, "")
     .replace(/\s+/g, " ")
     .trim()
