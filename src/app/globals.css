@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="ivory-atelier"] {
+  --bg-canvas: #faf7f2;
+  --bg-surface: #f3ede2;
+  --bg-elevated: #fffdf9;
+  --bg-film: #171412;
+
+  --ink-primary: #1f1a17;
+  --ink-secondary: #4a403a;
+  --ink-muted: #6e6259;
+  --ink-inverse: #faf7f2;
+
+  --accent-wax: #6b1d2a;
+  --accent-wax-hover: #53141f;
+  --accent-brass-text: #7c5e2a;
+  --accent-brass-foil: #c5a46d;
+  --accent-film-amber: #d4a359;
+
+  --border-hairline: #ddd3c4;
+  --border-input: #8c7e72;
+  --focus-ring: #6b1d2a;
+
+  --state-success: #2d5a3d;
+  --state-success-bg: #eef4f0;
+  --state-warning: #7a4f0b;
+  --state-warning-bg: #faf3e6;
+  --state-error: #9b2226;
+  --state-error-bg: #fbefee;
+
+  --shadow-card: 0 1px 2px rgba(31, 26, 23, 0.04),
+    0 8px 24px -10px rgba(31, 26, 23, 0.09);
+  --shadow-envelope: 0 28px 64px -16px rgba(31, 26, 23, 0.24),
+    0 6px 16px rgba(31, 26, 23, 0.09);
+  --shadow-wax-seal: 0 8px 18px rgba(56, 12, 20, 0.4),
+    inset 0 2px 3px rgba(255, 232, 215, 0.24),
+    inset 0 -3px 6px rgba(36, 6, 11, 0.45);
+  --shadow-polaroid: 0 10px 26px -6px rgba(31, 26, 23, 0.15),
+    0 2px 6px rgba(31, 26, 23, 0.06);
+  --shadow-polaroid-hover: 0 22px 44px -10px rgba(31, 26, 23, 0.24),
+    0 6px 16px rgba(31, 26, 23, 0.08);
+  --shadow-floating-pill: 0 10px 30px -6px rgba(31, 26, 23, 0.18),
+    0 0 0 1px rgba(221, 211, 196, 0.85);
+}
+
+[data-theme="cinematic-memory"] {
+  --bg-canvas: #f5efe6;
+  --bg-surface: #eae0d2;
+  --bg-elevated: #fbf7f0;
+  --bg-film: #171412;
+
+  --ink-primary: #221b17;
+  --ink-secondary: #52453c;
+  --ink-muted: #6b5c51;
+  --ink-inverse: #f5efe6;
+
+  --accent-wax: #8c3b2b;
+  --accent-wax-hover: #702d20;
+  --accent-brass-text: #75542b;
+  --accent-brass-foil: #c49a62;
+  --accent-film-amber: #d4a359;
+
+  --border-hairline: #d6c9b8;
+  --border-input: #857467;
+  --focus-ring: #8c3b2b;
+}
+
+[data-theme="modern-romantic"] {
+  --bg-canvas: #fbf8f6;
+  --bg-surface: #f4ecea;
+  --bg-elevated: #ffffff;
+  --bg-film: #1b1719;
+
+  --ink-primary: #262022;
+  --ink-secondary: #564b4e;
+  --ink-muted: #6f6165;
+  --ink-inverse: #fbf8f6;
+
+  --accent-wax: #7a3b48;
+  --accent-wax-hover: #602d38;
+  --accent-brass-text: #3e5847;
+  --accent-brass-foil: #bfa28f;
+  --accent-film-amber: #d6b289;
+
+  --border-hairline: #e3d5d2;
+  --border-input: #8f7f83;
+  --focus-ring: #7a3b48;
+}
+
+@theme inline {
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-serif: var(--font-lora), Georgia, serif;
+  --font-sans: var(--font-be-vietnam), system-ui, -apple-system, sans-serif;
+  --font-script: var(--font-charm), cursive;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-be-vietnam), system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+  min-height: 100dvh;
+}
+
+.font-display {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+.font-editorial {
+  font-family: var(--font-lora), Georgia, serif;
+}
+
+.font-script {
+  font-family: var(--font-charm), Georgia, cursive;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Editorial paper grain overlay using delicate pure-CSS dot/fiber modulation (zero external raster assets) */
+.paper-grain {
+  background-image: radial-gradient(
+      rgba(31, 26, 23, 0.028) 1px,
+      transparent 0
+    ),
+    radial-gradient(rgba(197, 164, 109, 0.035) 1px, transparent 0);
+  background-size: 24px 24px, 36px 36px;
+  background-position: 0 0, 12px 12px;
+}
+
+/* Letterpress double border frame */
+.letterpress-frame {
+  position: relative;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-card);
+}
+
+.letterpress-frame::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid color-mix(in srgb, var(--accent-brass-foil) 48%, transparent);
+  pointer-events: none;
+}
+
+/* Smooth focus rings for WCAG 2.1 AA keyboard accessibility */
+*:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* Subtle equalizer bars for floating music pill (GPU transform scaleY only) */
+@keyframes eq-bar {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-eq-1 {
+  animation: eq-bar 0.9s ease-in-out infinite;
+  transform-origin: bottom;
+}
+.animate-eq-2 {
+  animation: eq-bar 0.72s ease-in-out 0.18s infinite;
+  transform-origin: bottom;
+}
+.animate-eq-3 {
+  animation: eq-bar 1.05s ease-in-out 0.34s infinite;
+  transform-origin: bottom;
+}
+
+/* 35mm Film Strip continuous subtle cinema drift */
+@keyframes film-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-film-drift {
+  animation: film-drift 42s linear infinite;
+}
+
+/* Envelope 3D perspective helpers */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* Scrollbar minimalism for horizontal strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-eq-1,
+  .animate-eq-2,
+  .animate-eq-3,
+  .animate-film-drift {
+    animation: none !important;
+  }
+}

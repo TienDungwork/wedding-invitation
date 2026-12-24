@@ -1,0 +1,153 @@
+"use client";
+
+import { MapPin } from "lucide-react";
+import Image from "next/image";
+import type { WeddingConfig } from "@/config/schema";
+import { EditorialReveal } from "@/components/ui/EditorialReveal";
+import { SectionHeader } from "@/components/ui/SectionHeader";
+
+interface LoveStoryProps {
+  wedding: WeddingConfig;
+}
+
+export function LoveStory({ wedding }: LoveStoryProps) {
+  const { story } = wedding;
+
+  return (
+    <section
+      id="story"
+      className="py-[72px] md:py-[112px] lg:py-[140px] px-5 bg-[var(--bg-canvas)]"
+    >
+      <div className="max-w-[1120px] mx-auto">
+        <EditorialReveal>
+          <SectionHeader
+            eyebrow={story.eyebrow}
+            heading={story.heading}
+            subtitle={story.subtitle}
+          />
+        </EditorialReveal>
+
+        {/* Editorial Timeline Container */}
+        <div className="relative mt-8 md:mt-14">
+          {/* Center architectural vertical hairline on desktop */}
+          <div
+            className="hidden md:block absolute left-1/2 top-4 bottom-4 w-px bg-[var(--border-hairline)] -translate-x-1/2"
+            aria-hidden="true"
+          />
+
+          <div className="space-y-16 md:space-y-24">
+            {story.milestones.map((milestone, index) => {
+              const isReversed = index % 2 === 1;
+              return (
+                <EditorialReveal
+                  key={milestone.id}
+                  delay={0.05}
+                  className="relative"
+                >
+                  {/* Desktop timeline node marker */}
+                  <div
+                    className="hidden md:flex absolute left-1/2 top-8 -translate-x-1/2 w-8 h-8 rounded-full bg-[var(--bg-canvas)] border border-[var(--accent-brass-foil)] items-center justify-center z-10"
+                    aria-hidden="true"
+                  >
+                    <span className="w-2 h-2 rounded-full bg-[var(--accent-wax)]" />
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-12 gap-7 md:gap-12 items-center">
+                    {/* Photo Column */}
+                    <div
+                      className={`md:col-span-6 ${
+                        isReversed ? "md:order-2 md:pl-10" : "md:order-1 md:pr-10"
+                      }`}
+                    >
+                      <div className="relative bg-[var(--bg-elevated)] p-2.5 sm:p-3 border border-[var(--border-hairline)] rounded-[3px] shadow-[var(--shadow-card)]">
+                        <div
+                          className="relative w-full overflow-hidden rounded-[2px] bg-[var(--bg-surface)]"
+                          style={{
+                            aspectRatio: `${milestone.image.width} / ${milestone.image.height}`,
+                            maxHeight: "480px",
+                          }}
+                        >
+                          <Image
+                            src={milestone.image.src}
+                            alt={milestone.image.alt}
+                            fill
+                            sizes="(min-width: 768px) 44vw, 92vw"
+                            className="object-cover transition-transform duration-700 ease-out hover:scale-[1.03]"
+                            style={{ objectPosition: milestone.image.focalPoint }}
+                          />
+                        </div>
+                        <div className="mt-2.5 px-1 flex items-center justify-between text-[11px] tracking-[0.16em] uppercase text-[var(--ink-muted)]">
+                          <span className="tabular-nums">
+                            CHƯƠNG {milestone.chapterNumber}
+                          </span>
+                          <span>{milestone.dateLabel}</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Narrative Column */}
+                    <div
+                      className={`md:col-span-6 ${
+                        isReversed
+                          ? "md:order-1 md:pr-10 md:text-right"
+                          : "md:order-2 md:pl-10 md:text-left"
+                      }`}
+                    >
+                      <div
+                        className={`flex items-center gap-3 ${
+                          isReversed ? "md:justify-end" : ""
+                        }`}
+                      >
+                        <span className="font-display italic text-3xl text-[var(--accent-brass-foil)] select-none">
+                          {milestone.chapterNumber}
+                        </span>
+                        <span className="text-xs font-medium tracking-[0.2em] uppercase text-[var(--accent-brass-text)]">
+                          {milestone.dateLabel}
+                        </span>
+                      </div>
+
+                      <h3
+                        className="font-display font-normal text-[var(--ink-primary)] mt-2.5 leading-[1.24]"
+                        style={{ fontSize: "clamp(1.65rem, 2.8vw, 2.35rem)" }}
+                      >
+                        {milestone.title}
+                      </h3>
+
+                      {milestone.subtitle ? (
+                        <p className="text-xs tracking-[0.18em] uppercase text-[var(--ink-muted)] mt-1">
+                          {milestone.subtitle}
+                        </p>
+                      ) : null}
+
+                      <div
+                        className={`w-10 h-px bg-[var(--accent-brass-foil)] my-5 ${
+                          isReversed ? "md:ml-auto" : ""
+                        }`}
+                        aria-hidden="true"
+                      />
+
+                      <p className="font-editorial text-[15px] sm:text-[17px] leading-[1.82] text-[var(--ink-secondary)]">
+                        {milestone.narrative}
+                      </p>
+
+                      {milestone.location ? (
+                        <p
+                          className={`mt-4 inline-flex items-center gap-1.5 text-xs text-[var(--ink-muted)] ${
+                            isReversed ? "md:justify-end" : ""
+                          }`}
+                        >
+                          <MapPin className="w-3.5 h-3.5 text-[var(--accent-wax)]" strokeWidth={1.6} />
+                          <span>{milestone.location}</span>
+                        </p>
+                      ) : null}
+                    </div>
+                  </div>
+                </EditorialReveal>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

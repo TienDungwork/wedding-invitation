@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js build & cache
+.next/
+out/
+build/
+
+# Local SQLite database & WAL artifacts
+data/*.sqlite
+data/*.sqlite-wal
+data/*.sqlite-shm
+data/*.db
+data/*.db-wal
+data/*.db-shm
+
+# Environment & local secrets
+.env
+.env.local
+.env.*.local
+.admin-secret
+.session-secret
+
+# QA screenshots / scratch
+qa-artifacts/
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store

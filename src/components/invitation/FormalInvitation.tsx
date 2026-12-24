@@ -1,0 +1,203 @@
+"use client";
+
+import { Calendar, Clock, MapPin } from "lucide-react";
+import type { WeddingConfig } from "@/config/schema";
+import { EditorialReveal } from "@/components/ui/EditorialReveal";
+import { SectionHeader } from "@/components/ui/SectionHeader";
+
+interface FormalInvitationProps {
+  wedding: WeddingConfig;
+  guestName: string | null;
+}
+
+export function FormalInvitation({
+  wedding,
+  guestName,
+}: FormalInvitationProps) {
+  const { invitation, couple } = wedding;
+  const enabledEvents = wedding.events.filter((e) => e.enabled);
+  const displayGuest = guestName || invitation.defaultGuestName;
+
+  return (
+    <section
+      id="invitation"
+      className="py-[72px] md:py-[112px] lg:py-[136px] px-5 bg-[var(--bg-surface)] paper-grain border-y border-[var(--border-hairline)]"
+    >
+      <div className="max-w-[920px] mx-auto">
+        <EditorialReveal>
+          <SectionHeader
+            eyebrow={invitation.eyebrow}
+            heading={invitation.heading}
+          />
+        </EditorialReveal>
+
+        {/* Authentic Double-Border Letterpress Invitation Card */}
+        <EditorialReveal delay={0.08}>
+          <div className="letterpress-frame px-6 py-10 sm:px-12 sm:py-14 md:px-16 md:py-16 text-center">
+            {/* Dual-Family Vietnamese Etiquette Header */}
+            {invitation.layoutMode === "dual-vietnamese" ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-10 pb-9 border-b border-[var(--border-hairline)]">
+                <div className="space-y-1.5">
+                  <p className="text-[11px] font-medium tracking-[0.22em] uppercase text-[var(--accent-brass-text)]">
+                    {invitation.groomFamily.sideLabel}
+                  </p>
+                  <p className="font-editorial text-base sm:text-[17px] font-medium text-[var(--ink-primary)]">
+                    {invitation.groomFamily.fatherName}
+                  </p>
+                  <p className="font-editorial text-base sm:text-[17px] font-medium text-[var(--ink-primary)]">
+                    {invitation.groomFamily.motherName}
+                  </p>
+                  {invitation.groomFamily.address ? (
+                    <p className="text-xs text-[var(--ink-muted)] pt-1">
+                      {invitation.groomFamily.address}
+                    </p>
+                  ) : null}
+                </div>
+
+                <div className="space-y-1.5 sm:border-l sm:border-[var(--border-hairline)] sm:pl-10">
+                  <p className="text-[11px] font-medium tracking-[0.22em] uppercase text-[var(--accent-brass-text)]">
+                    {invitation.brideFamily.sideLabel}
+                  </p>
+                  <p className="font-editorial text-base sm:text-[17px] font-medium text-[var(--ink-primary)]">
+                    {invitation.brideFamily.fatherName}
+                  </p>
+                  <p className="font-editorial text-base sm:text-[17px] font-medium text-[var(--ink-primary)]">
+                    {invitation.brideFamily.motherName}
+                  </p>
+                  {invitation.brideFamily.address ? (
+                    <p className="text-xs text-[var(--ink-muted)] pt-1">
+                      {invitation.brideFamily.address}
+                    </p>
+                  ) : null}
+                </div>
+              </div>
+            ) : null}
+
+            {/* Personalized Guest Salutation */}
+            <div className="pt-9">
+              <p className="text-xs font-medium tracking-[0.2em] uppercase text-[var(--ink-muted)]">
+                {invitation.salutationPrefix}
+              </p>
+              <p
+                className="font-display font-medium text-[var(--accent-wax)] mt-2 leading-[1.25]"
+                style={{ fontSize: "clamp(1.6rem, 3.2vw, 2.25rem)" }}
+              >
+                {displayGuest}
+              </p>
+            </div>
+
+            <p className="font-editorial text-[15px] sm:text-[17px] leading-[1.85] text-[var(--ink-secondary)] max-w-xl mx-auto mt-5">
+              Trân trọng báo tin lễ thành hôn của hai con chúng tôi:
+            </p>
+
+            {/* Full Formal Names */}
+            <div className="my-8 py-6 border-y border-[var(--border-hairline)]/80">
+              <div className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8">
+                <div>
+                  <p className="text-[11px] uppercase tracking-[0.2em] text-[var(--ink-muted)]">
+                    {invitation.groomFamily.childRoleLabel}
+                  </p>
+                  <p
+                    className="font-display font-normal text-[var(--ink-primary)] leading-[1.22] mt-1"
+                    style={{ fontSize: "clamp(1.85rem, 3.4vw, 2.75rem)" }}
+                  >
+                    {couple.partnerA.fullName}
+                  </p>
+                </div>
+
+                <span
+                  className="font-display italic text-3xl text-[var(--accent-brass-text)] select-none"
+                  aria-hidden="true"
+                >
+                  &amp;
+                </span>
+
+                <div>
+                  <p className="text-[11px] uppercase tracking-[0.2em] text-[var(--ink-muted)]">
+                    {invitation.brideFamily.childRoleLabel}
+                  </p>
+                  <p
+                    className="font-display font-normal text-[var(--ink-primary)] leading-[1.22] mt-1"
+                    style={{ fontSize: "clamp(1.85rem, 3.4vw, 2.75rem)" }}
+                  >
+                    {couple.partnerB.fullName}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Formal Invitation Body */}
+            <p className="font-editorial text-[15px] sm:text-[17px] leading-[1.85] text-[var(--ink-secondary)] max-w-xl mx-auto">
+              {invitation.formalBody}
+            </p>
+
+            {/* Multi-Event Overview Cards inside the Formal Suite */}
+            <div
+              className={`grid grid-cols-1 ${
+                enabledEvents.length === 2
+                  ? "md:grid-cols-2"
+                  : enabledEvents.length >= 3
+                    ? "md:grid-cols-3"
+                    : "max-w-md mx-auto"
+              } gap-4 mt-10 text-left`}
+            >
+              {enabledEvents.map((ev) => (
+                <div
+                  key={ev.id}
+                  className="bg-[var(--bg-canvas)] border border-[var(--border-hairline)] rounded-[4px] p-5 flex flex-col justify-between"
+                >
+                  <div>
+                    <p className="text-[11px] font-medium tracking-[0.18em] uppercase text-[var(--accent-brass-text)]">
+                      {ev.eyebrow}
+                    </p>
+                    <h3 className="font-editorial text-lg font-medium text-[var(--ink-primary)] mt-1.5 leading-[1.32]">
+                      {ev.title}
+                    </h3>
+                    <div className="mt-4 space-y-2 text-sm text-[var(--ink-secondary)]">
+                      <div className="flex items-start gap-2">
+                        <Calendar
+                          className="w-4 h-4 text-[var(--accent-wax)] mt-0.5 shrink-0"
+                          strokeWidth={1.5}
+                        />
+                        <div>
+                          <p className="font-medium text-[var(--ink-primary)]">
+                            {ev.weekdayDisplay}, {ev.dateDisplay}
+                          </p>
+                          {ev.lunarDateDisplay ? (
+                            <p className="text-xs italic text-[var(--ink-muted)] mt-0.5">
+                              ({ev.lunarDateDisplay})
+                            </p>
+                          ) : null}
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        <Clock
+                          className="w-4 h-4 text-[var(--accent-wax)] shrink-0"
+                          strokeWidth={1.5}
+                        />
+                        <span className="tabular-nums">{ev.timeDisplay}</span>
+                      </div>
+
+                      <div className="flex items-start gap-2">
+                        <MapPin
+                          className="w-4 h-4 text-[var(--accent-wax)] mt-0.5 shrink-0"
+                          strokeWidth={1.5}
+                        />
+                        <span>{ev.venueName}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <p className="font-script text-2xl sm:text-3xl text-[var(--accent-wax)] mt-10">
+              {invitation.closingLine}
+            </p>
+          </div>
+        </EditorialReveal>
+      </div>
+    </section>
+  );
+}
