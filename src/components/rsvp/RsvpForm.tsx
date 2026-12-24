@@ -217,7 +217,7 @@ export function RsvpForm({
                   }
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Ví dụ: Nguyễn Minh Anh"
+                  placeholder="Nhập họ và tên của bạn"
                   className="w-full min-h-[48px] px-4 rounded-[4px] bg-[var(--bg-elevated)] border border-[var(--border-input)] text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-wax)] transition-colors"
                 />
                 {fieldErrors.guestName ? (

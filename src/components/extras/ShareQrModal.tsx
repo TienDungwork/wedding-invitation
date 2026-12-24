@@ -105,7 +105,7 @@ export function ShareQrModal({ wedding, open, onClose }: ShareQrModalProps) {
             maxLength={50}
             value={customGuest}
             onChange={(e) => setCustomGuest(e.target.value)}
-            placeholder="Ví dụ: Gia đình Anh Nam..."
+            placeholder="Nhập tên khách mời cần gửi..."
             className="w-full min-h-[44px] px-3.5 rounded-[4px] bg-[var(--bg-canvas)] border border-[var(--border-input)] text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]"
           />
         </div>

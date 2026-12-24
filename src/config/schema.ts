@@ -88,10 +88,10 @@ export const WeddingEventSchema = z.object({
 
 export const FamilyBlockSchema = z.object({
   sideLabel: z.string().min(1), // e.g. "Nhà Trai"
-  fatherName: z.string().min(1),
-  motherName: z.string().min(1),
+  fatherName: z.string().optional(),
+  motherName: z.string().optional(),
   address: z.string().optional(),
-  childRoleLabel: z.string().min(1), // e.g. "Trưởng Nam" / "Út Nữ"
+  childRoleLabel: z.string().min(1), // e.g. "Trưởng Nam" / "Thứ Nữ"
 });
 
 export const DressCodeSwatchSchema = z.object({

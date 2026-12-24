@@ -41,12 +41,16 @@ export function FormalInvitation({
                   <p className="text-[11px] font-medium tracking-[0.22em] uppercase text-[var(--accent-brass-text)]">
                     {invitation.groomFamily.sideLabel}
                   </p>
-                  <p className="font-editorial text-base sm:text-[17px] font-medium text-[var(--ink-primary)]">
-                    {invitation.groomFamily.fatherName}
-                  </p>
-                  <p className="font-editorial text-base sm:text-[17px] font-medium text-[var(--ink-primary)]">
-                    {invitation.groomFamily.motherName}
-                  </p>
+                  {invitation.groomFamily.fatherName ? (
+                    <p className="font-editorial text-base sm:text-[17px] font-medium text-[var(--ink-primary)]">
+                      {invitation.groomFamily.fatherName}
+                    </p>
+                  ) : null}
+                  {invitation.groomFamily.motherName ? (
+                    <p className="font-editorial text-base sm:text-[17px] font-medium text-[var(--ink-primary)]">
+                      {invitation.groomFamily.motherName}
+                    </p>
+                  ) : null}
                   {invitation.groomFamily.address ? (
                     <p className="text-xs text-[var(--ink-muted)] pt-1">
                       {invitation.groomFamily.address}
@@ -58,12 +62,16 @@ export function FormalInvitation({
                   <p className="text-[11px] font-medium tracking-[0.22em] uppercase text-[var(--accent-brass-text)]">
                     {invitation.brideFamily.sideLabel}
                   </p>
-                  <p className="font-editorial text-base sm:text-[17px] font-medium text-[var(--ink-primary)]">
-                    {invitation.brideFamily.fatherName}
-                  </p>
-                  <p className="font-editorial text-base sm:text-[17px] font-medium text-[var(--ink-primary)]">
-                    {invitation.brideFamily.motherName}
-                  </p>
+                  {invitation.brideFamily.fatherName ? (
+                    <p className="font-editorial text-base sm:text-[17px] font-medium text-[var(--ink-primary)]">
+                      {invitation.brideFamily.fatherName}
+                    </p>
+                  ) : null}
+                  {invitation.brideFamily.motherName ? (
+                    <p className="font-editorial text-base sm:text-[17px] font-medium text-[var(--ink-primary)]">
+                      {invitation.brideFamily.motherName}
+                    </p>
+                  ) : null}
                   {invitation.brideFamily.address ? (
                     <p className="text-xs text-[var(--ink-muted)] pt-1">
                       {invitation.brideFamily.address}
