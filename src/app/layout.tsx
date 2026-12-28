@@ -44,8 +44,16 @@ export const viewport: Viewport = {
   themeColor: "#F1F3EC",
 };
 
+const appOrigin =
+  process.env.APP_ORIGIN ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "http://127.0.0.1:3000");
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.APP_ORIGIN || "http://127.0.0.1:3000"),
+  metadataBase: new URL(appOrigin),
   title: "Thiệp Mời Cưới Điện Tử",
   description:
     "Trải nghiệm thiệp mời cưới điện tử phong cách Sage Green editorial tinh tế và trang trọng.",

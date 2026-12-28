@@ -78,7 +78,10 @@ function resolveSafeDbPath(customPath?: string): string {
     return ":memory:";
   }
   const rootDir = path.resolve(process.cwd());
-  const defaultPath = path.resolve(rootDir, "data", "wedding.sqlite");
+  const defaultPath =
+    process.env.VERCEL === "1"
+      ? "/tmp/wedding.sqlite"
+      : path.resolve(rootDir, "data", "wedding.sqlite");
   if (!customPath) {
     fs.mkdirSync(path.dirname(defaultPath), { recursive: true });
     return defaultPath;

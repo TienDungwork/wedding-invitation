@@ -2,6 +2,9 @@
   "name": "atelier-wedding-invitation",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": "22.x"
+  },
   "description": "Luxury editorial interactive digital wedding invitation platform — configurable, mobile-first, multi-tenant ready.",
   "scripts": {
     "dev": "next dev -H 0.0.0.0 -p 8890",
