@@ -116,7 +116,7 @@ const rawDemoEditorial: WeddingConfig = {
       {
         id: "first-meeting",
         chapterNumber: "01",
-        dateLabel: "dd/mm/2023",
+        dateLabel: "03/04/2023",
         title: "Lần Đầu Gặp Gỡ",
         subtitle: "First Meeting",
         location: "Một góc quán cà phê nhỏ · Sài Gòn",
