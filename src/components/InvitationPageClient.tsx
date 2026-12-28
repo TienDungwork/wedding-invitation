@@ -86,7 +86,7 @@ export function InvitationPageClient({
     youtubeVideoId: wedding.music.youtubeVideoId,
     slug: wedding.slug,
     enabled: wedding.features.musicEnabled,
-    targetVolume: 0.3,
+    targetVolume: 0.5,
     fadeInMs: 2200,
   });
 
@@ -258,7 +258,7 @@ export function InvitationPageClient({
               artist={wedding.music.artist}
               activated={audio.youtubeActivated}
               playing={audio.playing}
-              volumePct={35}
+              volumePct={50}
               expanded={audio.youtubeExpanded}
               onCloseExpanded={() => audio.setYoutubeExpanded(false)}
               onStateChange={audio.handleYouTubeStateChange}

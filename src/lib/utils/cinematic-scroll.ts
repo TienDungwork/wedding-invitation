@@ -24,17 +24,17 @@ export const CINEMATIC_SECTION_LABELS: Record<string, string> = {
  * Lower (< 1.0) = calm reading valley for dense content; higher (> 1.0) = brisk visual glide.
  */
 const SECTION_SPEED_MULTIPLIER: Record<string, number> = {
-  hero: 1.75,
-  story: 0.84,
-  countdown: 1.15,
-  timeline: 0.78,
-  invitation: 0.74,
-  gallery: 1.4,
-  location: 0.86,
-  dresscode: 1.15,
-  rsvp: 1.0,
-  guestbook: 1.0,
-  transition: 2.1,
+  hero: 1.65,
+  story: 0.78,
+  countdown: 1.05,
+  timeline: 0.72,
+  invitation: 0.68,
+  gallery: 1.35,
+  location: 0.8,
+  dresscode: 1.1,
+  rsvp: 0.95,
+  guestbook: 0.95,
+  transition: 1.85,
 };
 
 /**
@@ -47,15 +47,14 @@ export function smoothstep(t: number): number {
 
 /**
  * Base cruising continuous scroll speed (pixels per second).
- * Mobile pages stack vertically (taller total scroll height), so mobile stays nearly as fast
- * as desktop to keep the full tour breezy (~45–55s total):
- * - Reading valleys (~0.74x–0.86x): ~163–189 px/s mobile, ~170–198 px/s desktop
- * - Chapter entry/exit glides (~2.45x boost): ~400–480 px/s mobile, ~415–510 px/s desktop
+ * Combined with per-section multipliers & 2.35x chapter entry/exit glides:
+ * - Reading valleys (~0.68x–0.80x): ~95–112 px/s mobile, ~122–144 px/s desktop
+ * - Chapter entry/exit glides (~2.35x boost): ~225–325 px/s mobile, ~285–410 px/s desktop
  */
 export function getContinuousScrollSpeedPxPerSec(viewportWidth: number): number {
-  if (viewportWidth < 640) return 220;
-  if (viewportWidth < 1024) return 225;
-  return 230;
+  if (viewportWidth < 640) return 140;
+  if (viewportWidth < 1024) return 160;
+  return 180;
 }
 
 /**
@@ -69,7 +68,7 @@ export function getSectionSpeedMultiplier(sectionId: string): number {
  * Computes content-aware target scroll speed (px/s) given the current section and
  * normalized vertical progress inside that section (`sectionProgress` in [0, 1]).
  * Creates a clear chapter-breathing cadence:
- * - Glides briskly (up to 2.45x) into and out of each chapter (top/bottom 22%).
+ * - Glides briskly (up to 2.35x) into and out of each chapter (top/bottom 22%).
  * - Eases smoothly into a comfortable, crisp reading cruise across the middle 56%.
  */
 export function computeAdaptiveTargetSpeed(params: {
@@ -86,7 +85,7 @@ export function computeAdaptiveTargetSpeed(params: {
   let edgeBoost = 1.0;
   if (sectionId !== "hero" && sectionId !== "transition") {
     const edgeZone = 0.22;
-    const maxEdgeExtra = 1.45; // peaks at 2.45x reading speed at chapter boundaries
+    const maxEdgeExtra = 1.35; // peaks at 2.35x reading speed at chapter boundaries
     if (clamped < edgeZone) {
       edgeBoost = 1 + maxEdgeExtra * (1 - smoothstep(clamped / edgeZone));
     } else if (clamped > 1 - edgeZone) {

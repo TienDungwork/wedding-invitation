@@ -37,7 +37,7 @@ export function WishForm({
     setSuccessNote(null);
 
     if (authorName.trim().length < 2) {
-      setError("Vui lòng nhập tên của bạn (tối thiểu 2 ký tự).");
+      setError("Vui lòng nhập họ và tên (tối thiểu 2 ký tự).");
       return;
     }
     if (message.trim().length < 4) {
@@ -96,7 +96,7 @@ export function WishForm({
       </div>
 
       <h3 className="font-display text-2xl text-[var(--ink-primary)]">
-        Viết Lời Chúc Gửi Hai Bạn
+        Viết Lời Chúc Gửi Chúng Mình
       </h3>
 
       {error ? (
@@ -125,7 +125,7 @@ export function WishForm({
             htmlFor="wish-author"
             className="block text-sm font-medium text-[var(--ink-primary)] mb-1.5"
           >
-            Tên của bạn <span className="text-[var(--accent-wax)]">*</span>
+            Họ và tên <span className="text-[var(--accent-wax)]">*</span>
           </label>
           <input
             id="wish-author"
@@ -134,7 +134,7 @@ export function WishForm({
             maxLength={80}
             value={authorName}
             onChange={(e) => setAuthorName(e.target.value)}
-            placeholder="Nhập tên của bạn"
+            placeholder="Nhập họ và tên"
             className="w-full min-h-[46px] px-3.5 rounded-[4px] bg-[var(--bg-elevated)] border border-[var(--border-input)] text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-wax)]"
           />
         </div>

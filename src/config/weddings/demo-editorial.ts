@@ -30,7 +30,7 @@ const rawDemoEditorial: WeddingConfig = {
     musicEnabled: true,
     dressCodeEnabled: true,
     giftBoxEnabled: true,
-    faqEnabled: true,
+    faqEnabled: false,
     qrShareEnabled: true,
   },
   couple: {

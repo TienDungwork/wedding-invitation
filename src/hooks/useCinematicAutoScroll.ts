@@ -172,15 +172,15 @@ export function useCinematicAutoScroll({
             elapsedMs: now - driftStartTimeRef.current,
             baseSpeedPxPerSec: adaptiveTarget,
             remainingPx,
-            rampUpMs: 450,
-            slowdownZonePx: 240,
+            rampUpMs: 650,
+            slowdownZonePx: 260,
           });
 
           currentVelocityRef.current = lerpVelocity(
             currentVelocityRef.current,
             desiredVelocity,
             dtSec,
-            6.5
+            5.5
           );
 
           virtualYRef.current = Math.min(
@@ -227,7 +227,7 @@ export function useCinematicAutoScroll({
 
     setStatusSynced("playing");
     // Brief calm breath on the Hero cover, then adaptive chapter-paced drift
-    beginContinuousDrift(350);
+    beginContinuousDrift(550);
   }, [beginContinuousDrift, setStatusSynced, slug]);
 
   const pause = useCallback(() => {
