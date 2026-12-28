@@ -14,6 +14,7 @@ import { FooterKeepsake } from "@/components/extras/FooterKeepsake";
 import { GiftBoxModal } from "@/components/extras/GiftBoxModal";
 import { ShareQrModal } from "@/components/extras/ShareQrModal";
 import { TopNavChrome } from "@/components/extras/TopNavChrome";
+import { YouTubeAudioBridge } from "@/components/extras/YouTubeAudioBridge";
 import { GallerySection } from "@/components/gallery/GallerySection";
 import { GuestbookSection } from "@/components/guestbook/GuestbookSection";
 import { EditorialHero } from "@/components/hero/EditorialHero";
@@ -81,9 +82,10 @@ export function InvitationPageClient({
     return ids;
   }, [wedding.features]);
 
-  // Singleton-safe wedding aisle audio player (zero autoplay before gesture; fades in to 30%)
+  // Singleton-safe wedding audio player (Official YouTube Lễ Đường + local MP3 fallback)
   const audio = useWeddingAudio({
     src: wedding.music.src,
+    youtubeVideoId: wedding.music.youtubeVideoId,
     slug: wedding.slug,
     enabled: wedding.features.musicEnabled,
     targetVolume: 0.3,
@@ -247,6 +249,23 @@ export function InvitationPageClient({
             onDisable={cinematic.disable}
           />
 
+          {/* Official YouTube Audio Bridge for Lễ Đường — KAI ĐINH (mounts only after user gesture) */}
+          {wedding.features.musicEnabled &&
+          wedding.music.youtubeVideoId &&
+          audio.mode === "youtube" ? (
+            <YouTubeAudioBridge
+              videoId={wedding.music.youtubeVideoId}
+              title={wedding.music.title}
+              artist={wedding.music.artist}
+              activated={audio.youtubeActivated}
+              playing={audio.playing}
+              volumePct={35}
+              expanded={audio.youtubeExpanded}
+              onCloseExpanded={() => audio.setYoutubeExpanded(false)}
+              onStateChange={audio.handleYouTubeStateChange}
+            />
+          ) : null}
+
           {/* Floating Gesture-Only Music Pill (bottom-right, safe-area aware) */}
           {wedding.features.musicEnabled && !envelopeOpen ? (
             <FloatingMusicPill
@@ -254,7 +273,14 @@ export function InvitationPageClient({
               artist={wedding.music.artist}
               playing={audio.playing}
               error={audio.error}
+              hasVideoPreview={
+                Boolean(wedding.music.youtubeVideoId) && audio.mode === "youtube"
+              }
+              videoExpanded={audio.youtubeExpanded}
               onToggle={audio.toggle}
+              onToggleVideoPreview={() =>
+                audio.setYoutubeExpanded(!audio.youtubeExpanded)
+              }
             />
           ) : null}
 

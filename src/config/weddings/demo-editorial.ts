@@ -148,25 +148,8 @@ const rawDemoEditorial: WeddingConfig = {
         },
       },
       {
-        id: "the-proposal",
-        chapterNumber: "03",
-        dateLabel: "Tháng 11 · 2026",
-        title: "Lời Cầu Hôn",
-        subtitle: "The Proposal",
-        location: "Chiều hoàng hôn bên biển",
-        narrative:
-          "Không phô trương cầu kỳ, chỉ có ánh chiều vàng ấm, chiếc nhẫn giản dị và một lời hứa nhỏ đủ để cả hai mỉm cười gật đầu cho chặng đường trăm năm.",
-        image: {
-          src: "/images/demo/photo-02-hands-rings.jpg",
-          alt: "Cận cảnh đôi bàn tay đeo nhẫn cưới bên đóa hoa hồng",
-          width: 1500,
-          height: 1000,
-          focalPoint: "50% 50%",
-        },
-      },
-      {
         id: "the-wedding",
-        chapterNumber: "04",
+        chapterNumber: "03",
         dateLabel: "16 · 10 · 2027",
         title: "Ngày Chung Đôi",
         subtitle: "The Wedding",
@@ -498,10 +481,13 @@ const rawDemoEditorial: WeddingConfig = {
     ],
   },
   music: {
-    title: "Lễ Đường Bình Yên",
-    artist: "Piano, Strings & Harp (Original)",
+    title: "Lễ Đường",
+    artist: "KAI ĐINH · Hải Long & Salim",
     src: "/audio/wedding-aisle-processional.mp3",
-    licenseNote: "Nhạc lễ đường không lời nguyên bản miễn phí bản quyền (100% copyright-safe).",
+    youtubeVideoId: "XqgyD0yadH0",
+    youtubeUrl: "https://www.youtube.com/watch?v=XqgyD0yadH0",
+    licenseNote:
+      "Phát qua trình phát YouTube chính thức của Kai Dinh Official (kèm nhạc lễ đường cục bộ dự phòng khi ngoại tuyến).",
   },
   dressCode: {
     eyebrow: "GỢI Ý TRANG PHỤC",

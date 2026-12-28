@@ -28,7 +28,7 @@ export function buildContentSecurityPolicy(nonce: string): string {
     "font-src 'self' data:",
     "media-src 'self'",
     "connect-src 'self'",
-    "frame-src https://www.google.com https://maps.google.com",
+    "frame-src https://www.google.com https://maps.google.com https://www.youtube.com https://www.youtube-nocookie.com",
     "frame-ancestors 'none'",
     "object-src 'none'",
     "base-uri 'self'",

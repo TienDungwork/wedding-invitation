@@ -12,10 +12,18 @@ describe("Wedding Configuration & Multi-Slug Registry", () => {
     const wedding = getDefaultWedding();
     expect(wedding.slug).toBe(DEFAULT_WEDDING_SLUG);
     expect(wedding.theme.preset).toBe("sage-editorial");
+    expect(wedding.music.title).toBe("Lễ Đường");
+    expect(wedding.music.youtubeVideoId).toBe("XqgyD0yadH0");
     expect(wedding.music.src).toBe("/audio/wedding-aisle-processional.mp3");
     expect(wedding.envelope.openCta).toBe("Mở Thiệp Mời");
     expect(wedding.gallery.photos.length).toBeGreaterThanOrEqual(8);
-    expect(wedding.story.milestones.length).toBeGreaterThanOrEqual(4);
+    expect(wedding.story.milestones.length).toBeGreaterThanOrEqual(3);
+    expect(wedding.story.milestones.map((m) => m.id)).not.toContain("the-proposal");
+    expect(wedding.story.milestones.map((m) => m.chapterNumber)).toEqual([
+      "01",
+      "02",
+      "03",
+    ]);
     expect(wedding.events.filter((e) => e.enabled).length).toBeGreaterThanOrEqual(1);
   });
 

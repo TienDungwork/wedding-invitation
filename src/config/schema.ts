@@ -246,6 +246,11 @@ export const WeddingConfigSchema = z.object({
     title: z.string().min(1),
     artist: z.string().min(1),
     src: z.string().min(1),
+    youtubeVideoId: z
+      .string()
+      .regex(/^[A-Za-z0-9_-]{11}$/)
+      .optional(),
+    youtubeUrl: z.string().url().optional(),
     licenseNote: z.string().min(1),
   }),
   dressCode: z.object({
