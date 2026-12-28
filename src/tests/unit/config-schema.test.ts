@@ -8,9 +8,12 @@ import {
 import { templateExampleWedding } from "@/config/weddings/TEMPLATE.example";
 
 describe("Wedding Configuration & Multi-Slug Registry", () => {
-  it("loads default editorial demo wedding validly", () => {
+  it("loads default Sage Green editorial demo wedding validly", () => {
     const wedding = getDefaultWedding();
     expect(wedding.slug).toBe(DEFAULT_WEDDING_SLUG);
+    expect(wedding.theme.preset).toBe("sage-editorial");
+    expect(wedding.music.src).toBe("/audio/wedding-aisle-processional.mp3");
+    expect(wedding.envelope.openCta).toBe("Mở Thiệp Mời");
     expect(wedding.gallery.photos.length).toBeGreaterThanOrEqual(8);
     expect(wedding.story.milestones.length).toBeGreaterThanOrEqual(4);
     expect(wedding.events.filter((e) => e.enabled).length).toBeGreaterThanOrEqual(1);

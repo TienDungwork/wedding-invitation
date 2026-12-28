@@ -74,3 +74,69 @@ Audited against all mandatory secure web guidelines (`mandatory-secure-web-skill
 | **Localhost Test Binding** | PASS | `package.json` `dev` and `start` bind strictly to `127.0.0.1`. |
 
 > **Audit Sign-Off:** Agents 12, 13, and 14 jointly certify the application **Production Ready** (`v1.0.0`).
+
+
+---
+
+# Phase 9 — Sage Green Editorial Redesign, Cinematic Auto-Scroll & Audio Experience Verification
+
+> **Branch:** `feature/sage-green-cinematic-experience`  
+> **Target Environment:** Next.js `15.5.31` Production Build (`http://127.0.0.1:3019`, isolated `/tmp` SQLite DB) + Node.js `v24.14.0` + Playwright Chromium  
+> **Reviewers:** Creative Director, UI/UX Designer, Frontend Architect, Audio Engineer, QA & Security Reviewers
+
+---
+
+## 1. Automated Unit & API Integration Tests (Phase 9)
+
+Executed via `npm run typecheck && npm test` (`tsc --noEmit` + `vitest run`):
+
+| Suite | Tests | Result | Scope Verified |
+|---|---:|:---:|---|
+| `src/tests/unit/cinematic-scroll.test.ts` *(new)* | 4 | PASS | Cubic ease-in-out curve clamping, glide duration bounds, per-section dwell pacing, arbitrary resume target resolution |
+| `src/tests/unit/config-schema.test.ts` | 4 | PASS | Default `sage-editorial` preset, `/audio/wedding-aisle-processional.mp3`, `"Mở Thiệp Mời"` CTA, multi-slug `/i/cinematic-film`, path-traversal rejection |
+| `src/tests/unit/sanitize.test.ts` | 7 | PASS | XSS `<script>` stripping, phone masking/HMAC, countdown transitions, `.ics` escaping |
+| `src/tests/unit/auth-crypto.test.ts` | 4 | PASS | Constant-time passphrase verification, HS256 JWT sign/verify, `alg: "none"` rejection, token revocation |
+| `src/tests/integration/rsvp-api.test.ts` | 2 | PASS | Real SQLite RSVP persistence, deduplication, PII-free GET, honeypot & rate limits |
+| `src/tests/integration/wishes-and-admin-api.test.ts` | 2 | PASS | Moderated guestbook workflow, CSRF + JWT admin auth, server-side logout revocation |
+| **Total** | **23** | **100% PASS** | `tsc --noEmit` 0 errors, `next build` 0 warnings (`210 kB` First Load JS) |
+
+---
+
+## 2. Live 7-Viewport Browser QA Matrix (Playwright Chromium — Round 2)
+
+| Viewport Profile | Dimensions | Theme Token (`--bg-canvas`) | Envelope `"Mở Thiệp Mời"` | Hero Height & Image | Floating Pill Gap (No Overlap) | Horizontal Overflow | Console / Page / Asset Errors |
+|---|---|---|---:|---:|---:|---:|---:|
+| Compact Mobile | `360 × 800` | `sage-editorial` (`#f1f3ec`) | PASS | `800px` · Loaded | `121px` (PASS) | `0px` (PASS) | `0` |
+| iPhone X / 13 Mini | `375 × 812` | `sage-editorial` (`#f1f3ec`) | PASS | `812px` · Loaded | `136px` (PASS) | `0px` (PASS) | `0` |
+| iPhone 14 / 15 / 16 | `390 × 844` | `sage-editorial` (`#f1f3ec`) | PASS | `844px` · Loaded | `151px` (PASS) | `0px` (PASS) | `0` |
+| iPhone Plus / Max | `414 × 896` | `sage-editorial` (`#f1f3ec`) | PASS | `896px` · Loaded | `175px` (PASS) | `0px` (PASS) | `0` |
+| iPad Tablet | `768 × 1024` | `sage-editorial` (`#f1f3ec`) | PASS | `1024px` · Loaded | `294px` (PASS) | `0px` (PASS) | `0` |
+| Laptop Desktop | `1280 × 800` | `sage-editorial` (`#f1f3ec`) | PASS | `817px` · Loaded | `806px` (PASS) | `0px` (PASS) | `0` |
+| Wide Desktop | `1440 × 900` | `sage-editorial` (`#f1f3ec`) | PASS | `864px` · Loaded | `966px` (PASS) | `0px` (PASS) | `0` |
+
+### End-to-End Functional Verification (Chromium Live — 100% PASS)
+- **Zero Autoplay Before Gesture:** Verified `0` `Audio` instances prior to clicking `"Mở Thiệp Mời"` (`noAudioBeforeClick: true`).
+- **Gesture-Driven Aisle Audio & Smooth Fade-In:** Clicking `"Mở Thiệp Mời"` synchronously initiated `/audio/wedding-aisle-processional.mp3` with exactly `1` singleton `HTMLAudioElement`, smoothly fading volume `0.01 → 0.284 → 0.300` (`30%`), and advancing monotonically (`1.30s → 4.68s`) during auto-scroll without ever restarting.
+- **Pause / Resume Music Toggle:** Verified `aria-pressed` transitions cleanly `true → false → true`.
+- **Automatic Cinematic Guided Scroll:** Started automatically after opening envelope, gliding smoothly (`scrollY: 0 → 780px`) with active section control visible.
+- **Manual Scroll Override, Resume & Disable:** Verified manual wheel immediately halted automatic scroll (`ΔscrollY ≤ 5px`) and surfaced `"Tiếp tục trình chiếu"`; clicking resume restarted guided scrolling (`pauseVisible: true`, `scrollY` advanced); clicking dismiss disabled auto-scroll and removed the floating bar cleanly.
+- **Gallery & Lightbox:** Verified all 5 modes (`Vuốt Ảnh`, `Polaroid`, `Phim 35mm`, `Tạp Chí`, `Kể Chuyện`) + Fullscreen Lightbox (`358×586` image rendered, `01 / 08 → 02 / 08` via `ArrowRight`, closed via `Escape`).
+- **Real Database Flows:** Submitted real RSVP (`Khách Mời QA Phase 9`) → receipt rendered; submitted real Guestbook wish (`Bạn Thân QA`) → moderation confirmation shown; verified `/i/cinematic-film` (`200`, harmonized `cinematic-memory` Forest Sage theme) and `/i/khong-ton-tai-999` (`404`).
+- **Security Preserved:** `0` XSS dialogs on `?guest=<script>alert("xss")</script>Khách Quý`, strict production CSP (no `unsafe-eval`), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `DELETE /api/rsvp` blocked with `405`.
+
+---
+
+## 3. Design Critic Visual Review Loop (Round 1 → Round 2)
+
+| # | Round 1 Visual / UX Finding | Remediation Applied | Round 2 Verification |
+|---|---|---|---|
+| 1 | Compact `360px` Hero CTA buttons (`XÁC NHẬN THAM DỰ`, `XEM ALBUM`) wrapped onto 2 lines | Added `whitespace-nowrap`, responsive padding (`px-4 sm:px-6`) and tracking (`tracking-[0.11em]`) | **Verified** — single crisp horizontal line on `360px` |
+| 2 | Envelope seal hint broke orphan word `THIỆP` onto line 2 on `390px` mobile | Refined to concise single-line `"Chạm dấu sáp để mở thiệp"` | **Verified** — single balanced line |
+| 3 | Mobile Gallery Mode Switcher wrapped 5 tabs into 3 rows (`2+2+1`) | Tuned mobile pill spacing (`px-2.5 text-[11px] gap-1`) | **Verified** — symmetrical 2-row `3+2` cluster |
+| 4 | Display headings (`Hẹn Gặp Nhau Trong Ngày Vui`, `Ký Ức Qua Từng Khung Hình`) left single orphan word on line 2 on mobile | Added `text-balance` to `SectionHeader`, `CountdownTimer`, and `WaxSealEnvelope` headings | **Verified** — balanced 2-line editorial typography |
+| 5 | Eyebrow chapter numbers drifted out of order after Phase 9 section sequencing | Unified chapter numbers cleanly (`CHƯƠNG 01` → `CHƯƠNG 08`) matching the guided film sequence | **Verified** |
+| 6 | 35mm Film Strip darkroom header wrapped onto 2 lines on `390px` mobile | Added `whitespace-nowrap` & tuned mobile tracking (`text-[10px] tracking-[0.14em]`) | **Verified** — crisp single darkroom bar |
+| 7 | Guestbook `Gửi Lời Chúc` button used dark ink instead of Dark Forest accent & placeholder clipped slightly | Aligned button to `variant="accent"` (`#465B49`) and tightened placeholder | **Verified** |
+| 8 | Envelope total transition (`1.46s`) slightly exceeded `1.35s` probe window | Tightened choreography to `310ms → 880ms` + `320ms` exit (`1.20s` total) | **Verified** — `envelopeClosed: true` across all 7 viewports |
+
+> **Phase 9 Audit Sign-Off:** All 11 Final Acceptance Criteria verified and **Production Ready** on branch `feature/sage-green-cinematic-experience`.

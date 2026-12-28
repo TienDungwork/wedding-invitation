@@ -15,8 +15,9 @@ All demo photographs in `public/images/demo/` are sourced from **Unsplash** unde
 | `photo-07-reception-table.jpg` | Gallery `PHOTO 07` & Love Story Ch. 04 | `photo-1519225421980-715cb0215aed` |
 | `photo-08-champagne-toast.jpg` | Gallery `PHOTO 08` | `photo-1510812431401-41d2bd2722f3` |
 
-## Audio Asset
-- `public/audio/wedding-serenade.mp3` — **"Serenade in Ivory (Original Instrumental)"**: 100% original synthesized acoustic felt-piano & warm strings composition created specifically for this project (royalty-free, zero third-party copyright). Couples can replace it with any licensed MP3 via `src/config/weddings/*.ts`.
+## Audio Assets
+- `public/audio/wedding-aisle-processional.mp3` — **"Lễ Đường Bình Yên (Piano, Strings & Harp — Original Bridal Processional)"**: 100% original D-Major wedding aisle instrumental (60s seamless loop, 192 kbps stereo, felt grand piano + chamber strings + harp arpeggios, concert-hall mastered at `-18 LUFS`) composed specifically for Phase 9 (royalty-free, zero third-party copyright).
+- `public/audio/wedding-serenade.mp3` — **"Serenade in Ivory (Original Instrumental)"**: Previous original synthesized composition retained for backward compatibility. Couples can replace either file via `src/config/weddings/*.ts`.
 
 ## Replacing Demo Photos
 Simply replace the `.jpg` files in `public/images/demo/` or point `src/config/weddings/demo-editorial.ts` to your own photo folder — zero UI component code edits required.
