@@ -41,9 +41,7 @@ export function InvitationPageClient({
   const [envelopeOpen, setEnvelopeOpen] = useState(
     wedding.features.envelopeEnabled
   );
-  const [heroRevealed, setHeroRevealed] = useState(
-    !wedding.features.envelopeEnabled
-  );
+  const [heroRevealed, setHeroRevealed] = useState(true);
   const [giftOpen, setGiftOpen] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
   const [wishRefreshSignal, setWishRefreshSignal] = useState(0);
@@ -102,8 +100,6 @@ export function InvitationPageClient({
   // Triggered synchronously inside the click event of "Mở Thiệp Mời" / wax seal
   const handleEnvelopeOpenGesture = useCallback(
     (withMusic: boolean) => {
-      // Begin unveiling Hero right behind the parting gatefold wings so there is zero blank pause
-      setHeroRevealed(true);
       if (withMusic) {
         audio.startFromGesture();
       }
