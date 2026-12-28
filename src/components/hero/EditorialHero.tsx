@@ -58,7 +58,7 @@ export function EditorialHero({
             priority
             sizes="100vw"
             className="object-cover"
-            style={{ objectPosition: "50% 20%" }}
+            style={{ objectPosition: wedding.hero.coverImage.focalPoint }}
           />
           {/* Deep forest editorial scrim — preserves crystal-clear portrait faces while ensuring AAA text contrast */}
           <div

@@ -16,6 +16,15 @@ export function WaxSealEmblem({
   size = 92,
   cracked = false,
 }: WaxSealEmblemProps) {
+  const monogramParts = monogram.includes("&")
+    ? monogram.split("&").map((part) => part.trim())
+    : null;
+  const hasSplitMonogram =
+    monogramParts !== null &&
+    monogramParts.length === 2 &&
+    monogramParts[0].length > 0 &&
+    monogramParts[1].length > 0;
+
   return (
     <div
       className="relative inline-flex items-center justify-center select-none"
@@ -62,7 +71,17 @@ export function WaxSealEmblem({
           fill="url(#sageWaxInner)"
           stroke="var(--warm-ivory)"
           strokeWidth="1.15"
-          strokeOpacity="0.65"
+          strokeOpacity="0.68"
+        />
+        {/* Fine secondary inner engraved hair-ring */}
+        <circle
+          cx="60"
+          cy="60"
+          r="35.2"
+          fill="none"
+          stroke="var(--warm-ivory)"
+          strokeWidth="0.55"
+          strokeOpacity="0.34"
         />
 
         {/* Delicate engraved botanical wreath arcs (left & right) */}
@@ -105,15 +124,43 @@ export function WaxSealEmblem({
       </svg>
 
       <span
-        className={`absolute font-display font-medium tracking-[0.06em] text-[var(--warm-white)] transition-opacity duration-300 ${
+        className={`absolute inline-flex items-baseline justify-center font-display text-[var(--warm-white)] transition-opacity duration-300 leading-none ${
           cracked ? "opacity-55" : "opacity-100"
         }`}
         style={{
-          fontSize: size * 0.225,
-          textShadow: "0 1px 2px rgba(24, 34, 26, 0.55)",
+          textShadow:
+            "0 1.5px 2.5px rgba(20, 30, 22, 0.58), 0 -0.5px 0 rgba(250, 250, 246, 0.35)",
         }}
       >
-        {monogram}
+        {hasSplitMonogram ? (
+          <>
+            <span
+              className="font-medium tracking-[0.02em]"
+              style={{ fontSize: size * 0.255 }}
+            >
+              {monogramParts[0]}
+            </span>
+            <span
+              className="italic font-normal text-[var(--warm-ivory)]/85 mx-[0.14em] translate-y-[0.04em]"
+              style={{ fontSize: size * 0.195 }}
+            >
+              &amp;
+            </span>
+            <span
+              className="font-medium tracking-[0.02em]"
+              style={{ fontSize: size * 0.255 }}
+            >
+              {monogramParts[1]}
+            </span>
+          </>
+        ) : (
+          <span
+            className="font-medium tracking-[0.06em]"
+            style={{ fontSize: size * 0.225 }}
+          >
+            {monogram}
+          </span>
+        )}
       </span>
     </div>
   );

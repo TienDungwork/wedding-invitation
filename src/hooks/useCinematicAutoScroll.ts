@@ -162,32 +162,25 @@ export function useCinematicAutoScroll({
           }
 
           const { sectionId, sectionProgress } = getFocalSectionContext();
-          const adaptiveTarget =
-            sectionId === "transition"
-              ? computeAdaptiveTargetSpeed({
-                  viewportWidth: window.innerWidth,
-                  sectionId: "hero",
-                  sectionProgress: 0.5,
-                })
-              : computeAdaptiveTargetSpeed({
-                  viewportWidth: window.innerWidth,
-                  sectionId,
-                  sectionProgress,
-                });
+          const adaptiveTarget = computeAdaptiveTargetSpeed({
+            viewportWidth: window.innerWidth,
+            sectionId,
+            sectionProgress,
+          });
 
           const desiredVelocity = computeContinuousVelocity({
             elapsedMs: now - driftStartTimeRef.current,
             baseSpeedPxPerSec: adaptiveTarget,
             remainingPx,
-            rampUpMs: 1100,
-            slowdownZonePx: 320,
+            rampUpMs: 450,
+            slowdownZonePx: 240,
           });
 
           currentVelocityRef.current = lerpVelocity(
             currentVelocityRef.current,
             desiredVelocity,
             dtSec,
-            3.5
+            6.5
           );
 
           virtualYRef.current = Math.min(
@@ -233,8 +226,8 @@ export function useCinematicAutoScroll({
     }
 
     setStatusSynced("playing");
-    // Brief calm breath on the Hero cover, then adaptive continuous drift
-    beginContinuousDrift(900);
+    // Brief calm breath on the Hero cover, then adaptive chapter-paced drift
+    beginContinuousDrift(350);
   }, [beginContinuousDrift, setStatusSynced, slug]);
 
   const pause = useCallback(() => {
@@ -272,7 +265,7 @@ export function useCinematicAutoScroll({
     clearScheduledMotion();
     window.scrollTo({ top: 0, behavior: "instant" });
     setStatusSynced("playing");
-    beginContinuousDrift(600);
+    beginContinuousDrift(400);
   }, [beginContinuousDrift, clearScheduledMotion, setStatusSynced, slug]);
 
   const disable = useCallback(() => {

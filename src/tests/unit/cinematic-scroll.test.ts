@@ -54,7 +54,7 @@ describe("Adaptive Continuous Cinematic Scroll Utilities", () => {
     );
     expect(invitationSpeed).toBeLessThan(gallerySpeed);
     expect(timelineSpeed).toBeLessThan(heroExitSpeed);
-    expect(edgePaddingSpeed).toBeGreaterThan(invitationSpeed);
+    expect(edgePaddingSpeed).toBeGreaterThan(invitationSpeed * 1.8);
   });
 
   it("ramps up smoothly at start, interpolates velocity organically, and slows near bottom", () => {
