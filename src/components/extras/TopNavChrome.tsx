@@ -7,20 +7,22 @@ import type { ThemePreset, WeddingConfig } from "@/config/schema";
 interface TopNavChromeProps {
   wedding: WeddingConfig;
   activeTheme: ThemePreset;
+  activeSectionId?: string;
   onChangeTheme: (preset: ThemePreset) => void;
   onOpenGift: () => void;
   onOpenShare: () => void;
 }
 
 const THEME_LABELS: Array<{ id: ThemePreset; label: string; dot: string }> = [
-  { id: "ivory-atelier", label: "Ivory Atelier", dot: "#6B1D2A" },
-  { id: "cinematic-memory", label: "35mm Keepsake", dot: "#8C3B2B" },
-  { id: "modern-romantic", label: "Botanical Silk", dot: "#7A3B48" },
+  { id: "sage-editorial", label: "Sage Editorial", dot: "#879B83" },
+  { id: "cinematic-memory", label: "Forest 35mm", dot: "#465B49" },
+  { id: "modern-romantic", label: "Botanical Mist", dot: "#A8B9A0" },
 ];
 
 export function TopNavChrome({
   wedding,
   activeTheme,
+  activeSectionId,
   onChangeTheme,
   onOpenGift,
   onOpenShare,
@@ -29,27 +31,32 @@ export function TopNavChrome({
   const [themeMenuOpen, setThemeMenuOpen] = useState(false);
 
   const navLinks = [
-    { id: "invitation", label: "Lời Mời", enabled: true },
     { id: "story", label: "Câu Chuyện", enabled: wedding.features.loveStoryEnabled },
-    { id: "gallery", label: "Album Ảnh", enabled: wedding.features.galleryEnabled },
+    { id: "countdown", label: "Đếm Ngược", enabled: wedding.features.countdownEnabled },
     { id: "timeline", label: "Lịch Trình", enabled: wedding.features.timelineEnabled },
+    { id: "invitation", label: "Gia Đình", enabled: true },
+    { id: "gallery", label: "Album Ảnh", enabled: wedding.features.galleryEnabled },
     { id: "location", label: "Địa Điểm", enabled: wedding.features.mapEnabled },
     { id: "rsvp", label: "RSVP", enabled: wedding.features.rsvpEnabled },
     { id: "guestbook", label: "Lời Chúc", enabled: wedding.features.guestbookEnabled },
   ].filter((item) => item.enabled);
 
   return (
-    <header className="fixed top-0 inset-x-0 z-40 bg-[var(--bg-canvas)]/88 backdrop-blur-md border-b border-[var(--border-hairline)]/80">
-      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+    <header className="fixed top-0 inset-x-0 z-40 bg-[var(--bg-canvas)]/90 backdrop-blur-md border-b border-[var(--border-hairline)]/85 pt-[env(safe-area-inset-top)]">
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
         {/* Monogram Home Link */}
         <a
           href="#hero"
-          className="inline-flex items-center gap-2.5 min-h-[44px] pr-2 text-[var(--ink-primary)]"
+          className="inline-flex items-center gap-2.5 min-h-[44px] pr-2 text-[var(--ink-primary)] shrink-0"
         >
+          <span
+            className="w-2 h-2 rounded-full bg-[var(--sage-deep)] shrink-0"
+            aria-hidden="true"
+          />
           <span className="font-display text-xl sm:text-2xl tracking-[0.06em]">
             {wedding.couple.monogram}
           </span>
-          <span className="hidden sm:inline text-[11px] tracking-[0.18em] uppercase text-[var(--ink-muted)] border-l border-[var(--border-hairline)] pl-2.5 tabular-nums">
+          <span className="hidden sm:inline text-[11px] tracking-[0.18em] uppercase text-[var(--muted-olive)] border-l border-[var(--border-hairline)] pl-2.5 tabular-nums">
             {wedding.couple.weddingDateDisplay}
           </span>
         </a>
@@ -57,38 +64,51 @@ export function TopNavChrome({
         {/* Desktop Anchor Navigation */}
         <nav
           aria-label="Điều hướng thiệp cưới"
-          className="hidden lg:flex items-center gap-6"
+          className="hidden lg:flex items-center gap-5 xl:gap-6"
         >
-          {navLinks.map((link) => (
-            <a
-              key={link.id}
-              href={`#${link.id}`}
-              className="text-xs font-medium tracking-[0.14em] uppercase text-[var(--ink-secondary)] hover:text-[var(--accent-wax)] transition-colors py-2"
-            >
-              {link.label}
-            </a>
-          ))}
+          {navLinks.map((link) => {
+            const isCurrent = activeSectionId === link.id;
+            return (
+              <a
+                key={link.id}
+                href={`#${link.id}`}
+                className={`relative text-[11.5px] font-medium tracking-[0.14em] uppercase transition-colors py-2 ${
+                  isCurrent
+                    ? "text-[var(--dark-forest)]"
+                    : "text-[var(--ink-secondary)] hover:text-[var(--dark-forest)]"
+                }`}
+              >
+                {link.label}
+                {isCurrent ? (
+                  <span
+                    className="absolute left-0 right-0 bottom-0.5 h-[1.5px] bg-[var(--sage-deep)] rounded-full"
+                    aria-hidden="true"
+                  />
+                ) : null}
+              </a>
+            );
+          })}
         </nav>
 
         {/* Right Actions (Theme Preview, Gift, Share QR, Mobile Menu) */}
-        <div className="flex items-center gap-1 sm:gap-1.5 relative">
+        <div className="flex items-center gap-0.5 sm:gap-1.5 relative">
           {wedding.theme.allowGuestThemePreview ? (
             <div className="relative">
               <button
                 type="button"
                 onClick={() => setThemeMenuOpen((v) => !v)}
-                aria-label="Đổi phong cách màu sắc"
+                aria-label="Đổi sắc độ bảng màu Sage"
                 aria-expanded={themeMenuOpen}
-                className="inline-flex items-center justify-center w-11 h-11 rounded-full text-[var(--ink-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--ink-primary)] transition-colors cursor-pointer"
-                title="Đổi bảng màu hiển thị"
+                className="inline-flex items-center justify-center w-11 h-11 rounded-full text-[var(--ink-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--dark-forest)] transition-colors cursor-pointer"
+                title="Đổi sắc độ hiển thị"
               >
                 <Palette className="w-[18px] h-[18px]" strokeWidth={1.6} />
               </button>
 
               {themeMenuOpen ? (
-                <div className="absolute right-0 mt-2 w-52 bg-[var(--bg-elevated)] border border-[var(--border-hairline)] rounded-[6px] shadow-xl p-1.5 z-50">
+                <div className="absolute right-0 mt-2 w-52 bg-[var(--bg-elevated)] border border-[var(--border-hairline)] rounded-[6px] shadow-[var(--shadow-card)] p-1.5 z-50">
                   <p className="px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--ink-muted)]">
-                    Phong Cách Thiệp
+                    Sắc Độ Sage Green
                   </p>
                   {THEME_LABELS.map((item) => (
                     <button
@@ -100,8 +120,8 @@ export function TopNavChrome({
                       }}
                       className={`w-full flex items-center gap-2.5 px-3 min-h-[40px] rounded-[4px] text-xs font-medium text-left transition-colors cursor-pointer ${
                         activeTheme === item.id
-                          ? "bg-[var(--bg-surface)] text-[var(--accent-wax)]"
-                          : "text-[var(--ink-secondary)] hover:bg-[var(--bg-surface)]/60"
+                          ? "bg-[var(--bg-surface)] text-[var(--dark-forest)]"
+                          : "text-[var(--ink-secondary)] hover:bg-[var(--bg-surface-soft)]"
                       }`}
                     >
                       <span
@@ -121,7 +141,7 @@ export function TopNavChrome({
               type="button"
               onClick={onOpenGift}
               aria-label="Mở hộp mừng cưới"
-              className="inline-flex items-center justify-center w-11 h-11 rounded-full text-[var(--ink-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--accent-wax)] transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center w-11 h-11 rounded-full text-[var(--ink-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--dark-forest)] transition-colors cursor-pointer"
               title="Hộp mừng cưới"
             >
               <Gift className="w-[18px] h-[18px]" strokeWidth={1.6} />
@@ -133,7 +153,7 @@ export function TopNavChrome({
               type="button"
               onClick={onOpenShare}
               aria-label="Chia sẻ và mã QR thiệp cưới"
-              className="inline-flex items-center justify-center w-11 h-11 rounded-full text-[var(--ink-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--accent-wax)] transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center w-11 h-11 rounded-full text-[var(--ink-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--dark-forest)] transition-colors cursor-pointer"
               title="Chia sẻ thiệp & mã QR"
             >
               <QrCode className="w-[18px] h-[18px]" strokeWidth={1.6} />
@@ -168,7 +188,11 @@ export function TopNavChrome({
                 key={link.id}
                 href={`#${link.id}`}
                 onClick={() => setDrawerOpen(false)}
-                className="flex items-center min-h-[44px] px-3 rounded-[4px] text-xs font-medium tracking-[0.14em] uppercase text-[var(--ink-primary)] hover:bg-[var(--bg-surface)]"
+                className={`flex items-center min-h-[44px] px-3 rounded-[4px] text-xs font-medium tracking-[0.14em] uppercase transition-colors ${
+                  activeSectionId === link.id
+                    ? "bg-[var(--bg-surface)] text-[var(--dark-forest)]"
+                    : "text-[var(--ink-primary)] hover:bg-[var(--bg-surface-soft)]"
+                }`}
               >
                 {link.label}
               </a>

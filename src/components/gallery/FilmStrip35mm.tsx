@@ -19,7 +19,7 @@ function SprocketRow() {
       {Array.from({ length: 28 }).map((_, i) => (
         <span
           key={i}
-          className="w-4 h-2.5 rounded-[2px] bg-[#2D2722] border border-[#3E3630]/50 shrink-0"
+          className="w-4 h-2.5 rounded-[2px] bg-[#263028] border border-[#3B4A3E]/55 shrink-0"
         />
       ))}
     </div>
@@ -30,19 +30,19 @@ export function FilmStrip35mm({ photos, onOpenLightbox }: FilmStrip35mmProps) {
   const [drifting, setDrifting] = useState(false);
 
   return (
-    <div className="rounded-[4px] bg-[var(--bg-film)] text-[#FAF7F2] border border-[#2E2722] overflow-hidden shadow-xl">
+    <div className="rounded-[4px] bg-[var(--bg-film)] text-[var(--warm-white)] border border-[#2C372E] overflow-hidden shadow-xl">
       {/* Darkroom Control Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-[#2B2520]">
-        <div className="flex items-center gap-3 text-[11px] font-medium tracking-[0.2em] uppercase text-[var(--accent-film-amber)] tabular-nums">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 px-4 sm:px-5 py-3 border-b border-[#29332B]">
+        <div className="flex items-center gap-2 text-[10px] sm:text-[11px] font-medium tracking-[0.14em] sm:tracking-[0.2em] uppercase text-[var(--accent-film-amber)] tabular-nums whitespace-nowrap">
           <span>KODAK PORTRA 400</span>
-          <span className="text-[#5F554C]">·</span>
+          <span className="text-[#566659]">·</span>
           <span>35MM CONTACT ROLL</span>
         </div>
 
         <button
           type="button"
           onClick={() => setDrifting((v) => !v)}
-          className="inline-flex items-center gap-1.5 min-h-[36px] px-3.5 rounded-full border border-[#3E3630] bg-[#221D19] text-[11px] font-medium tracking-[0.12em] uppercase text-[#FAF7F2] hover:border-[var(--accent-film-amber)] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 min-h-[36px] px-3.5 rounded-full border border-[#3C4A3F] bg-[#212A23] text-[11px] font-medium tracking-[0.12em] uppercase text-[var(--warm-white)] hover:border-[var(--accent-film-amber)] transition-colors cursor-pointer"
         >
           {drifting ? (
             <>
@@ -80,9 +80,9 @@ export function FilmStrip35mm({ photos, onOpenLightbox }: FilmStrip35mmProps) {
               >
                 <div className="flex items-center justify-between text-[10px] tracking-[0.18em] uppercase text-[var(--accent-film-amber)] tabular-nums mb-1.5 px-0.5">
                   <span>{photo.filmCode}</span>
-                  <span className="text-[#9E9184]">{photo.code}</span>
+                  <span className="text-[#94A696]">{photo.code}</span>
                 </div>
-                <div className="relative w-full aspect-[4/3] overflow-hidden border border-[#3C342E] bg-[#241F1B]">
+                <div className="relative w-full aspect-[4/3] overflow-hidden border border-[#38463B] bg-[#222B24]">
                   <Image
                     src={photo.src}
                     alt={photo.alt}
@@ -93,10 +93,10 @@ export function FilmStrip35mm({ photos, onOpenLightbox }: FilmStrip35mmProps) {
                   />
                 </div>
                 <div className="mt-2 px-0.5">
-                  <p className="font-display text-lg text-[#FAF7F2] leading-snug">
+                  <p className="font-display text-lg text-[var(--warm-white)] leading-snug">
                     {photo.title}
                   </p>
-                  <p className="text-xs text-[#B6A99C] line-clamp-1 mt-0.5">
+                  <p className="text-xs text-[#AEBEB0] line-clamp-1 mt-0.5">
                     {photo.caption}
                   </p>
                 </div>

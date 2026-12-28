@@ -1,11 +1,12 @@
 "use client";
 
 import { MotionConfig } from "framer-motion";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import type { ThemePreset, WeddingConfig } from "@/config/schema";
 import { WaxSealEnvelope } from "@/components/envelope/WaxSealEnvelope";
 import { EventSchedule } from "@/components/events/EventSchedule";
 import { LocationNavigation } from "@/components/events/LocationNavigation";
+import { CinematicScrollControl } from "@/components/extras/CinematicScrollControl";
 import { DressCodeGuide } from "@/components/extras/DressCodeGuide";
 import { FaqAccordion } from "@/components/extras/FaqAccordion";
 import { FloatingMusicPill } from "@/components/extras/FloatingMusicPill";
@@ -21,6 +22,8 @@ import { FormalInvitation } from "@/components/invitation/FormalInvitation";
 import { RsvpForm } from "@/components/rsvp/RsvpForm";
 import { LoveStory } from "@/components/story/LoveStory";
 import { ToastProvider } from "@/components/ui/ToastProvider";
+import { useCinematicAutoScroll } from "@/hooks/useCinematicAutoScroll";
+import { useWeddingAudio } from "@/hooks/useWeddingAudio";
 
 interface InvitationPageClientProps {
   wedding: WeddingConfig;
@@ -44,13 +47,7 @@ export function InvitationPageClient({
   const [shareOpen, setShareOpen] = useState(false);
   const [wishRefreshSignal, setWishRefreshSignal] = useState(0);
 
-  // Persistent Audio Player State (strictly zero autoplay before user gesture)
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const wasPlayingBeforeHideRef = useRef(false);
-  const [musicPlaying, setMusicPlaying] = useState(false);
-  const [musicError, setMusicError] = useState(false);
-
-  // Sync theme token attribute onto <html>
+  // Sync Sage Green theme attribute onto <html>
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
   }, [theme]);
@@ -69,91 +66,50 @@ export function InvitationPageClient({
     }
   }, [wedding.features.envelopeEnabled, wedding.slug]);
 
-  const ensureAudioElement = useCallback(() => {
-    if (!audioRef.current) {
-      const audio = new Audio(wedding.music.src);
-      audio.loop = true;
-      audio.preload = "none";
-      audio.volume = 0.55;
-      audio.addEventListener("error", () => {
-        setMusicError(true);
-        setMusicPlaying(false);
-      });
-      audioRef.current = audio;
-    }
-    return audioRef.current;
-  }, [wedding.music.src]);
+  // Guided wedding-film section sequence (matches Phase 9 Section 5 specification)
+  const guidedSectionIds = useMemo(() => {
+    const ids: string[] = ["hero"];
+    if (wedding.features.loveStoryEnabled) ids.push("story");
+    if (wedding.features.countdownEnabled) ids.push("countdown");
+    if (wedding.features.timelineEnabled) ids.push("timeline");
+    ids.push("invitation");
+    if (wedding.features.galleryEnabled) ids.push("gallery");
+    if (wedding.features.mapEnabled) ids.push("location");
+    if (wedding.features.dressCodeEnabled) ids.push("dresscode");
+    if (wedding.features.rsvpEnabled) ids.push("rsvp");
+    if (wedding.features.guestbookEnabled) ids.push("guestbook");
+    return ids;
+  }, [wedding.features]);
 
-  const startMusicFromGesture = useCallback(() => {
-    if (!wedding.features.musicEnabled) return;
-    const audio = ensureAudioElement();
-    setMusicError(false);
-    audio
-      .play()
-      .then(() => {
-        setMusicPlaying(true);
-        try {
-          window.sessionStorage.setItem(`wedding_music_${wedding.slug}`, "on");
-        } catch {
-          // ignore
-        }
-      })
-      .catch(() => {
-        setMusicPlaying(false);
-      });
-  }, [ensureAudioElement, wedding.features.musicEnabled, wedding.slug]);
+  // Singleton-safe wedding aisle audio player (zero autoplay before gesture; fades in to 30%)
+  const audio = useWeddingAudio({
+    src: wedding.music.src,
+    slug: wedding.slug,
+    enabled: wedding.features.musicEnabled,
+    targetVolume: 0.3,
+    fadeInMs: 2200,
+  });
 
-  const toggleMusic = useCallback(() => {
-    if (!wedding.features.musicEnabled) return;
-    const audio = ensureAudioElement();
-    if (musicPlaying) {
-      audio.pause();
-      setMusicPlaying(false);
-      try {
-        window.sessionStorage.setItem(`wedding_music_${wedding.slug}`, "off");
-      } catch {
-        // ignore
-      }
-    } else {
-      startMusicFromGesture();
-    }
-  }, [
-    ensureAudioElement,
-    musicPlaying,
-    startMusicFromGesture,
-    wedding.features.musicEnabled,
-    wedding.slug,
-  ]);
+  // Hybrid cinematic guided scroll controller (auto-starts after envelope open; yields immediately to manual scroll)
+  const cinematic = useCinematicAutoScroll({
+    sectionIds: guidedSectionIds,
+    slug: wedding.slug,
+    suspended: envelopeOpen || giftOpen || shareOpen,
+  });
 
-  // Pause audio cleanly when user switches tab/app and resume if it was playing
-  useEffect(() => {
-    const onVisibility = () => {
-      const audio = audioRef.current;
-      if (!audio) return;
-      if (document.hidden) {
-        wasPlayingBeforeHideRef.current = !audio.paused;
-        if (!audio.paused) {
-          audio.pause();
-          setMusicPlaying(false);
-        }
-      } else if (wasPlayingBeforeHideRef.current) {
-        wasPlayingBeforeHideRef.current = false;
-        audio
-          .play()
-          .then(() => setMusicPlaying(true))
-          .catch(() => setMusicPlaying(false));
-      }
-    };
-
-    document.addEventListener("visibilitychange", onVisibility);
-    return () => {
-      document.removeEventListener("visibilitychange", onVisibility);
-      audioRef.current?.pause();
-    };
-  }, []);
-
-  const handleEnvelopeComplete = useCallback(
+  // Triggered synchronously inside the click event of "Mở Thiệp Mời" / wax seal
+  const handleEnvelopeOpenGesture = useCallback(
     (withMusic: boolean) => {
+      if (withMusic) {
+        audio.startFromGesture();
+      }
+    },
+    [audio]
+  );
+
+  // Triggered once envelope choreography concludes
+  const handleEnvelopeComplete = useCallback(
+    ({ withAutoScroll }: { withAutoScroll: boolean }) => {
       setEnvelopeOpen(false);
       setHeroRevealed(true);
       try {
@@ -161,33 +117,36 @@ export function InvitationPageClient({
       } catch {
         // ignore
       }
-      if (withMusic) {
-        startMusicFromGesture();
+      if (withAutoScroll) {
+        cinematic.start();
       }
     },
-    [startMusicFromGesture, wedding.slug]
+    [cinematic, wedding.slug]
   );
 
   const handleReplayEnvelope = useCallback(() => {
+    cinematic.pause();
     window.scrollTo({ top: 0, behavior: "smooth" });
     try {
       window.sessionStorage.removeItem(`wedding_opened_${wedding.slug}`);
+      window.sessionStorage.removeItem(`wedding_autoscroll_${wedding.slug}`);
     } catch {
       // ignore
     }
     setEnvelopeOpen(true);
-  }, [wedding.slug]);
+  }, [cinematic, wedding.slug]);
 
   return (
     <MotionConfig reducedMotion="user">
       <ToastProvider>
-        <div className="min-h-[100dvh] bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
-          {/* Interactive Wax-Seal Envelope Gate */}
+        <div className="min-h-[100svh] min-h-[100dvh] bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
+          {/* Interactive Sage Green Botanical Envelope Gate */}
           {wedding.features.envelopeEnabled ? (
             <WaxSealEnvelope
               wedding={wedding}
               guestName={guestName}
               visible={envelopeOpen}
+              onOpenGesture={handleEnvelopeOpenGesture}
               onComplete={handleEnvelopeComplete}
             />
           ) : null}
@@ -196,53 +155,54 @@ export function InvitationPageClient({
           <TopNavChrome
             wedding={wedding}
             activeTheme={theme}
+            activeSectionId={cinematic.activeSectionId}
             onChangeTheme={setTheme}
             onOpenGift={() => setGiftOpen(true)}
             onOpenShare={() => setShareOpen(true)}
           />
 
           <main>
-            {/* 01. Editorial Magazine Hero */}
+            {/* 01. HERO — Full-viewport Sage Editorial Cover & Couple Names */}
             <EditorialHero
               wedding={wedding}
               guestName={guestName}
               revealed={heroRevealed}
             />
 
-            {/* 02. Formal Letterpress Invitation & Dual-Family Suite */}
-            <FormalInvitation wedding={wedding} guestName={guestName} />
-
-            {/* 03. Smart Wedding Countdown */}
-            {wedding.features.countdownEnabled ? (
-              <CountdownTimer wedding={wedding} />
-            ) : null}
-
-            {/* 04. Our Love Story Editorial Timeline */}
+            {/* 02. OUR STORY — Couple Introduction & Botanical Editorial Timeline */}
             {wedding.features.loveStoryEnabled ? (
               <LoveStory wedding={wedding} />
             ) : null}
 
-            {/* 05. Multi-Mode Photo Gallery (Swipe, Polaroid, 35mm Film, Masonry, Storytelling, Lightbox) */}
-            {wedding.features.galleryEnabled ? (
-              <GallerySection wedding={wedding} />
+            {/* 03. WEDDING COUNTDOWN — Sage Green Timepiece Band */}
+            {wedding.features.countdownEnabled ? (
+              <CountdownTimer wedding={wedding} />
             ) : null}
 
-            {/* 06. Wedding Events & Day-Of Timeline */}
+            {/* 04. WEDDING DETAILS — Ceremony Information & Day-Of Schedule */}
             {wedding.features.timelineEnabled ? (
               <EventSchedule wedding={wedding} preferredSide={preferredSide} />
             ) : null}
 
-            {/* 07. Location & Navigation (Deferred Maps, Google Maps, Directions, Parking) */}
+            {/* 05. FAMILY — Dual-Family Formal Letterpress Invitation */}
+            <FormalInvitation wedding={wedding} guestName={guestName} />
+
+            {/* 06. GALLERY — Multi-Mode Wedding Photography (Swipe, Polaroid, 35mm, Masonry, Storytelling, Lightbox) */}
+            {wedding.features.galleryEnabled ? (
+              <GallerySection wedding={wedding} />
+            ) : null}
+
+            {/* 07. LOCATION — Venue Cards, Deferred Interactive Map & Directions */}
             {wedding.features.mapEnabled ? (
               <LocationNavigation wedding={wedding} />
             ) : null}
 
-            {/* 08. Dress Code Guide */}
+            {/* 08. DRESS CODE — Sage Green Palette Swatch Guide */}
             {wedding.features.dressCodeEnabled ? (
               <DressCodeGuide wedding={wedding} />
             ) : null}
 
-            {/* 09. Live RSVP Confirmation */}
+            {/* 09. RSVP — Real SQLite Attendance Confirmation */}
             {wedding.features.rsvpEnabled ? (
               <RsvpForm
                 wedding={wedding}
@@ -251,7 +211,7 @@ export function InvitationPageClient({
               />
             ) : null}
 
-            {/* 10. Moderated Wishes Guestbook */}
+            {/* 10. WISHES — Moderated Digital Guestbook */}
             {wedding.features.guestbookEnabled ? (
               <GuestbookSection
                 wedding={wedding}
@@ -260,28 +220,41 @@ export function InvitationPageClient({
               />
             ) : null}
 
-            {/* 11. Frequently Asked Questions */}
+            {/* 11. FAQ — Helpful Guest Information */}
             {wedding.features.faqEnabled ? (
               <FaqAccordion wedding={wedding} />
             ) : null}
           </main>
 
-          {/* 12. Archival Keepsake Footer */}
+          {/* 12. Archival Botanical Keepsake Footer */}
           <FooterKeepsake
             wedding={wedding}
             onReplayEnvelope={handleReplayEnvelope}
+            onRestartPresentation={cinematic.restart}
             onOpenGift={() => setGiftOpen(true)}
             onOpenShare={() => setShareOpen(true)}
           />
 
-          {/* Floating Gesture-Only Music Pill */}
+          {/* Floating Guided Presentation Control (bottom-left, safe-area aware) */}
+          <CinematicScrollControl
+            status={cinematic.status}
+            activeSectionId={cinematic.activeSectionId}
+            activeIndex={cinematic.activeIndex}
+            totalSections={cinematic.totalSections}
+            visible={!envelopeOpen && !giftOpen && !shareOpen}
+            onPause={cinematic.pause}
+            onResume={cinematic.resume}
+            onDisable={cinematic.disable}
+          />
+
+          {/* Floating Gesture-Only Music Pill (bottom-right, safe-area aware) */}
           {wedding.features.musicEnabled && !envelopeOpen ? (
             <FloatingMusicPill
               title={wedding.music.title}
               artist={wedding.music.artist}
-              playing={musicPlaying}
-              error={musicError}
-              onToggle={toggleMusic}
+              playing={audio.playing}
+              error={audio.error}
+              onToggle={audio.toggle}
             />
           ) : null}
 

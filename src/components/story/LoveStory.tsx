@@ -3,6 +3,7 @@
 import { MapPin } from "lucide-react";
 import Image from "next/image";
 import type { WeddingConfig } from "@/config/schema";
+import { BotanicalCornerFlourish } from "@/components/ui/BotanicalMotifs";
 import { EditorialReveal } from "@/components/ui/EditorialReveal";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 
@@ -16,9 +17,14 @@ export function LoveStory({ wedding }: LoveStoryProps) {
   return (
     <section
       id="story"
-      className="py-[72px] md:py-[112px] lg:py-[140px] px-5 bg-[var(--bg-canvas)]"
+      className="relative py-16 md:py-24 lg:py-32 px-5 bg-[var(--bg-canvas)] overflow-hidden"
     >
-      <div className="max-w-[1120px] mx-auto">
+      <BotanicalCornerFlourish
+        position="top-right"
+        className="opacity-35 hidden md:block"
+      />
+
+      <div className="max-w-[1120px] mx-auto relative z-10">
         <EditorialReveal>
           <SectionHeader
             eyebrow={story.eyebrow}
@@ -27,15 +33,15 @@ export function LoveStory({ wedding }: LoveStoryProps) {
           />
         </EditorialReveal>
 
-        {/* Editorial Timeline Container */}
+        {/* Editorial Botanical Timeline Container */}
         <div className="relative mt-8 md:mt-14">
-          {/* Center architectural vertical hairline on desktop */}
+          {/* Center architectural vertical Sage hairline on desktop */}
           <div
-            className="hidden md:block absolute left-1/2 top-4 bottom-4 w-px bg-[var(--border-hairline)] -translate-x-1/2"
+            className="hidden md:block absolute left-1/2 top-4 bottom-4 w-px bg-[var(--sage-soft)]/70 -translate-x-1/2"
             aria-hidden="true"
           />
 
-          <div className="space-y-16 md:space-y-24">
+          <div className="space-y-14 md:space-y-24">
             {story.milestones.map((milestone, index) => {
               const isReversed = index % 2 === 1;
               return (
@@ -44,15 +50,15 @@ export function LoveStory({ wedding }: LoveStoryProps) {
                   delay={0.05}
                   className="relative"
                 >
-                  {/* Desktop timeline node marker */}
+                  {/* Desktop botanical timeline node marker */}
                   <div
-                    className="hidden md:flex absolute left-1/2 top-8 -translate-x-1/2 w-8 h-8 rounded-full bg-[var(--bg-canvas)] border border-[var(--accent-brass-foil)] items-center justify-center z-10"
+                    className="hidden md:flex absolute left-1/2 top-8 -translate-x-1/2 w-8 h-8 rounded-full bg-[var(--bg-elevated)] border border-[var(--sage-deep)] items-center justify-center z-10 shadow-xs"
                     aria-hidden="true"
                   >
-                    <span className="w-2 h-2 rounded-full bg-[var(--accent-wax)]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[var(--dark-forest)]" />
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-12 gap-7 md:gap-12 items-center">
+                  <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-12 items-center">
                     {/* Photo Column */}
                     <div
                       className={`md:col-span-6 ${
@@ -76,7 +82,7 @@ export function LoveStory({ wedding }: LoveStoryProps) {
                             style={{ objectPosition: milestone.image.focalPoint }}
                           />
                         </div>
-                        <div className="mt-2.5 px-1 flex items-center justify-between text-[11px] tracking-[0.16em] uppercase text-[var(--ink-muted)]">
+                        <div className="mt-2.5 px-1 flex items-center justify-between text-[11px] tracking-[0.16em] uppercase text-[var(--muted-olive)]">
                           <span className="tabular-nums">
                             CHƯƠNG {milestone.chapterNumber}
                           </span>
@@ -98,16 +104,16 @@ export function LoveStory({ wedding }: LoveStoryProps) {
                           isReversed ? "md:justify-end" : ""
                         }`}
                       >
-                        <span className="font-display italic text-3xl text-[var(--accent-brass-foil)] select-none">
+                        <span className="font-display italic text-3xl text-[var(--sage-soft)] select-none">
                           {milestone.chapterNumber}
                         </span>
-                        <span className="text-xs font-medium tracking-[0.2em] uppercase text-[var(--accent-brass-text)]">
+                        <span className="text-xs font-medium tracking-[0.2em] uppercase text-[var(--muted-olive)]">
                           {milestone.dateLabel}
                         </span>
                       </div>
 
                       <h3
-                        className="font-display font-normal text-[var(--ink-primary)] mt-2.5 leading-[1.24]"
+                        className="font-display font-normal text-[var(--ink-primary)] mt-2.5 leading-[1.22]"
                         style={{ fontSize: "clamp(1.65rem, 2.8vw, 2.35rem)" }}
                       >
                         {milestone.title}
@@ -120,7 +126,7 @@ export function LoveStory({ wedding }: LoveStoryProps) {
                       ) : null}
 
                       <div
-                        className={`w-10 h-px bg-[var(--accent-brass-foil)] my-5 ${
+                        className={`w-10 h-px bg-[var(--sage-soft)] my-4 sm:my-5 ${
                           isReversed ? "md:ml-auto" : ""
                         }`}
                         aria-hidden="true"
@@ -136,7 +142,10 @@ export function LoveStory({ wedding }: LoveStoryProps) {
                             isReversed ? "md:justify-end" : ""
                           }`}
                         >
-                          <MapPin className="w-3.5 h-3.5 text-[var(--accent-wax)]" strokeWidth={1.6} />
+                          <MapPin
+                            className="w-3.5 h-3.5 text-[var(--sage-deep)] shrink-0"
+                            strokeWidth={1.6}
+                          />
                           <span>{milestone.location}</span>
                         </p>
                       ) : null}

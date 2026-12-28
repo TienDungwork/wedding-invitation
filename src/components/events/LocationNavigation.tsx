@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import type { WeddingConfig } from "@/config/schema";
+import { OrganicSectionWave } from "@/components/ui/BotanicalMotifs";
 import { EditorialReveal } from "@/components/ui/EditorialReveal";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { useToast } from "@/components/ui/ToastProvider";
@@ -38,14 +39,13 @@ export function LocationNavigation({ wedding }: LocationNavigationProps) {
   };
 
   return (
-    <section
-      id="location"
-      className="py-[72px] md:py-[112px] px-5 bg-[var(--bg-surface)] border-y border-[var(--border-hairline)]"
-    >
+    <section id="location" className="relative bg-[var(--bg-canvas)]">
+      <OrganicSectionWave fillVar="var(--bg-surface)" />
+      <div className="py-16 md:py-24 px-5 bg-[var(--bg-surface)] paper-grain">
       <div className="max-w-[1120px] mx-auto">
         <EditorialReveal>
           <SectionHeader
-            eyebrow="ĐỊA ĐIỂM & CHỈ ĐƯỜNG"
+            eyebrow="CHƯƠNG 06 · ĐỊA ĐIỂM & CHỈ ĐƯỜNG"
             heading="Bản Đồ Đến Nơi Tổ Chức"
             subtitle="Chạm mở bản đồ tương tác hoặc chỉ đường trực tiếp qua Google Maps để di chuyển thuận tiện nhất."
           />
@@ -189,6 +189,8 @@ export function LocationNavigation({ wedding }: LocationNavigationProps) {
           })}
         </div>
       </div>
+      </div>
+      <OrganicSectionWave fillVar="var(--bg-surface)" flip />
     </section>
   );
 }

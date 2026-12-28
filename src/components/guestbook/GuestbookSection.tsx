@@ -3,6 +3,7 @@
 import { Heart, RefreshCw } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import type { WeddingConfig } from "@/config/schema";
+import { OrganicSectionWave } from "@/components/ui/BotanicalMotifs";
 import { Button } from "@/components/ui/Button";
 import { EditorialReveal } from "@/components/ui/EditorialReveal";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -55,10 +56,9 @@ export function GuestbookSection({
   }, [loadWishes, refreshSignal]);
 
   return (
-    <section
-      id="guestbook"
-      className="py-[72px] md:py-[112px] px-5 bg-[var(--bg-surface)] border-y border-[var(--border-hairline)]"
-    >
+    <section id="guestbook" className="relative bg-[var(--bg-canvas)]">
+      <OrganicSectionWave fillVar="var(--bg-surface)" />
+      <div className="py-16 md:py-24 px-5 bg-[var(--bg-surface)] paper-grain">
       <div className="max-w-[1040px] mx-auto">
         <EditorialReveal>
           <SectionHeader
@@ -128,6 +128,8 @@ export function GuestbookSection({
           </>
         )}
       </div>
+      </div>
+      <OrganicSectionWave fillVar="var(--bg-surface)" flip />
     </section>
   );
 }

@@ -164,7 +164,7 @@ export function FullscreenLightbox({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: prefersReduced ? 0.1 : 0.25 }}
-          className="fixed inset-0 z-[70] h-[100dvh] bg-[#110F0D] text-[#FAF7F2] flex flex-col justify-between select-none"
+          className="fixed inset-0 z-[70] h-[100dvh] bg-[var(--bg-film)] text-[var(--warm-white)] flex flex-col justify-between select-none"
         >
           {/* Top Bar */}
           <div className="flex items-center justify-between px-4 sm:px-6 pt-[calc(0.75rem+env(safe-area-inset-top))] pb-3 border-b border-white/10">
@@ -174,7 +174,7 @@ export function FullscreenLightbox({
                 {String(photos.length).padStart(2, "0")}
               </span>
               <span className="text-white/30 hidden sm:inline">·</span>
-              <span className="text-xs tracking-[0.14em] uppercase text-[#FAF7F2]/85 truncate hidden sm:inline">
+              <span className="text-xs tracking-[0.14em] uppercase text-[var(--warm-white)]/85 truncate hidden sm:inline">
                 {current.code} — {current.title}
               </span>
             </div>
@@ -276,12 +276,12 @@ export function FullscreenLightbox({
           </div>
 
           {/* Caption + Thumbnail Strip */}
-          <div className="px-4 sm:px-6 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))] border-t border-white/10 bg-[#12100E]/90">
+          <div className="px-4 sm:px-6 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))] border-t border-white/10 bg-[var(--bg-scrim)]/95">
             <div className="text-center max-w-2xl mx-auto mb-3">
               <p className="text-[11px] font-medium tracking-[0.2em] uppercase text-[var(--accent-film-amber)]">
                 {current.code} — {current.title}
               </p>
-              <p className="font-editorial italic text-sm text-[#FAF7F2]/85 mt-1">
+              <p className="font-editorial italic text-sm text-[var(--warm-white)]/85 mt-1">
                 {current.caption}
               </p>
             </div>

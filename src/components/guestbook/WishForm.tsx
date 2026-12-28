@@ -154,7 +154,7 @@ export function WishForm({
             maxLength={60}
             value={relationship}
             onChange={(e) => setRelationship(e.target.value)}
-            placeholder="Bạn đại học, đồng nghiệp, họ hàng..."
+            placeholder="Bạn đại học, đồng nghiệp..."
             className="w-full min-h-[46px] px-3.5 rounded-[4px] bg-[var(--bg-elevated)] border border-[var(--border-input)] text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-wax)]"
           />
         </div>
@@ -185,7 +185,7 @@ export function WishForm({
         </p>
         <Button
           type="submit"
-          variant="primary"
+          variant="accent"
           disabled={submitting}
           className="shrink-0 text-xs uppercase tracking-[0.12em]"
         >

@@ -24,7 +24,7 @@ interface EventScheduleProps {
 }
 
 function TimelineIcon({ kind }: { kind: WeddingEvent["timeline"][number]["icon"] }) {
-  const cls = "w-4 h-4 text-[var(--accent-wax)]";
+  const cls = "w-4 h-4 text-[var(--dark-forest)]";
   switch (kind) {
     case "welcome":
       return <Sparkles className={cls} strokeWidth={1.6} />;
@@ -59,7 +59,7 @@ export function EventSchedule({ wedding, preferredSide }: EventScheduleProps) {
   return (
     <section
       id="timeline"
-      className="py-[72px] md:py-[112px] lg:py-[136px] px-5 bg-[var(--bg-canvas)]"
+      className="py-16 md:py-24 lg:py-28 px-5 bg-[var(--bg-canvas)]"
     >
       <div className="max-w-[980px] mx-auto">
         <EditorialReveal>
@@ -75,7 +75,7 @@ export function EventSchedule({ wedding, preferredSide }: EventScheduleProps) {
           <div
             role="tablist"
             aria-label="Chọn sự kiện đám cưới"
-            className="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-8"
+            className="flex flex-wrap items-center justify-center gap-2 pb-2 mb-8"
           >
             {enabledEvents.map((ev, idx) => {
               const active = idx === selectedIndex;
@@ -86,10 +86,10 @@ export function EventSchedule({ wedding, preferredSide }: EventScheduleProps) {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSelectedIndex(idx)}
-                  className={`min-h-[44px] px-5 py-2 rounded-[4px] border text-xs font-medium tracking-[0.12em] uppercase whitespace-nowrap transition-all cursor-pointer ${
+                  className={`min-h-[44px] px-4 sm:px-5 py-2 rounded-[4px] border text-xs font-medium tracking-[0.11em] uppercase transition-all cursor-pointer ${
                     active
-                      ? "bg-[var(--ink-primary)] text-[var(--ink-inverse)] border-[var(--ink-primary)]"
-                      : "bg-[var(--bg-elevated)] text-[var(--ink-secondary)] border-[var(--border-hairline)] hover:border-[var(--ink-primary)]"
+                      ? "bg-[var(--dark-forest)] text-[var(--warm-white)] border-[var(--dark-forest)]"
+                      : "bg-[var(--bg-elevated)] text-[var(--ink-secondary)] border-[var(--border-hairline)] hover:border-[var(--sage-deep)]"
                   }`}
                 >
                   {ev.title}
@@ -134,7 +134,7 @@ export function EventSchedule({ wedding, preferredSide }: EventScheduleProps) {
                 <a
                   href={`/api/calendar?slug=${encodeURIComponent(wedding.slug)}&eventId=${encodeURIComponent(activeEvent.id)}`}
                   download
-                  className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-[4px] bg-[var(--ink-primary)] text-[var(--ink-inverse)] text-xs font-medium tracking-[0.1em] uppercase hover:opacity-90 transition-opacity"
+                  className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-[4px] bg-[var(--dark-forest)] text-[var(--warm-white)] text-xs font-medium tracking-[0.1em] uppercase hover:bg-[var(--dark-forest-hover)] transition-colors"
                 >
                   <CalendarPlus className="w-4 h-4" strokeWidth={1.6} />
                   <span>Tải Lịch (.ics)</span>

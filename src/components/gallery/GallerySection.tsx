@@ -41,7 +41,7 @@ export function GallerySection({ wedding }: GallerySectionProps) {
   return (
     <section
       id="gallery"
-      className="py-[72px] md:py-[112px] lg:py-[140px] px-5 bg-[var(--bg-surface)] border-y border-[var(--border-hairline)]"
+      className="py-16 md:py-24 lg:py-28 px-5 bg-[var(--bg-canvas)]"
     >
       <div className="max-w-[1240px] mx-auto">
         <EditorialReveal>

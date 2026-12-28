@@ -23,7 +23,7 @@ export function PolaroidCollage({
           style={{
             transform: `rotate(${photo.polaroidTiltDeg}deg)`,
           }}
-          className="group bg-[#FFFDF9] p-3 pb-11 rounded-[3px] border border-[var(--border-hairline)] shadow-[var(--shadow-polaroid)] hover:shadow-[var(--shadow-polaroid-hover)] hover:rotate-0 hover:-translate-y-1.5 transition-all duration-400 ease-out cursor-pointer text-left focus-visible:rotate-0"
+          className="group bg-[var(--warm-white)] p-3 pb-11 rounded-[3px] border border-[var(--border-hairline)] shadow-[var(--shadow-polaroid)] hover:shadow-[var(--shadow-polaroid-hover)] hover:rotate-0 hover:-translate-y-1.5 transition-all duration-400 ease-out cursor-pointer text-left focus-visible:rotate-0"
         >
           <div className="relative w-full aspect-[4/4.3] overflow-hidden rounded-[1px] bg-[var(--bg-surface)]">
             <Image

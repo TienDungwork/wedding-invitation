@@ -3,6 +3,7 @@
 import { AlertCircle, Check, Loader2, Minus, Plus } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { WeddingConfig } from "@/config/schema";
+import { BotanicalCornerFlourish } from "@/components/ui/BotanicalMotifs";
 import { Button } from "@/components/ui/Button";
 import { EditorialReveal } from "@/components/ui/EditorialReveal";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -171,8 +172,12 @@ export function RsvpForm({
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="bg-[var(--bg-elevated)] border border-[var(--border-hairline)] rounded-[6px] shadow-[var(--shadow-card)] p-6 sm:p-10 space-y-6"
+              className="relative bg-[var(--bg-elevated)] border border-[var(--border-hairline)] rounded-[6px] shadow-[var(--shadow-card)] p-6 sm:p-10 space-y-6 overflow-hidden"
             >
+              <BotanicalCornerFlourish
+                position="top-right"
+                className="opacity-35"
+              />
               {/* Hidden honeypot input (must stay empty for genuine guests) */}
               <div className="hidden" aria-hidden="true">
                 <label htmlFor="rsvp-website">Website</label>

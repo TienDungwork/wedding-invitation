@@ -103,10 +103,10 @@ export function SwipeDeck({
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                       style={{ objectPosition: photo.focalPoint }}
                     />
-                    <span className="absolute top-3 left-3 px-2.5 py-1 bg-[#171412]/65 backdrop-blur-sm text-[10px] font-medium tracking-[0.18em] uppercase text-[#FAF7F2] tabular-nums">
+                    <span className="absolute top-3 left-3 px-2.5 py-1 bg-[var(--bg-scrim)]/70 backdrop-blur-sm text-[10px] font-medium tracking-[0.18em] uppercase text-[var(--warm-white)] tabular-nums">
                       {photo.code}
                     </span>
-                    <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#171412]/65 backdrop-blur-sm text-[11px] text-[#FAF7F2] opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+                    <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--bg-scrim)]/70 backdrop-blur-sm text-[11px] text-[var(--warm-white)] opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
                       <Expand className="w-3.5 h-3.5" strokeWidth={1.6} />
                       <span>Phóng to</span>
                     </span>

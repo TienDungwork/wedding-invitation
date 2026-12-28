@@ -41,7 +41,7 @@ export function GalleryModeSwitcher({
       <div
         role="tablist"
         aria-label="Chế độ hiển thị album ảnh"
-        className="flex flex-wrap items-center justify-center gap-1 p-1.5 rounded-[14px] sm:rounded-full bg-[var(--bg-elevated)] border border-[var(--border-hairline)] shadow-xs max-w-full"
+        className="flex flex-wrap items-center justify-center gap-1 p-1 sm:p-1.5 rounded-[14px] sm:rounded-full bg-[var(--bg-elevated)] border border-[var(--border-hairline)] shadow-xs max-w-full"
       >
         {MODES.map((item) => {
           const Icon = item.icon;
@@ -53,7 +53,7 @@ export function GalleryModeSwitcher({
               role="tab"
               aria-selected={active}
               onClick={() => onChange(item.id)}
-              className={`relative inline-flex items-center gap-1.5 min-h-[40px] px-3.5 sm:px-4 rounded-full text-xs font-medium tracking-[0.06em] whitespace-nowrap transition-colors cursor-pointer ${
+              className={`relative inline-flex items-center gap-1 sm:gap-1.5 min-h-[38px] sm:min-h-[40px] px-2.5 sm:px-4 rounded-full text-[11px] sm:text-xs font-medium tracking-[0.04em] sm:tracking-[0.06em] whitespace-nowrap transition-colors cursor-pointer ${
                 active
                   ? "text-[var(--ink-inverse)]"
                   : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
@@ -67,7 +67,7 @@ export function GalleryModeSwitcher({
                       ? { duration: 0.05 }
                       : { type: "spring", stiffness: 360, damping: 30 }
                   }
-                  className="absolute inset-0 rounded-full bg-[var(--ink-primary)] -z-0"
+                  className="absolute inset-0 rounded-full bg-[var(--dark-forest)] -z-0"
                 />
               ) : null}
               <Icon className="w-3.5 h-3.5 relative z-10" strokeWidth={1.6} />
