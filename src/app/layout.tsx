@@ -41,14 +41,14 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#FAF7F2",
+  themeColor: "#F1F3EC",
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_ORIGIN || "http://127.0.0.1:3000"),
   title: "Thiệp Mời Cưới Điện Tử",
   description:
-    "Trải nghiệm thiệp mời cưới điện tử phong cách editorial tinh tế và trang trọng.",
+    "Trải nghiệm thiệp mời cưới điện tử phong cách Sage Green editorial tinh tế và trang trọng.",
 };
 
 export default function RootLayout({
@@ -59,7 +59,7 @@ export default function RootLayout({
   return (
     <html
       lang="vi"
-      data-theme="ivory-atelier"
+      data-theme="sage-editorial"
       className={`${cormorant.variable} ${lora.variable} ${beVietnamPro.variable} ${charm.variable}`}
     >
       <body className="antialiased selection:bg-[var(--accent-wax)] selection:text-[var(--ink-inverse)]">

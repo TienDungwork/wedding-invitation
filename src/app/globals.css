@@ -1,91 +1,187 @@
 @import "tailwindcss";
 
+/*
+ * PHASE 9 — OFFICIAL SAGE GREEN BOTANICAL EDITORIAL DESIGN SYSTEM
+ * All color tokens are centralized here; components must reference CSS variables
+ * rather than scattering hardcoded hex values.
+ */
 :root,
-[data-theme="ivory-atelier"] {
-  --bg-canvas: #faf7f2;
-  --bg-surface: #f3ede2;
-  --bg-elevated: #fffdf9;
-  --bg-film: #171412;
+[data-theme="sage-editorial"] {
+  /* Core Official Sage Green Palette */
+  --sage-deep: #879b83;
+  --sage-soft: #a8b9a0;
+  --sage-pale: #d4ded0;
+  --warm-ivory: #f1f3ec;
 
-  --ink-primary: #1f1a17;
-  --ink-secondary: #4a403a;
-  --ink-muted: #6e6259;
-  --ink-inverse: #faf7f2;
+  /* Supporting Botanical Palette */
+  --dark-forest: #465b49;
+  --dark-forest-hover: #384a3b;
+  --muted-olive: #697b65;
+  --warm-white: #fafaf6;
+  --soft-text: #687165;
 
-  --accent-wax: #6b1d2a;
-  --accent-wax-hover: #53141f;
-  --accent-brass-text: #7c5e2a;
-  --accent-brass-foil: #c5a46d;
-  --accent-film-amber: #d4a359;
+  /* Semantic Surface Tokens */
+  --bg-canvas: var(--warm-ivory);
+  --bg-surface: var(--sage-pale);
+  --bg-surface-soft: #e4ebe0;
+  --bg-elevated: var(--warm-white);
+  --bg-film: #181e19;
+  --bg-scrim: #18211a;
 
-  --border-hairline: #ddd3c4;
-  --border-input: #8c7e72;
-  --focus-ring: #6b1d2a;
+  /* Semantic Typography Tokens (WCAG 2.1 AA/AAA on #F1F3EC, #FAFAF6, #D4DED0) */
+  --ink-primary: #253027;
+  --ink-secondary: #435045;
+  --ink-muted: var(--soft-text);
+  --ink-inverse: var(--warm-white);
 
-  --state-success: #2d5a3d;
-  --state-success-bg: #eef4f0;
-  --state-warning: #7a4f0b;
-  --state-warning-bg: #faf3e6;
-  --state-error: #9b2226;
-  --state-error-bg: #fbefee;
+  /* Semantic Brand & Accent Tokens */
+  --accent-primary: var(--sage-deep);
+  --accent-primary-deep: var(--dark-forest);
+  --accent-wax: var(--dark-forest);
+  --accent-wax-hover: var(--dark-forest-hover);
+  --accent-wax-mid: var(--sage-deep);
+  --accent-wax-highlight: var(--sage-soft);
+  --accent-brass-text: var(--muted-olive);
+  --accent-brass-foil: var(--sage-soft);
+  --accent-film-amber: #c2d1bb;
 
-  --shadow-card: 0 1px 2px rgba(31, 26, 23, 0.04),
-    0 8px 24px -10px rgba(31, 26, 23, 0.09);
-  --shadow-envelope: 0 28px 64px -16px rgba(31, 26, 23, 0.24),
-    0 6px 16px rgba(31, 26, 23, 0.09);
-  --shadow-wax-seal: 0 8px 18px rgba(56, 12, 20, 0.4),
-    inset 0 2px 3px rgba(255, 232, 215, 0.24),
-    inset 0 -3px 6px rgba(36, 6, 11, 0.45);
-  --shadow-polaroid: 0 10px 26px -6px rgba(31, 26, 23, 0.15),
-    0 2px 6px rgba(31, 26, 23, 0.06);
-  --shadow-polaroid-hover: 0 22px 44px -10px rgba(31, 26, 23, 0.24),
-    0 6px 16px rgba(31, 26, 23, 0.08);
-  --shadow-floating-pill: 0 10px 30px -6px rgba(31, 26, 23, 0.18),
-    0 0 0 1px rgba(221, 211, 196, 0.85);
+  /* Borders & Focus */
+  --border-hairline: #c7d3c2;
+  --border-subtle: #dae3d6;
+  --border-input: #8b9b87;
+  --focus-ring: var(--dark-forest);
+
+  /* Feedback States */
+  --state-success: #355a3e;
+  --state-success-bg: #e8f1e9;
+  --state-warning: #6e5928;
+  --state-warning-bg: #f5f1e2;
+  --state-error: #8c3832;
+  --state-error-bg: #f8ecea;
+
+  /* Restrained Organic Shadows (no heavy SaaS drop shadows) */
+  --shadow-card: 0 1px 2px rgba(37, 48, 39, 0.04),
+    0 10px 26px -14px rgba(37, 48, 39, 0.11);
+  --shadow-envelope: 0 24px 56px -18px rgba(37, 48, 39, 0.22),
+    0 6px 18px -6px rgba(37, 48, 39, 0.08);
+  --shadow-wax-seal: 0 8px 18px rgba(37, 48, 39, 0.28),
+    inset 0 2px 3px rgba(250, 250, 246, 0.3),
+    inset 0 -3px 6px rgba(37, 48, 39, 0.32);
+  --shadow-polaroid: 0 10px 24px -8px rgba(37, 48, 39, 0.14),
+    0 2px 6px rgba(37, 48, 39, 0.05);
+  --shadow-polaroid-hover: 0 20px 40px -12px rgba(37, 48, 39, 0.2),
+    0 6px 14px rgba(37, 48, 39, 0.07);
+  --shadow-floating-pill: 0 8px 26px -6px rgba(37, 48, 39, 0.18),
+    0 0 0 1px rgba(199, 211, 194, 0.9);
 }
 
+/* Harmonized Deep Forest 35mm Keepsake Variant (used on /i/cinematic-film) */
 [data-theme="cinematic-memory"] {
-  --bg-canvas: #f5efe6;
-  --bg-surface: #eae0d2;
-  --bg-elevated: #fbf7f0;
-  --bg-film: #171412;
+  --sage-deep: #788d74;
+  --sage-soft: #9bb094;
+  --sage-pale: #cbd7c6;
+  --warm-ivory: #edf0e7;
 
-  --ink-primary: #221b17;
-  --ink-secondary: #52453c;
-  --ink-muted: #6b5c51;
-  --ink-inverse: #f5efe6;
+  --dark-forest: #354938;
+  --dark-forest-hover: #29392b;
+  --muted-olive: #586b54;
+  --warm-white: #f8f9f4;
+  --soft-text: #5d675b;
 
-  --accent-wax: #8c3b2b;
-  --accent-wax-hover: #702d20;
-  --accent-brass-text: #75542b;
-  --accent-brass-foil: #c49a62;
-  --accent-film-amber: #d4a359;
+  --bg-canvas: var(--warm-ivory);
+  --bg-surface: var(--sage-pale);
+  --bg-surface-soft: #dde6d8;
+  --bg-elevated: var(--warm-white);
+  --bg-film: #151b16;
+  --bg-scrim: #151e16;
 
-  --border-hairline: #d6c9b8;
-  --border-input: #857467;
-  --focus-ring: #8c3b2b;
+  --ink-primary: #1f2a21;
+  --ink-secondary: #3b493d;
+  --ink-muted: var(--soft-text);
+  --ink-inverse: var(--warm-white);
+
+  --accent-primary: var(--sage-deep);
+  --accent-primary-deep: var(--dark-forest);
+  --accent-wax: var(--dark-forest);
+  --accent-wax-hover: var(--dark-forest-hover);
+  --accent-wax-mid: var(--sage-deep);
+  --accent-wax-highlight: var(--sage-soft);
+  --accent-brass-text: var(--muted-olive);
+  --accent-brass-foil: var(--sage-soft);
+  --accent-film-amber: #c7d6c0;
+
+  --border-hairline: #bcc9b7;
+  --border-subtle: #d2ddcd;
+  --border-input: #7f917c;
+  --focus-ring: var(--dark-forest);
 }
 
+/* Soft Botanical Mist Variant */
 [data-theme="modern-romantic"] {
-  --bg-canvas: #fbf8f6;
-  --bg-surface: #f4ecea;
-  --bg-elevated: #ffffff;
-  --bg-film: #1b1719;
+  --sage-deep: #8ca089;
+  --sage-soft: #b2c2ab;
+  --sage-pale: #dce4d8;
+  --warm-ivory: #f5f6f1;
 
-  --ink-primary: #262022;
-  --ink-secondary: #564b4e;
-  --ink-muted: #6f6165;
-  --ink-inverse: #fbf8f6;
+  --dark-forest: #4d6250;
+  --dark-forest-hover: #3e5041;
+  --muted-olive: #6f816b;
+  --warm-white: #fcfcf9;
+  --soft-text: #6a7368;
 
-  --accent-wax: #7a3b48;
-  --accent-wax-hover: #602d38;
-  --accent-brass-text: #3e5847;
-  --accent-brass-foil: #bfa28f;
-  --accent-film-amber: #d6b289;
+  --bg-canvas: var(--warm-ivory);
+  --bg-surface: var(--sage-pale);
+  --bg-surface-soft: #e9efe6;
+  --bg-elevated: var(--warm-white);
+  --bg-film: #1b221c;
+  --bg-scrim: #1b241d;
 
-  --border-hairline: #e3d5d2;
-  --border-input: #8f7f83;
-  --focus-ring: #7a3b48;
+  --ink-primary: #28332a;
+  --ink-secondary: #48564a;
+  --ink-muted: var(--soft-text);
+  --ink-inverse: var(--warm-white);
+
+  --accent-primary: var(--sage-deep);
+  --accent-primary-deep: var(--dark-forest);
+  --accent-wax: var(--dark-forest);
+  --accent-wax-hover: var(--dark-forest-hover);
+  --accent-wax-mid: var(--sage-deep);
+  --accent-wax-highlight: var(--sage-soft);
+  --accent-brass-text: var(--muted-olive);
+  --accent-brass-foil: var(--sage-soft);
+  --accent-film-amber: #ccd9c6;
+
+  --border-hairline: #cfd9ca;
+  --border-subtle: #e0e7dc;
+  --border-input: #94a390;
+  --focus-ring: var(--dark-forest);
+}
+
+/* Legacy preset alias mapped cleanly to Sage Green Editorial */
+[data-theme="ivory-atelier"] {
+  --bg-canvas: #f1f3ec;
+  --bg-surface: #d4ded0;
+  --bg-surface-soft: #e4ebe0;
+  --bg-elevated: #fafaf6;
+  --bg-film: #181e19;
+  --bg-scrim: #18211a;
+  --ink-primary: #253027;
+  --ink-secondary: #435045;
+  --ink-muted: #687165;
+  --ink-inverse: #fafaf6;
+  --accent-primary: #879b83;
+  --accent-primary-deep: #465b49;
+  --accent-wax: #465b49;
+  --accent-wax-hover: #384a3b;
+  --accent-wax-mid: #879b83;
+  --accent-wax-highlight: #a8b9a0;
+  --accent-brass-text: #697b65;
+  --accent-brass-foil: #a8b9a0;
+  --accent-film-amber: #c2d1bb;
+  --border-hairline: #c7d3c2;
+  --border-subtle: #dae3d6;
+  --border-input: #8b9b87;
+  --focus-ring: #465b49;
 }
 
 @theme inline {
@@ -104,11 +200,17 @@ html {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Temporarily disables CSS smooth scrolling while programmatic rAF cinematic glide runs */
+html.cinematic-scrolling {
+  scroll-behavior: auto !important;
+}
+
 body {
   background-color: var(--bg-canvas);
   color: var(--ink-primary);
   font-family: var(--font-be-vietnam), system-ui, -apple-system, sans-serif;
   overflow-x: clip;
+  min-height: 100svh;
   min-height: 100dvh;
 }
 
@@ -128,18 +230,18 @@ body {
   font-variant-numeric: tabular-nums lining-nums;
 }
 
-/* Editorial paper grain overlay using delicate pure-CSS dot/fiber modulation (zero external raster assets) */
+/* Subtle cotton-botanical paper texture using pure CSS dot/fiber modulation */
 .paper-grain {
   background-image: radial-gradient(
-      rgba(31, 26, 23, 0.028) 1px,
+      rgba(70, 91, 73, 0.036) 1px,
       transparent 0
     ),
-    radial-gradient(rgba(197, 164, 109, 0.035) 1px, transparent 0);
-  background-size: 24px 24px, 36px 36px;
-  background-position: 0 0, 12px 12px;
+    radial-gradient(rgba(135, 155, 131, 0.045) 1px, transparent 0);
+  background-size: 26px 26px, 40px 40px;
+  background-position: 0 0, 13px 13px;
 }
 
-/* Letterpress double border frame */
+/* Fine stationery letterpress double border frame */
 .letterpress-frame {
   position: relative;
   background-color: var(--bg-elevated);
@@ -150,8 +252,8 @@ body {
 .letterpress-frame::after {
   content: "";
   position: absolute;
-  inset: 7px;
-  border: 1px solid color-mix(in srgb, var(--accent-brass-foil) 48%, transparent);
+  inset: 8px;
+  border: 1px solid color-mix(in srgb, var(--sage-soft) 58%, transparent);
   pointer-events: none;
 }
 
@@ -161,11 +263,11 @@ body {
   outline-offset: 3px;
 }
 
-/* Subtle equalizer bars for floating music pill (GPU transform scaleY only) */
+/* Subtle audio waveform bars for floating music pill (GPU transform scaleY only) */
 @keyframes eq-bar {
   0%,
   100% {
-    transform: scaleY(0.32);
+    transform: scaleY(0.28);
   }
   50% {
     transform: scaleY(1);
@@ -173,16 +275,39 @@ body {
 }
 
 .animate-eq-1 {
-  animation: eq-bar 0.9s ease-in-out infinite;
+  animation: eq-bar 0.92s ease-in-out infinite;
   transform-origin: bottom;
 }
 .animate-eq-2 {
-  animation: eq-bar 0.72s ease-in-out 0.18s infinite;
+  animation: eq-bar 0.7s ease-in-out 0.16s infinite;
   transform-origin: bottom;
 }
 .animate-eq-3 {
-  animation: eq-bar 1.05s ease-in-out 0.34s infinite;
+  animation: eq-bar 1.04s ease-in-out 0.32s infinite;
   transform-origin: bottom;
+}
+.animate-eq-4 {
+  animation: eq-bar 0.82s ease-in-out 0.44s infinite;
+  transform-origin: bottom;
+}
+
+/* Gentle floating botanical drift for envelope backdrop */
+@keyframes botanical-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(3deg);
+  }
+}
+
+.animate-botanical-float {
+  animation: botanical-float 7s ease-in-out infinite;
+}
+
+.animate-botanical-float-slow {
+  animation: botanical-float 9.5s ease-in-out 1.4s infinite;
 }
 
 /* 35mm Film Strip continuous subtle cinema drift */
@@ -228,6 +353,9 @@ body {
   .animate-eq-1,
   .animate-eq-2,
   .animate-eq-3,
+  .animate-eq-4,
+  .animate-botanical-float,
+  .animate-botanical-float-slow,
   .animate-film-drift {
     animation: none !important;
   }

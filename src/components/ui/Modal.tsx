@@ -45,7 +45,7 @@ export function Modal({ open, onClose, title, eyebrow, children }: ModalProps) {
           aria-label={title}
         >
           <motion.div
-            className="fixed inset-0 bg-[#171412]/65 backdrop-blur-[4px]"
+            className="fixed inset-0 bg-[var(--bg-scrim)]/65 backdrop-blur-[4px]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

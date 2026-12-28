@@ -38,8 +38,8 @@ export function QrCodeSvg({
         width: size,
         margin: 2,
         color: {
-          dark: "#1F1A17",
-          light: "#FFFDF9",
+          dark: "#253027",
+          light: "#FAFAF6",
         },
         errorCorrectionLevel: "M",
       },
@@ -67,7 +67,7 @@ export function QrCodeSvg({
 
   return (
     <div className="flex flex-col items-center gap-3">
-      <div className="p-3 bg-[#FFFDF9] border border-[var(--border-hairline)] rounded-[6px] shadow-sm inline-flex">
+      <div className="p-3 bg-[var(--bg-elevated)] border border-[var(--border-hairline)] rounded-[4px] shadow-sm inline-flex">
         <canvas
           ref={canvasRef}
           width={size}

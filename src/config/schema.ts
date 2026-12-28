@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 export const ThemePresetSchema = z.enum([
+  "sage-editorial",
   "ivory-atelier",
   "cinematic-memory",
   "modern-romantic",
@@ -137,7 +138,7 @@ export const WeddingConfigSchema = z.object({
     platformSignature: z.string().optional(),
   }),
   theme: z.object({
-    preset: ThemePresetSchema.default("ivory-atelier"),
+    preset: ThemePresetSchema.default("sage-editorial"),
     allowGuestThemePreview: z.boolean().default(true),
   }),
   features: z.object({

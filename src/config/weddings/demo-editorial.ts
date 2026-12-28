@@ -1,7 +1,7 @@
 import { WeddingConfigSchema, type WeddingConfig } from "../schema";
 
 /**
- * Flagship Demo Configuration — Ivory Atelier (Editorial Luxury + 35mm Keepsake)
+ * Flagship Demo Configuration — Sage Green Botanical Editorial
  *
  * Notice: All names, dates, venues, family names, and bank details below are
  * neutral editorial DEMO placeholders. Replace this single file (or add a new
@@ -15,7 +15,7 @@ const rawDemoEditorial: WeddingConfig = {
     locale: "vi",
   },
   theme: {
-    preset: "ivory-atelier",
+    preset: "sage-editorial",
     allowGuestThemePreview: true,
   },
   features: {
@@ -53,10 +53,10 @@ const rawDemoEditorial: WeddingConfig = {
     eyebrow: "THIỆP MỜI CƯỚI",
     defaultGuestGreeting: "Quý Khách & Gia Đình",
     invitationLine: "Trân trọng gửi đến bạn lời mời chung vui trong ngày trọng đại",
-    sealLabel: "Nhấn dấu sáp để mở thiệp",
+    sealLabel: "Chạm dấu sáp để mở thiệp",
     openCta: "Mở Thiệp Mời",
-    openWithMusicCta: "Mở Thiệp Kèm Nhạc",
-    skipCta: "Vào nội dung ngay",
+    openWithMusicCta: "Mở Thiệp Mời",
+    skipCta: "Vào nhanh",
     stampDate: "16.10.27",
   },
   hero: {
@@ -74,7 +74,7 @@ const rawDemoEditorial: WeddingConfig = {
     },
   },
   invitation: {
-    eyebrow: "TRÂN TRỌNG KÍNH MỜI",
+    eyebrow: "CHƯƠNG 04 · TRÂN TRỌNG KÍNH MỜI",
     heading: "Lời Mời Thành Hôn",
     salutationPrefix: "Kính gửi",
     defaultGuestName: "Quý Khách Cùng Gia Đình",
@@ -98,7 +98,7 @@ const rawDemoEditorial: WeddingConfig = {
     },
   },
   countdown: {
-    eyebrow: "ĐẾM NGƯỢC KHOẢNH KHẮC",
+    eyebrow: "CHƯƠNG 02 · ĐẾM NGƯỢC KHOẢNH KHẮC",
     heading: "Hẹn Gặp Nhau Trong Ngày Vui",
     subtitle: "Thứ Bảy, ngày 16 tháng 10 năm 2027 · 18:00",
     targetIso: "2027-10-16T18:00:00+07:00",
@@ -184,7 +184,7 @@ const rawDemoEditorial: WeddingConfig = {
     ],
   },
   gallery: {
-    eyebrow: "CHƯƠNG 02 · ALBUM KỶ NIỆM",
+    eyebrow: "CHƯƠNG 05 · ALBUM KỶ NIỆM",
     heading: "Ký Ức Qua Từng Khung Hình",
     subtitle:
       "Vuốt nhẹ sang trái hoặc phải, chuyển đổi giữa các góc nhìn album hoặc chạm vào từng bức ảnh để thưởng thức toàn màn hình.",
@@ -379,10 +379,10 @@ const rawDemoEditorial: WeddingConfig = {
       isoEnd: "2027-10-16T21:30:00+07:00",
       timezone: "Asia/Ho_Chi_Minh",
       venueName: "Sảnh Tiệc Cưới Chính",
-      hallName: "Sảnh Ivory Pavilion · Tầng 2",
+      hallName: "Sảnh Sage Garden Pavilion · Tầng 2",
       address: "Địa chỉ trung tâm tổ chức tiệc cưới",
       parkingNote: "Miễn phí giữ xe máy & ô tô hầm B2; có nhân viên valet đón khách tại cổng chính.",
-      dressCodeNote: "Formal / Cocktail — Tông màu Ngà, Be, Nâu Trầm, Xanh Olive hoặc Đỏ Rượu.",
+      dressCodeNote: "Formal / Cocktail — Tông màu Trắng Ngà, Xanh Sage, Xanh Olive hoặc Rêu Trầm.",
       googleMapsUrl: "https://maps.google.com/?q=10.7769,106.7032",
       directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=10.7769,106.7032",
       mapCoordinates: { lat: 10.7769, lng: 106.7032 },
@@ -452,7 +452,7 @@ const rawDemoEditorial: WeddingConfig = {
     },
   ],
   rsvp: {
-    eyebrow: "CHƯƠNG 04 · XÁC NHẬN THAM DỰ",
+    eyebrow: "CHƯƠNG 07 · XÁC NHẬN THAM DỰ",
     heading: "Phản Hồi Lời Mời (RSVP)",
     subtitle:
       "Để gia đình chuẩn bị chỗ ngồi và thực đơn chu đáo nhất, xin Quý khách vui lòng xác nhận tham dự trước ngày 05 tháng 10 năm 2027.",
@@ -462,7 +462,7 @@ const rawDemoEditorial: WeddingConfig = {
     wishPlaceholder: "Gửi vài dòng chúc phúc ấm áp đến cô dâu & chú rể...",
   },
   guestbook: {
-    eyebrow: "SỔ LƯU BÚT ĐIỆN TỬ",
+    eyebrow: "CHƯƠNG 08 · SỔ LƯU BÚT ĐIỆN TỬ",
     heading: "Lời Chúc Từ Người Thương",
     subtitle:
       "Mỗi lời chúc là một trang ký ức đẹp mà chúng tôi sẽ nâng niu mãi về sau.",
@@ -498,23 +498,23 @@ const rawDemoEditorial: WeddingConfig = {
     ],
   },
   music: {
-    title: "Serenade in Ivory",
-    artist: "Piano & Strings (Original)",
-    src: "/audio/wedding-serenade.mp3",
-    licenseNote: "Nhạc không lời nguyên bản miễn phí bản quyền (100% copyright-safe).",
+    title: "Lễ Đường Bình Yên",
+    artist: "Piano, Strings & Harp (Original)",
+    src: "/audio/wedding-aisle-processional.mp3",
+    licenseNote: "Nhạc lễ đường không lời nguyên bản miễn phí bản quyền (100% copyright-safe).",
   },
   dressCode: {
     eyebrow: "GỢI Ý TRANG PHỤC",
     heading: "Dress Code",
     description:
-      "Sự thoải mái của Quý khách luôn là ưu tiên hàng đầu. Nếu có thể, chúng tôi rất vui khi thấy những sắc thái trầm ấm, thanh lịch hòa cùng không gian buổi tiệc.",
+      "Sự thoải mái của Quý khách luôn là ưu tiên hàng đầu. Nếu có thể, chúng tôi rất vui khi thấy những sắc xanh thảo mộc và kem ngà dịu nhẹ hòa cùng không gian buổi tiệc.",
     avoidNote: "Khuyến khích tránh trang phục toàn màu trắng tinh (dành riêng cho cô dâu).",
     swatches: [
-      { name: "Kem Ngà", hex: "#EFE6D5", note: "Ivory / Champagne" },
-      { name: "Be Cát", hex: "#C8B39A", note: "Warm Sand" },
-      { name: "Xanh Olive", hex: "#5C6854", note: "Muted Olive" },
-      { name: "Đỏ Rượu", hex: "#6B1D2A", note: "Deep Burgundy" },
-      { name: "Nâu Espresso", hex: "#2A211C", note: "Espresso / Charcoal" },
+      { name: "Kem Ngà", hex: "#F1F3EC", note: "Warm Ivory" },
+      { name: "Sage Nhạt", hex: "#D4DED0", note: "Pale Sage" },
+      { name: "Xanh Lá Dịu", hex: "#A8B9A0", note: "Soft Sage" },
+      { name: "Sage Trầm", hex: "#879B83", note: "Deep Sage" },
+      { name: "Rêu Rừng", hex: "#465B49", note: "Dark Forest" },
     ],
   },
   giftBox: {

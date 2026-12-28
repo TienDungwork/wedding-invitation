@@ -15,8 +15,8 @@ export const templateExampleWedding: WeddingConfig = WeddingConfigSchema.parse({
     locale: "vi",
   },
   theme: {
-    // Choose from: "ivory-atelier" | "cinematic-memory" | "modern-romantic"
-    preset: "ivory-atelier",
+    // Choose from: "sage-editorial" | "cinematic-memory" | "modern-romantic"
+    preset: "sage-editorial",
     allowGuestThemePreview: false,
   },
   features: {
@@ -181,18 +181,19 @@ export const templateExampleWedding: WeddingConfig = WeddingConfigSchema.parse({
     demoSeedWishes: [],
   },
   music: {
-    title: "Serenade in Ivory",
-    artist: "Original Instrumental",
-    src: "/audio/wedding-serenade.mp3",
-    licenseNote: "Nhạc không lời hợp lệ bản quyền.",
+    title: "Lễ Đường Bình Yên",
+    artist: "Piano, Strings & Harp (Original)",
+    src: "/audio/wedding-aisle-processional.mp3",
+    licenseNote: "Nhạc lễ đường không lời hợp lệ bản quyền.",
   },
   dressCode: {
     eyebrow: "TRANG PHỤC",
     heading: "Dress Code",
-    description: "Trang phục lịch sự, thoải mái.",
+    description: "Trang phục lịch sự, thanh nhã theo bảng màu thảo mộc.",
     swatches: [
-      { name: "Kem", hex: "#EFE6D5" },
-      { name: "Nâu Trầm", hex: "#2A211C" },
+      { name: "Kem Ngà", hex: "#F1F3EC" },
+      { name: "Xanh Sage", hex: "#879B83" },
+      { name: "Rêu Rừng", hex: "#465B49" },
     ],
   },
   giftBox: {
