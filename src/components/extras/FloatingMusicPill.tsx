@@ -1,6 +1,6 @@
 "use client";
 
-import { Pause, Play, VolumeX } from "lucide-react";
+import { Music, Pause, Play, VolumeX } from "lucide-react";
 
 interface FloatingMusicPillProps {
   title: string;
@@ -18,15 +18,25 @@ export function FloatingMusicPill({
   onToggle,
 }: FloatingMusicPillProps) {
   return (
-    <div className="fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40">
+    <div
+      data-cinematic-control="true"
+      className="fixed right-3.5 sm:right-5 bottom-[calc(0.9rem+env(safe-area-inset-bottom))] z-40"
+    >
       <button
         type="button"
+        data-testid="music-toggle-pill"
         onClick={onToggle}
-        aria-label={playing ? `Tạm dừng nhạc: ${title}` : `Phát nhạc nền: ${title}`}
+        aria-label={
+          error
+            ? `Không phát được nhạc: ${title}`
+            : playing
+              ? `Tạm dừng nhạc: ${title}`
+              : `Phát nhạc lễ đường: ${title}`
+        }
         aria-pressed={playing}
-        className="group inline-flex items-center gap-2 sm:gap-2.5 h-11 pl-1.5 pr-3 sm:pr-4 rounded-full bg-[var(--bg-elevated)]/95 backdrop-blur-md border border-[var(--border-hairline)] shadow-[var(--shadow-floating-pill)] hover:border-[var(--accent-brass-foil)] transition-all cursor-pointer max-w-[230px]"
+        className="group inline-flex items-center gap-2 sm:gap-2.5 h-11 pl-1.5 pr-3 sm:pr-4 rounded-full bg-[var(--bg-elevated)]/95 backdrop-blur-md border border-[var(--border-hairline)] shadow-[var(--shadow-floating-pill)] hover:border-[var(--sage-deep)] transition-all cursor-pointer max-w-[235px]"
       >
-        <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[var(--accent-wax)] text-[var(--ink-inverse)] shrink-0">
+        <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[var(--dark-forest)] text-[var(--warm-white)] shrink-0 transition-colors group-hover:bg-[var(--dark-forest-hover)]">
           {error ? (
             <VolumeX className="w-3.5 h-3.5" strokeWidth={1.75} />
           ) : playing ? (
@@ -36,34 +46,45 @@ export function FloatingMusicPill({
           )}
         </span>
 
-        {/* Equalizer Hairlines */}
+        {/* Animated Sage Botanical Audio Waveform */}
         <span
           className="inline-flex items-end gap-[2.5px] h-3.5 shrink-0"
           aria-hidden="true"
         >
           <span
-            className={`w-[2px] h-full rounded-full bg-[var(--accent-wax)] ${
-              playing ? "animate-eq-1" : "h-1 opacity-40"
+            className={`w-[2px] rounded-full bg-[var(--sage-deep)] ${
+              playing ? "h-full animate-eq-1" : "h-1.5 opacity-45"
             }`}
           />
           <span
-            className={`w-[2px] h-full rounded-full bg-[var(--accent-wax)] ${
-              playing ? "animate-eq-2" : "h-2 opacity-40"
+            className={`w-[2px] rounded-full bg-[var(--dark-forest)] ${
+              playing ? "h-full animate-eq-2" : "h-2.5 opacity-45"
             }`}
           />
           <span
-            className={`w-[2px] h-full rounded-full bg-[var(--accent-wax)] ${
-              playing ? "animate-eq-3" : "h-1.5 opacity-40"
+            className={`w-[2px] rounded-full bg-[var(--sage-deep)] ${
+              playing ? "h-full animate-eq-3" : "h-1.5 opacity-45"
+            }`}
+          />
+          <span
+            className={`hidden sm:block w-[2px] rounded-full bg-[var(--muted-olive)] ${
+              playing ? "h-full animate-eq-4" : "h-2 opacity-40"
             }`}
           />
         </span>
 
+        {/* Compact on mobile; full title/artist on tablet & desktop */}
         <span className="text-left min-w-0 hidden sm:block">
-          <span className="block text-[11px] font-medium text-[var(--ink-primary)] truncate leading-tight">
-            {title}
+          <span className="flex items-center gap-1 text-[11px] font-medium text-[var(--ink-primary)] truncate leading-tight">
+            <Music className="w-2.5 h-2.5 text-[var(--muted-olive)] shrink-0" />
+            <span className="truncate">{title}</span>
           </span>
           <span className="block text-[10px] text-[var(--ink-muted)] truncate leading-tight">
-            {playing ? artist : "Chạm để bật nhạc"}
+            {error
+              ? "Tạm thời không phát được"
+              : playing
+                ? artist
+                : "Chạm để bật nhạc"}
           </span>
         </span>
       </button>
