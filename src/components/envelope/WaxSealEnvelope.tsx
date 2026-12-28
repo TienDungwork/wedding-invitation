@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Music, VolumeX } from "lucide-react";
+import { Music, VolumeX } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { WeddingConfig } from "@/config/schema";
 import {
@@ -62,22 +62,15 @@ export function WaxSealEnvelope({
       setStage("opening");
       const t1 = window.setTimeout(() => {
         setStage("emerging");
-      }, 310);
+      }, 290);
       const t2 = window.setTimeout(() => {
         setStage("done");
         onComplete({ withAutoScroll: true });
-      }, 880);
+      }, 980);
       timersRef.current = [t1, t2];
     },
     [onComplete, onOpenGesture, prefersReduced, stage]
   );
-
-  const handleSkip = useCallback(() => {
-    timersRef.current.forEach((id) => window.clearTimeout(id));
-    timersRef.current = [];
-    setStage("done");
-    onComplete({ withAutoScroll: false });
-  }, [onComplete]);
 
   const displayGuest = guestName || wedding.envelope.defaultGuestGreeting;
   const isOpened = stage === "opening" || stage === "emerging" || stage === "done";
@@ -90,14 +83,16 @@ export function WaxSealEnvelope({
           role="dialog"
           aria-modal="true"
           aria-label="Mở phong bì thiệp mời cưới"
-          initial={{ opacity: 1 }}
+          initial={{ opacity: 1, scale: 1 }}
           exit={{
             opacity: 0,
+            scale: prefersReduced ? 1 : 1.02,
             transition: {
-              duration: prefersReduced ? 0.1 : 0.32,
+              duration: prefersReduced ? 0.1 : 0.45,
               ease: [0.22, 1, 0.36, 1],
             },
           }}
+          style={{ willChange: "transform, opacity" }}
           className="fixed inset-0 z-50 min-h-[100svh] min-h-[100dvh] bg-[var(--bg-canvas)] paper-grain flex flex-col items-center justify-between px-5 pt-[calc(1.25rem+env(safe-area-inset-top))] pb-[calc(1.5rem+env(safe-area-inset-bottom))] overflow-y-auto overflow-x-hidden"
         >
           {/* Delicate Sage Green botanical background wash & corner illustrations */}
@@ -126,19 +121,11 @@ export function WaxSealEnvelope({
             </div>
           </div>
 
-          {/* Top quiet editorial header + instant Skip */}
-          <div className="relative z-10 w-full max-w-2xl flex items-center justify-between text-xs">
+          {/* Top quiet editorial header */}
+          <div className="relative z-10 w-full max-w-2xl flex items-center justify-center min-h-[44px] text-xs">
             <span className="font-medium tracking-[0.24em] uppercase text-[var(--muted-olive)]">
               {wedding.envelope.eyebrow}
             </span>
-            <button
-              type="button"
-              onClick={handleSkip}
-              className="inline-flex items-center gap-1.5 min-h-[44px] px-2 -mr-2 text-xs font-medium tracking-[0.12em] uppercase text-[var(--ink-secondary)] hover:text-[var(--dark-forest)] transition-colors cursor-pointer"
-            >
-              <span>{wedding.envelope.skipCta}</span>
-              <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.6} />
-            </button>
           </div>
 
           {/* Center Tactile Botanical Cotton Envelope Stage */}
@@ -184,17 +171,16 @@ export function WaxSealEnvelope({
                 />
               </div>
 
-              {/* Inner Warm White Letterpress Invitation Card that glides upward when opened */}
+              {/* Inner Warm White Letterpress Invitation Card that glides upward in one fluid arc */}
               <motion.div
-                initial={{ y: 12, scale: 0.94, opacity: 0.95 }}
+                initial={{ y: 10, scale: 0.94, opacity: 0.96 }}
                 animate={
-                  stage === "emerging"
-                    ? { y: -112, scale: 1.03, opacity: 1 }
-                    : stage === "opening"
-                      ? { y: -22, scale: 0.97, opacity: 1 }
-                      : { y: 12, scale: 0.94, opacity: 0.92 }
+                  stage === "emerging" || stage === "done"
+                    ? { y: -92, scale: 1.03, opacity: 1 }
+                    : { y: 10, scale: 0.94, opacity: 0.96 }
                 }
                 transition={{ duration: 0.68, ease: [0.22, 1, 0.36, 1] }}
+                style={{ willChange: "transform, opacity" }}
                 className="absolute inset-x-4 top-3 bottom-3 bg-[var(--warm-white)] border border-[var(--border-hairline)] rounded-[2px] shadow-md flex flex-col items-center justify-center px-5 text-center z-10 pointer-events-none"
               >
                 <div className="absolute inset-2 border border-[var(--sage-soft)]/55" />
@@ -265,22 +251,26 @@ export function WaxSealEnvelope({
                 {wedding.envelope.stampDate}
               </div>
 
-              {/* Articulated Top Triangular Flap (rotates open smoothly in 3D) */}
+              {/* Articulated Top Triangular Flap (pure GPU rotateX, flips z-index cleanly once edge-on) */}
               <motion.div
                 initial={{ rotateX: 0 }}
-                animate={
-                  isOpened
-                    ? { rotateX: 175, zIndex: 5 }
-                    : { rotateX: 0, zIndex: 30 }
-                }
-                transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
-                style={{ transformOrigin: "top center" }}
+                animate={isOpened ? { rotateX: 178 } : { rotateX: 0 }}
+                transition={{
+                  duration: 0.56,
+                  delay: isOpened ? 0.06 : 0,
+                  ease: [0.25, 1, 0.5, 1],
+                }}
+                style={{
+                  transformOrigin: "top center",
+                  willChange: "transform",
+                  zIndex: stage === "emerging" || stage === "done" ? 5 : 30,
+                }}
                 className="absolute inset-x-0 top-0 h-[59%] preserve-3d pointer-events-none"
               >
                 <svg
                   viewBox="0 0 440 178"
                   preserveAspectRatio="none"
-                  className="w-full h-full drop-shadow-[0_6px_12px_rgba(37,48,39,0.12)]"
+                  className="w-full h-full"
                   aria-hidden="true"
                 >
                   <polygon
@@ -308,12 +298,13 @@ export function WaxSealEnvelope({
                 initial={{ scale: 1, opacity: 1 }}
                 animate={
                   isOpened
-                    ? { scale: 1.16, opacity: 0, y: -14 }
+                    ? { scale: 0.88, opacity: 0, y: -6 }
                     : { scale: 1, opacity: 1, y: 0 }
                 }
-                whileHover={prefersReduced ? undefined : { scale: 1.06 }}
-                whileTap={prefersReduced ? undefined : { scale: 0.95 }}
-                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                whileHover={prefersReduced ? undefined : { scale: 1.05 }}
+                whileTap={prefersReduced ? undefined : { scale: 0.94 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                style={{ willChange: "transform, opacity" }}
                 className="absolute left-1/2 top-[54%] -translate-x-1/2 -translate-y-1/2 z-40 rounded-full cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--dark-forest)] focus-visible:outline-offset-4"
               >
                 <WaxSealEmblem

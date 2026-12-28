@@ -2,8 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
+  computeAdaptiveTargetSpeed,
   computeContinuousVelocity,
-  getContinuousScrollSpeedPxPerSec,
+  lerpVelocity,
 } from "@/lib/utils/cinematic-scroll";
 
 export type AutoScrollStatus =
@@ -70,8 +71,11 @@ export function useCinematicAutoScroll({
   const rafRef = useRef<number | null>(null);
   const startDelayRef = useRef<number | null>(null);
   const virtualYRef = useRef<number>(0);
+  const currentVelocityRef = useRef<number>(0);
   const lastFrameTimeRef = useRef<number>(0);
   const driftStartTimeRef = useRef<number>(0);
+  const sectionIdsRef = useRef<string[]>(sectionIds);
+  sectionIdsRef.current = sectionIds;
 
   const setStatusSynced = useCallback((next: AutoScrollStatus) => {
     statusRef.current = next;
@@ -105,9 +109,30 @@ export function useCinematicAutoScroll({
 
         document.documentElement.classList.add("cinematic-scrolling");
         virtualYRef.current = window.scrollY;
+        currentVelocityRef.current = 0;
         const now0 = performance.now();
         lastFrameTimeRef.current = now0;
         driftStartTimeRef.current = now0;
+
+        // Probe which section occupies the focal reading line (~38% down the viewport)
+        const getFocalSectionContext = (): {
+          sectionId: string;
+          sectionProgress: number;
+        } => {
+          const focalY = window.innerHeight * 0.38;
+          for (const id of sectionIdsRef.current) {
+            const el = document.getElementById(id);
+            if (!el) continue;
+            const rect = el.getBoundingClientRect();
+            if (rect.top <= focalY && rect.bottom >= focalY) {
+              const progress =
+                rect.height > 0 ? (focalY - rect.top) / rect.height : 0.5;
+              return { sectionId: id, sectionProgress: progress };
+            }
+          }
+          // Between sections / footer whitespace -> brisk smooth transition
+          return { sectionId: "transition", sectionProgress: 0.5 };
+        };
 
         const tick = (now: number) => {
           if (statusRef.current !== "playing") {
@@ -136,18 +161,38 @@ export function useCinematicAutoScroll({
             return;
           }
 
-          const baseSpeed = getContinuousScrollSpeedPxPerSec(window.innerWidth);
-          const velocity = computeContinuousVelocity({
+          const { sectionId, sectionProgress } = getFocalSectionContext();
+          const adaptiveTarget =
+            sectionId === "transition"
+              ? computeAdaptiveTargetSpeed({
+                  viewportWidth: window.innerWidth,
+                  sectionId: "hero",
+                  sectionProgress: 0.5,
+                })
+              : computeAdaptiveTargetSpeed({
+                  viewportWidth: window.innerWidth,
+                  sectionId,
+                  sectionProgress,
+                });
+
+          const desiredVelocity = computeContinuousVelocity({
             elapsedMs: now - driftStartTimeRef.current,
-            baseSpeedPxPerSec: baseSpeed,
+            baseSpeedPxPerSec: adaptiveTarget,
             remainingPx,
-            rampUpMs: 1800,
+            rampUpMs: 1100,
             slowdownZonePx: 320,
           });
 
+          currentVelocityRef.current = lerpVelocity(
+            currentVelocityRef.current,
+            desiredVelocity,
+            dtSec,
+            3.5
+          );
+
           virtualYRef.current = Math.min(
             maxScrollY,
-            virtualYRef.current + velocity * dtSec
+            virtualYRef.current + currentVelocityRef.current * dtSec
           );
           window.scrollTo(0, virtualYRef.current);
 
@@ -188,8 +233,8 @@ export function useCinematicAutoScroll({
     }
 
     setStatusSynced("playing");
-    // Brief calm breath on the Hero cover, then silky continuous slow drift
-    beginContinuousDrift(1200);
+    // Brief calm breath on the Hero cover, then adaptive continuous drift
+    beginContinuousDrift(900);
   }, [beginContinuousDrift, setStatusSynced, slug]);
 
   const pause = useCallback(() => {

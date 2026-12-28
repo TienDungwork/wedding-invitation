@@ -152,6 +152,7 @@ export function YouTubeAudioBridge({
           ? "fixed right-3.5 sm:right-5 bottom-[calc(4.1rem+env(safe-area-inset-bottom))] z-40 w-[264px] sm:w-[300px] rounded-[8px] overflow-hidden bg-[var(--bg-elevated)] border border-[var(--border-hairline)] shadow-[var(--shadow-envelope)] transition-all duration-300"
           : "fixed right-3.5 bottom-[calc(4.1rem+env(safe-area-inset-bottom))] w-[200px] h-[112px] opacity-0 pointer-events-none overflow-hidden -z-10"
       }
+      style={expanded ? undefined : { contain: "strict", transform: "translateZ(0)" }}
       aria-hidden={!expanded}
     >
       {expanded ? (
