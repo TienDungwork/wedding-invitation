@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertCircle, Check, Loader2, Minus, Plus } from "lucide-react";
+import { AlertCircle, Check, Gift, Loader2, Minus, Plus } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { WeddingConfig } from "@/config/schema";
 import { BotanicalCornerFlourish } from "@/components/ui/BotanicalMotifs";
@@ -14,19 +14,20 @@ interface RsvpFormProps {
   wedding: WeddingConfig;
   guestName: string | null;
   onWishSubmitted?: () => void;
+  onOpenGift?: () => void;
 }
 
 export function RsvpForm({
   wedding,
   guestName,
   onWishSubmitted,
+  onOpenGift,
 }: RsvpFormProps) {
   const enabledEvents = wedding.events.filter((e) => e.enabled);
   const { showToast } = useToast();
 
   const [formLoadedAt, setFormLoadedAt] = useState<number>(() => Date.now());
   const [name, setName] = useState(guestName ?? "");
-  const [phone, setPhone] = useState("");
   const [attendance, setAttendance] = useState<"attending" | "declined">(
     "attending"
   );
@@ -34,8 +35,6 @@ export function RsvpForm({
   const [selectedEvents, setSelectedEvents] = useState<string[]>(() =>
     enabledEvents.slice(0, 2).map((e) => e.id)
   );
-  const [dietaryNotes, setDietaryNotes] = useState("");
-  const [wishMessage, setWishMessage] = useState("");
   const [honeypot, setHoneypot] = useState("");
 
   const [submitting, setSubmitting] = useState(false);
@@ -79,12 +78,6 @@ export function RsvpForm({
     if (name.trim().length < 2) {
       nextErrors.guestName = "Vui lòng nhập họ và tên của bạn.";
     }
-    if (phone.trim().length > 0) {
-      const digits = phone.replace(/\D/g, "");
-      if (digits.length < 7 || digits.length > 15) {
-        nextErrors.phone = "Số điện thoại cần từ 7 đến 15 chữ số.";
-      }
-    }
     if (Object.keys(nextErrors).length > 0) {
       setFieldErrors(nextErrors);
       return;
@@ -98,12 +91,12 @@ export function RsvpForm({
         body: JSON.stringify({
           slug: wedding.slug,
           guestName: name.trim(),
-          phone: phone.trim(),
+          phone: "",
           attendanceStatus: attendance,
           partySize: attendance === "attending" ? partySize : 0,
           eventIds: attendance === "attending" ? selectedEvents : [],
-          dietaryNotes: dietaryNotes.trim(),
-          wishMessage: wishMessage.trim(),
+          dietaryNotes: "",
+          wishMessage: "",
           website: honeypot,
           formLoadedAt,
         }),
@@ -232,41 +225,6 @@ export function RsvpForm({
                     className="mt-1.5 text-xs text-[var(--state-error)]"
                   >
                     {fieldErrors.guestName}
-                  </p>
-                ) : null}
-              </div>
-
-              {/* Optional Phone */}
-              <div>
-                <label
-                  htmlFor="rsvp-phone"
-                  className="block text-sm font-medium text-[var(--ink-primary)] mb-2"
-                >
-                  Số điện thoại{" "}
-                  <span className="text-xs font-normal text-[var(--ink-muted)]">
-                    (Không bắt buộc — giúp gia đình tiện liên hệ &amp; tránh gửi trùng)
-                  </span>
-                </label>
-                <input
-                  id="rsvp-phone"
-                  type="tel"
-                  inputMode="tel"
-                  aria-invalid={Boolean(fieldErrors.phone)}
-                  aria-describedby={
-                    fieldErrors.phone ? "rsvp-phone-err" : undefined
-                  }
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  placeholder="09xx xxx xxx"
-                  className="w-full min-h-[48px] px-4 rounded-[4px] bg-[var(--bg-elevated)] border border-[var(--border-input)] text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-wax)] transition-colors"
-                />
-                {fieldErrors.phone ? (
-                  <p
-                    id="rsvp-phone-err"
-                    role="alert"
-                    className="mt-1.5 text-xs text-[var(--state-error)]"
-                  >
-                    {fieldErrors.phone}
                   </p>
                 ) : null}
               </div>
@@ -418,52 +376,10 @@ export function RsvpForm({
                     </fieldset>
                   ) : null}
 
-                  <div>
-                    <label
-                      htmlFor="rsvp-dietary"
-                      className="block text-sm font-medium text-[var(--ink-primary)] mb-2"
-                    >
-                      Ghi chú đặc biệt{" "}
-                      <span className="text-xs font-normal text-[var(--ink-muted)]">
-                        (Không bắt buộc)
-                      </span>
-                    </label>
-                    <input
-                      id="rsvp-dietary"
-                      type="text"
-                      maxLength={240}
-                      value={dietaryNotes}
-                      onChange={(e) => setDietaryNotes(e.target.value)}
-                      placeholder={wedding.rsvp.dietaryPlaceholder}
-                      className="w-full min-h-[48px] px-4 rounded-[4px] bg-[var(--bg-elevated)] border border-[var(--border-input)] text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-wax)] transition-colors"
-                    />
-                  </div>
                 </div>
               ) : null}
 
-              {/* Optional Accompanying Wish */}
-              <div>
-                <label
-                  htmlFor="rsvp-wish"
-                  className="block text-sm font-medium text-[var(--ink-primary)] mb-2"
-                >
-                  Gửi kèm lời chúc{" "}
-                  <span className="text-xs font-normal text-[var(--ink-muted)]">
-                    (Không bắt buộc)
-                  </span>
-                </label>
-                <textarea
-                  id="rsvp-wish"
-                  rows={3}
-                  maxLength={500}
-                  value={wishMessage}
-                  onChange={(e) => setWishMessage(e.target.value)}
-                  placeholder={wedding.rsvp.wishPlaceholder}
-                  className="w-full px-4 py-3 rounded-[4px] bg-[var(--bg-elevated)] border border-[var(--border-input)] text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-wax)] transition-colors resize-y"
-                />
-              </div>
-
-              <div className="pt-2">
+              <div className="pt-2 space-y-3">
                 <Button
                   type="submit"
                   variant="accent"
@@ -480,7 +396,21 @@ export function RsvpForm({
                     <span>Gửi Xác Nhận Tham Dự</span>
                   )}
                 </Button>
-                <p className="text-center text-xs text-[var(--ink-muted)] mt-3">
+
+                {wedding.features.giftBoxEnabled && onOpenGift ? (
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    fullWidth
+                    onClick={onOpenGift}
+                    className="min-h-[50px] text-xs uppercase tracking-[0.14em]"
+                  >
+                    <Gift className="w-4 h-4" strokeWidth={1.6} />
+                    <span>{wedding.giftBox.ctaLabel}</span>
+                  </Button>
+                ) : null}
+
+                <p className="text-center text-xs text-[var(--ink-muted)] pt-0.5">
                   Hạn phản hồi: {wedding.rsvp.deadlineDisplay} · Thông tin cá nhân của Quý khách luôn được bảo mật tuyệt đối.
                 </p>
               </div>
