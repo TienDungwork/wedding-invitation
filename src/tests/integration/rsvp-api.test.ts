@@ -45,7 +45,7 @@ describe("RSVP API Integration (/api/rsvp)", () => {
         phone: "0909 123 456",
         attendanceStatus: "attending",
         partySize: 2,
-        eventIds: ["tiec-cuoi-chinh"],
+        eventIds: ["le-thanh-hon"],
         dietaryNotes: "Ăn chay 1 phần",
         wishMessage: "Chúc hai bạn trăm năm hạnh phúc!",
         website: "",
@@ -68,7 +68,7 @@ describe("RSVP API Integration (/api/rsvp)", () => {
         phone: "0909123456",
         attendanceStatus: "attending",
         partySize: 3,
-        eventIds: ["tiec-cuoi-chinh"],
+        eventIds: ["le-thanh-hon"],
         website: "",
         formLoadedAt: loadedAt,
       })

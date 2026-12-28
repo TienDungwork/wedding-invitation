@@ -59,6 +59,22 @@ export const TimelineItemSchema = z.object({
     .default("ceremony"),
 });
 
+export const MapLocationSchema = z.object({
+  id: z.string().min(1),
+  eyebrow: z.string().min(1),
+  venueName: z.string().min(1),
+  dateDisplay: z.string().optional(),
+  hallName: z.string().optional(),
+  address: z.string().min(1),
+  parkingNote: z.string().optional(),
+  googleMapsUrl: z.string().url(),
+  directionsUrl: z.string().url(),
+  mapCoordinates: z.object({
+    lat: z.number(),
+    lng: z.number(),
+  }),
+});
+
 export const WeddingEventSchema = z.object({
   id: z.string().min(1),
   enabled: z.boolean().default(true),
@@ -109,6 +125,7 @@ export const GiftAccountSchema = z.object({
   accountNumber: z.string().min(1),
   branch: z.string().optional(),
   qrPayload: z.string().min(1),
+  qrImageSrc: z.string().optional(),
 });
 
 export const FaqItemSchema = z.object({
@@ -223,6 +240,7 @@ export const WeddingConfigSchema = z.object({
     photos: z.array(GalleryPhotoSchema).min(1),
   }),
   events: z.array(WeddingEventSchema).min(1),
+  locations: z.array(MapLocationSchema).min(1).optional(),
   rsvp: z.object({
     eyebrow: z.string().min(1),
     heading: z.string().min(1),
@@ -283,5 +301,6 @@ export const WeddingConfigSchema = z.object({
 
 export type WeddingConfig = z.infer<typeof WeddingConfigSchema>;
 export type WeddingEvent = z.infer<typeof WeddingEventSchema>;
+export type MapLocation = z.infer<typeof MapLocationSchema>;
 export type GalleryPhoto = z.infer<typeof GalleryPhotoSchema>;
 export type StoryMilestone = z.infer<typeof StoryMilestoneSchema>;

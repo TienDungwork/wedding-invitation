@@ -22,7 +22,10 @@ interface LocationNavigationProps {
 }
 
 export function LocationNavigation({ wedding }: LocationNavigationProps) {
-  const enabledEvents = wedding.events.filter((e) => e.enabled);
+  const mapLocations =
+    wedding.locations && wedding.locations.length > 0
+      ? wedding.locations
+      : wedding.events.filter((e) => e.enabled);
   const [loadedMaps, setLoadedMaps] = useState<Record<string, boolean>>({});
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const { showToast } = useToast();
@@ -53,14 +56,14 @@ export function LocationNavigation({ wedding }: LocationNavigationProps) {
 
         <div
           className={`grid grid-cols-1 ${
-            enabledEvents.length === 2
+            mapLocations.length === 2
               ? "lg:grid-cols-2"
-              : enabledEvents.length >= 3
+              : mapLocations.length >= 3
                 ? "md:grid-cols-2 lg:grid-cols-3"
                 : "max-w-2xl mx-auto"
           } gap-6`}
         >
-          {enabledEvents.map((ev) => {
+          {mapLocations.map((ev) => {
             const isMapActive = Boolean(loadedMaps[ev.id]);
             const embedSrc = `https://maps.google.com/maps?q=${encodeURIComponent(
               `${ev.mapCoordinates.lat},${ev.mapCoordinates.lng}`
@@ -122,7 +125,7 @@ export function LocationNavigation({ wedding }: LocationNavigationProps) {
                   <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-5">
                     <div>
                       <p className="text-[11px] font-medium tracking-[0.18em] uppercase text-[var(--accent-brass-text)]">
-                        {ev.eyebrow} · {ev.dateDisplay}
+                        {ev.dateDisplay ? `${ev.eyebrow} · ${ev.dateDisplay}` : ev.eyebrow}
                       </p>
                       <h3 className="font-display text-2xl text-[var(--ink-primary)] mt-1 leading-[1.24]">
                         {ev.venueName}

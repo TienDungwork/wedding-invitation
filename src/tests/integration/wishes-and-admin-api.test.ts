@@ -190,7 +190,7 @@ describe("Wishes Moderation, Calendar & Protected Admin API Integration", () => 
   it("downloads valid RFC-5545 .ics calendar file", async () => {
     const res = await getCalendar(
       new NextRequest(
-        "http://127.0.0.1:3000/api/calendar?slug=demo-editorial&eventId=tiec-cuoi-chinh"
+        "http://127.0.0.1:3000/api/calendar?slug=demo-editorial&eventId=le-thanh-hon"
       )
     );
     expect(res.status).toBe(200);

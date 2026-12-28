@@ -17,14 +17,22 @@ describe("Wedding Configuration & Multi-Slug Registry", () => {
     expect(wedding.music.src).toBe("/audio/wedding-aisle-processional.mp3");
     expect(wedding.envelope.openCta).toBe("Mở Thiệp Mời");
     expect(wedding.gallery.photos.length).toBeGreaterThanOrEqual(8);
-    expect(wedding.story.milestones.length).toBeGreaterThanOrEqual(3);
-    expect(wedding.story.milestones.map((m) => m.id)).not.toContain("the-proposal");
+    expect(wedding.story.milestones.length).toBe(3);
+    expect(wedding.story.milestones.map((m) => m.id)).toEqual([
+      "first-meeting",
+      "officially-together",
+      "the-wedding",
+    ]);
     expect(wedding.story.milestones.map((m) => m.chapterNumber)).toEqual([
       "01",
       "02",
       "03",
     ]);
     expect(wedding.events.filter((e) => e.enabled).length).toBeGreaterThanOrEqual(1);
+    expect(wedding.locations?.map((l) => l.venueName)).toEqual([
+      "Tư Gia Nhà Trai",
+      "Tư Gia Nhà Gái",
+    ]);
   });
 
   it("supports multiple wedding slugs without altering UI", () => {
