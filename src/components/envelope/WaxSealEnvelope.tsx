@@ -7,7 +7,6 @@ import type { WeddingConfig } from "@/config/schema";
 import {
   BotanicalCornerFlourish,
   BotanicalLeafBranch,
-  BotanicalSprigDivider,
 } from "@/components/ui/BotanicalMotifs";
 import { WaxSealEmblem } from "./WaxSealEmblem";
 
@@ -17,12 +16,19 @@ interface WaxSealEnvelopeProps {
   visible: boolean;
   /** Fires synchronously inside the click gesture so browsers allow immediate music playback. */
   onOpenGesture: (withMusic: boolean) => void;
-  /** Fires once the envelope choreography finishes to reveal the invitation and start guided scroll. */
+  /** Fires once the gatefold opening completes to unmount the overlay and begin guided scroll. */
   onComplete: (options: { withAutoScroll: boolean }) => void;
 }
 
-type EnvelopeStage = "sealed" | "opening" | "emerging" | "done";
-
+/**
+ * Luxury Gatefold Botanical Wedding Invitation Cover.
+ * - Two cotton-paper Sage Green folio wings meet seamlessly at the center,
+ *   sealed together by an embossed botanical wax seal.
+ * - On tap ("Mở Thiệp Mời" or wax seal), the seal softly releases with a delicate
+ *   halo ripple and both folio wings glide smoothly apart on pure GPU layers
+ *   (`translate3d`), directly unveiling the live full-bleed Hero portrait beneath —
+ *   zero 3D polygon jank, zero z-index pop, zero mid-flight stall.
+ */
 export function WaxSealEnvelope({
   wedding,
   guestName,
@@ -31,49 +37,46 @@ export function WaxSealEnvelope({
   onComplete,
 }: WaxSealEnvelopeProps) {
   const prefersReduced = useReducedMotion();
-  const [stage, setStage] = useState<EnvelopeStage>("sealed");
+  const [opening, setOpening] = useState(false);
   const [audioOptIn, setAudioOptIn] = useState(wedding.features.musicEnabled);
-  const timersRef = useRef<number[]>([]);
+  const timerRef = useRef<number | null>(null);
 
-  // Reset stage cleanly whenever envelope is replayed from footer
   useEffect(() => {
     if (visible) {
-      setStage("sealed");
+      setOpening(false);
     }
     return () => {
-      timersRef.current.forEach((id) => window.clearTimeout(id));
-      timersRef.current = [];
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
+        timerRef.current = null;
+      }
     };
   }, [visible]);
 
   const handleOpen = useCallback(
     (playMusic: boolean) => {
-      if (stage !== "sealed") return;
+      if (opening) return;
 
-      // Initiate audio synchronously inside click gesture before any setTimeout
+      // Initiate audio synchronously inside click gesture before any timer
       onOpenGesture(playMusic);
 
       if (prefersReduced) {
-        setStage("done");
+        setOpening(true);
         onComplete({ withAutoScroll: false });
         return;
       }
 
-      setStage("opening");
-      const t1 = window.setTimeout(() => {
-        setStage("emerging");
-      }, 290);
-      const t2 = window.setTimeout(() => {
-        setStage("done");
+      setOpening(true);
+      // Unmount right as the two gatefold wings finish parting (1080ms)
+      timerRef.current = window.setTimeout(() => {
         onComplete({ withAutoScroll: true });
-      }, 980);
-      timersRef.current = [t1, t2];
+      }, 1080);
     },
-    [onComplete, onOpenGesture, prefersReduced, stage]
+    [onComplete, onOpenGesture, opening, prefersReduced]
   );
 
   const displayGuest = guestName || wedding.envelope.defaultGuestGreeting;
-  const isOpened = stage === "opening" || stage === "emerging" || stage === "done";
+  const doorEase = [0.76, 0, 0.24, 1] as const;
 
   return (
     <AnimatePresence>
@@ -83,292 +86,254 @@ export function WaxSealEnvelope({
           role="dialog"
           aria-modal="true"
           aria-label="Mở phong bì thiệp mời cưới"
-          initial={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 1 }}
           exit={{
             opacity: 0,
-            scale: prefersReduced ? 1 : 1.02,
-            transition: {
-              duration: prefersReduced ? 0.1 : 0.45,
-              ease: [0.22, 1, 0.36, 1],
-            },
+            transition: { duration: prefersReduced ? 0.1 : 0.22 },
           }}
-          style={{ willChange: "transform, opacity" }}
-          className="fixed inset-0 z-50 min-h-[100svh] min-h-[100dvh] bg-[var(--bg-canvas)] paper-grain flex flex-col items-center justify-between px-5 pt-[calc(1.25rem+env(safe-area-inset-top))] pb-[calc(1.5rem+env(safe-area-inset-bottom))] overflow-y-auto overflow-x-hidden"
+          className="fixed inset-0 z-50 h-[100svh] h-[100dvh] w-full overflow-hidden select-none"
         >
-          {/* Delicate Sage Green botanical background wash & corner illustrations */}
-          <div
-            className="pointer-events-none fixed inset-0 overflow-hidden"
+          {/* LEFT GATEFOLD WING — glides smoothly left on pure GPU transform */}
+          <motion.div
+            initial={{ x: "0%" }}
+            animate={opening ? { x: "-104%" } : { x: "0%" }}
+            transition={{
+              duration: prefersReduced ? 0.15 : 0.96,
+              delay: opening && !prefersReduced ? 0.12 : 0,
+              ease: doorEase,
+            }}
+            style={{ willChange: "transform" }}
+            className="absolute inset-y-0 left-0 w-1/2 bg-[var(--bg-canvas)] paper-grain overflow-hidden"
             aria-hidden="true"
           >
             <div
-              className="absolute inset-0 opacity-65"
+              className="absolute inset-0 opacity-75"
               style={{
                 background:
-                  "radial-gradient(circle at 50% 42%, var(--warm-white) 0%, var(--warm-ivory) 46%, var(--sage-pale) 100%)",
+                  "radial-gradient(circle at 100% 48%, var(--warm-white) 0%, var(--warm-ivory) 52%, var(--sage-pale) 100%)",
               }}
             />
             <BotanicalCornerFlourish position="top-left" className="opacity-70" />
-            <BotanicalCornerFlourish position="top-right" className="opacity-70" />
             <BotanicalCornerFlourish position="bottom-left" className="opacity-60" />
-            <BotanicalCornerFlourish position="bottom-right" className="opacity-60" />
-
-            {/* Subtle floating botanical sprigs (visible softly on mobile & desktop) */}
-            <div className="absolute left-1 sm:left-[6%] top-[28%] sm:top-[34%] w-10 sm:w-16 opacity-30 sm:opacity-35 animate-botanical-float">
+            <div className="absolute left-2 sm:left-[12%] top-[32%] w-10 sm:w-16 opacity-30 animate-botanical-float">
               <BotanicalLeafBranch />
             </div>
-            <div className="absolute right-1 sm:right-[6%] top-[32%] sm:top-[38%] w-9 sm:w-14 opacity-25 sm:opacity-30 -scale-x-100 animate-botanical-float-slow">
-              <BotanicalLeafBranch />
-            </div>
-          </div>
-
-          {/* Top quiet editorial header */}
-          <div className="relative z-10 w-full max-w-2xl flex items-center justify-center min-h-[44px] text-xs">
-            <span className="font-medium tracking-[0.24em] uppercase text-[var(--muted-olive)]">
-              {wedding.envelope.eyebrow}
-            </span>
-          </div>
-
-          {/* Center Tactile Botanical Cotton Envelope Stage */}
-          <motion.div
-            initial={prefersReduced ? undefined : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 w-full max-w-[360px] sm:max-w-[440px] my-auto py-2 sm:py-3 flex flex-col items-center"
-          >
-            {/* Recipient Addressing */}
-            <motion.div
-              animate={{
-                opacity: stage === "emerging" ? 0 : 1,
-                y: stage === "emerging" ? -10 : 0,
+            {/* Fine recessed folio frame border on left wing */}
+            <div className="absolute top-3.5 sm:top-6 bottom-3.5 sm:bottom-6 left-3.5 sm:left-6 right-0 border-y border-l border-[var(--sage-soft)]/55 pointer-events-none" />
+            {/* Subtle tactile paper seam shadow along center fold */}
+            <div
+              className="absolute inset-y-0 right-0 w-6 pointer-events-none"
+              style={{
+                background:
+                  "linear-gradient(90deg, transparent 0%, rgba(37,48,39,0.06) 100%)",
               }}
-              transition={{ duration: 0.38 }}
-              className="text-center mb-4 sm:mb-8"
-            >
-              <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--muted-olive)]">
-                {wedding.invitation.salutationPrefix}
-              </p>
-              <h1
-                className="font-display font-normal text-[var(--ink-primary)] mt-1 leading-[1.2] text-balance"
-                style={{ fontSize: "clamp(1.6rem, 5vw, 2.45rem)" }}
-              >
-                {displayGuest}
-              </h1>
-              <p className="font-editorial italic text-[13px] sm:text-sm text-[var(--ink-secondary)] mt-1.5 max-w-[280px] sm:max-w-xs mx-auto leading-relaxed">
-                {wedding.envelope.invitationLine}
-              </p>
-            </motion.div>
-
-            {/* Physical Layered Sage Cotton Envelope Artifact */}
-            <div className="relative w-full aspect-[16/11] max-w-[336px] sm:max-w-[420px] perspective-1200">
-              {/* Back interior of envelope (Pale Sage lined) */}
-              <div
-                className="absolute inset-0 rounded-[4px] bg-[var(--sage-pale)] border border-[var(--border-hairline)] overflow-hidden"
-                style={{ boxShadow: "var(--shadow-envelope)" }}
-              >
-                <div
-                  className="absolute inset-3 border border-[var(--sage-deep)]/40 pointer-events-none"
-                  aria-hidden="true"
-                />
-              </div>
-
-              {/* Inner Warm White Letterpress Invitation Card that glides upward in one fluid arc */}
-              <motion.div
-                initial={{ y: 10, scale: 0.94, opacity: 0.96 }}
-                animate={
-                  stage === "emerging" || stage === "done"
-                    ? { y: -92, scale: 1.03, opacity: 1 }
-                    : { y: 10, scale: 0.94, opacity: 0.96 }
-                }
-                transition={{ duration: 0.68, ease: [0.22, 1, 0.36, 1] }}
-                style={{ willChange: "transform, opacity" }}
-                className="absolute inset-x-4 top-3 bottom-3 bg-[var(--warm-white)] border border-[var(--border-hairline)] rounded-[2px] shadow-md flex flex-col items-center justify-center px-5 text-center z-10 pointer-events-none"
-              >
-                <div className="absolute inset-2 border border-[var(--sage-soft)]/55" />
-                <p className="text-[10px] tracking-[0.26em] uppercase text-[var(--muted-olive)]">
-                  SAVE THE DATE
-                </p>
-                <p className="font-display text-2xl sm:text-3xl text-[var(--ink-primary)] mt-1.5 leading-[1.2]">
-                  {wedding.couple.partnerA.shortName}{" "}
-                  <span className="italic text-[var(--sage-deep)]">&amp;</span>{" "}
-                  {wedding.couple.partnerB.shortName}
-                </p>
-                <BotanicalSprigDivider className="my-2 scale-75" />
-                <p className="font-editorial text-xs tracking-[0.2em] text-[var(--ink-secondary)] tabular-nums">
-                  {wedding.couple.weddingDateDisplay}
-                </p>
-              </motion.div>
-
-              {/* Left, Right & Bottom Sage Cotton Envelope Pocket Flaps */}
-              <svg
-                viewBox="0 0 440 302"
-                preserveAspectRatio="none"
-                className="absolute inset-0 w-full h-full z-20 pointer-events-none"
-                aria-hidden="true"
-              >
-                <polygon
-                  points="0,0 220,162 0,302"
-                  fill="var(--warm-white)"
-                  stroke="var(--border-hairline)"
-                  strokeWidth="1"
-                />
-                <polygon
-                  points="440,0 220,162 440,302"
-                  fill="var(--bg-surface-soft)"
-                  stroke="var(--border-hairline)"
-                  strokeWidth="1"
-                />
-                <polygon
-                  points="0,302 220,144 440,302"
-                  fill="var(--warm-ivory)"
-                  stroke="var(--border-hairline)"
-                  strokeWidth="1"
-                />
-                <line
-                  x1="14"
-                  y1="296"
-                  x2="220"
-                  y2="152"
-                  stroke="var(--sage-soft)"
-                  strokeOpacity="0.5"
-                  strokeWidth="0.9"
-                />
-                <line
-                  x1="426"
-                  y1="296"
-                  x2="220"
-                  y2="152"
-                  stroke="var(--sage-soft)"
-                  strokeOpacity="0.5"
-                  strokeWidth="0.9"
-                />
-              </svg>
-
-              {/* Minimalist Botanical Date Stamp on bottom-right pocket */}
-              <div
-                className="absolute bottom-3 right-3.5 z-20 border border-[var(--sage-soft)]/80 px-2 py-0.5 text-[10px] tracking-[0.18em] text-[var(--muted-olive)] font-medium tabular-nums pointer-events-none bg-[var(--warm-white)]/85"
-                aria-hidden="true"
-              >
-                {wedding.envelope.stampDate}
-              </div>
-
-              {/* Articulated Top Triangular Flap (pure GPU rotateX, flips z-index cleanly once edge-on) */}
-              <motion.div
-                initial={{ rotateX: 0 }}
-                animate={isOpened ? { rotateX: 178 } : { rotateX: 0 }}
-                transition={{
-                  duration: 0.56,
-                  delay: isOpened ? 0.06 : 0,
-                  ease: [0.25, 1, 0.5, 1],
-                }}
-                style={{
-                  transformOrigin: "top center",
-                  willChange: "transform",
-                  zIndex: stage === "emerging" || stage === "done" ? 5 : 30,
-                }}
-                className="absolute inset-x-0 top-0 h-[59%] preserve-3d pointer-events-none"
-              >
-                <svg
-                  viewBox="0 0 440 178"
-                  preserveAspectRatio="none"
-                  className="w-full h-full"
-                  aria-hidden="true"
-                >
-                  <polygon
-                    points="0,0 440,0 220,174"
-                    fill="var(--warm-white)"
-                    stroke="var(--border-hairline)"
-                    strokeWidth="1.2"
-                  />
-                  <polyline
-                    points="20,7 220,162 420,7"
-                    fill="none"
-                    stroke="var(--sage-soft)"
-                    strokeWidth="1"
-                    strokeOpacity="0.7"
-                  />
-                </svg>
-              </motion.div>
-
-              {/* Interactive Embossed Sage Green Botanical Wax Seal */}
-              <motion.button
-                type="button"
-                onClick={() => handleOpen(audioOptIn)}
-                disabled={isOpened}
-                aria-label={`${wedding.envelope.openCta} — ${wedding.couple.partnerA.shortName} và ${wedding.couple.partnerB.shortName}`}
-                initial={{ scale: 1, opacity: 1 }}
-                animate={
-                  isOpened
-                    ? { scale: 0.88, opacity: 0, y: -6 }
-                    : { scale: 1, opacity: 1, y: 0 }
-                }
-                whileHover={prefersReduced ? undefined : { scale: 1.05 }}
-                whileTap={prefersReduced ? undefined : { scale: 0.94 }}
-                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                style={{ willChange: "transform, opacity" }}
-                className="absolute left-1/2 top-[54%] -translate-x-1/2 -translate-y-1/2 z-40 rounded-full cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--dark-forest)] focus-visible:outline-offset-4"
-              >
-                <WaxSealEmblem
-                  monogram={wedding.couple.monogram}
-                  size={88}
-                  cracked={isOpened}
-                />
-              </motion.button>
-            </div>
-
-            {/* Clear Primary CTA ("Mở Thiệp Mời") + Audio Consent Toggle */}
-            <motion.div
-              animate={{ opacity: isOpened ? 0 : 1 }}
-              transition={{ duration: 0.24 }}
-              className="mt-5 sm:mt-8 flex flex-col items-center gap-3 w-full"
-            >
-              <p className="text-[11px] font-medium tracking-[0.2em] uppercase text-[var(--muted-olive)] text-center">
-                {wedding.envelope.sealLabel}
-              </p>
-
-              <div className="flex items-center justify-center w-full max-w-xs">
-                <button
-                  type="button"
-                  data-testid="open-invitation-cta"
-                  onClick={() => handleOpen(audioOptIn)}
-                  className="w-full sm:w-auto min-h-[48px] px-10 rounded-[4px] bg-[var(--dark-forest)] hover:bg-[var(--dark-forest-hover)] text-[var(--warm-white)] border border-[var(--sage-deep)]/40 text-xs sm:text-sm font-medium tracking-[0.16em] uppercase transition-all cursor-pointer shadow-[var(--shadow-card)] active:scale-[0.985]"
-                >
-                  {wedding.envelope.openCta}
-                </button>
-              </div>
-
-              {wedding.features.musicEnabled ? (
-                <button
-                  type="button"
-                  role="switch"
-                  aria-checked={audioOptIn}
-                  onClick={() => setAudioOptIn((v) => !v)}
-                  className="inline-flex items-center gap-2 min-h-[44px] px-4 text-xs text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition-colors cursor-pointer"
-                >
-                  {audioOptIn ? (
-                    <Music
-                      className="w-3.5 h-3.5 text-[var(--dark-forest)] shrink-0"
-                      strokeWidth={1.75}
-                    />
-                  ) : (
-                    <VolumeX
-                      className="w-3.5 h-3.5 text-[var(--ink-muted)] shrink-0"
-                      strokeWidth={1.75}
-                    />
-                  )}
-                  <span>
-                    {audioOptIn
-                      ? `Bật nhạc lễ đường nhẹ khi mở (${wedding.music.title})`
-                      : "Mở thiệp ở chế độ yên lặng (có thể bật nhạc sau)"}
-                  </span>
-                </button>
-              ) : null}
-            </motion.div>
+            />
+            <div className="absolute inset-y-0 right-0 w-px bg-[var(--sage-soft)]/60" />
           </motion.div>
 
-          {/* Bottom Couple Monogram Sign-off */}
-          <div className="relative z-10 text-center text-[11px] tracking-[0.2em] uppercase text-[var(--soft-text)]">
-            {wedding.couple.partnerA.shortName} · {wedding.couple.partnerB.shortName} ·{" "}
-            <span className="tabular-nums">{wedding.couple.weddingDateDisplay}</span>
+          {/* RIGHT GATEFOLD WING — glides smoothly right on pure GPU transform */}
+          <motion.div
+            initial={{ x: "0%" }}
+            animate={opening ? { x: "104%" } : { x: "0%" }}
+            transition={{
+              duration: prefersReduced ? 0.15 : 0.96,
+              delay: opening && !prefersReduced ? 0.12 : 0,
+              ease: doorEase,
+            }}
+            style={{ willChange: "transform" }}
+            className="absolute inset-y-0 right-0 w-1/2 bg-[var(--bg-canvas)] paper-grain overflow-hidden"
+            aria-hidden="true"
+          >
+            <div
+              className="absolute inset-0 opacity-75"
+              style={{
+                background:
+                  "radial-gradient(circle at 0% 48%, var(--warm-white) 0%, var(--warm-ivory) 52%, var(--sage-pale) 100%)",
+              }}
+            />
+            <BotanicalCornerFlourish position="top-right" className="opacity-70" />
+            <BotanicalCornerFlourish position="bottom-right" className="opacity-60" />
+            <div className="absolute right-2 sm:right-[12%] top-[36%] w-9 sm:w-14 opacity-25 -scale-x-100 animate-botanical-float-slow">
+              <BotanicalLeafBranch />
+            </div>
+            {/* Fine recessed folio frame border on right wing */}
+            <div className="absolute top-3.5 sm:top-6 bottom-3.5 sm:bottom-6 right-3.5 sm:right-6 left-0 border-y border-r border-[var(--sage-soft)]/55 pointer-events-none" />
+            {/* Subtle tactile paper seam highlight along center fold */}
+            <div
+              className="absolute inset-y-0 left-0 w-6 pointer-events-none"
+              style={{
+                background:
+                  "linear-gradient(270deg, transparent 0%, rgba(37,48,39,0.045) 100%)",
+              }}
+            />
+          </motion.div>
+
+          {/* CENTER EDITORIAL CONTENT & WAX SEAL (fades smoothly as the folio wings part) */}
+          <div className="relative z-10 h-full w-full flex flex-col items-center justify-between px-6 pt-[calc(1.5rem+env(safe-area-inset-top))] pb-[calc(1.6rem+env(safe-area-inset-bottom))]">
+            {/* Top quiet eyebrow */}
+            <motion.div
+              animate={{ opacity: opening ? 0 : 1, y: opening ? -10 : 0 }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              className="w-full max-w-2xl flex items-center justify-center min-h-[40px] text-xs"
+            >
+              <span className="font-medium tracking-[0.26em] uppercase text-[var(--muted-olive)]">
+                {wedding.envelope.eyebrow}
+              </span>
+            </motion.div>
+
+            {/* Middle Guest Addressing + Central Embossed Wax Seal + CTA */}
+            <div className="my-auto w-full max-w-[360px] sm:max-w-[420px] flex flex-col items-center text-center">
+              {/* Recipient Addressing */}
+              <motion.div
+                initial={prefersReduced ? undefined : { opacity: 0, y: 12 }}
+                animate={
+                  opening
+                    ? { opacity: 0, y: -14 }
+                    : { opacity: 1, y: 0 }
+                }
+                transition={{ duration: opening ? 0.28 : 0.65, ease: [0.22, 1, 0.36, 1] }}
+                className="mb-7 sm:mb-9"
+              >
+                <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-[var(--muted-olive)]">
+                  {wedding.invitation.salutationPrefix}
+                </p>
+                <h1
+                  className="font-display font-normal text-[var(--ink-primary)] mt-1.5 leading-[1.2] text-balance"
+                  style={{ fontSize: "clamp(1.75rem, 6vw, 2.65rem)" }}
+                >
+                  {displayGuest}
+                </h1>
+                <p className="font-editorial italic text-[13.5px] sm:text-[15px] text-[var(--ink-secondary)] mt-2 max-w-[290px] sm:max-w-xs mx-auto leading-relaxed">
+                  {wedding.envelope.invitationLine}
+                </p>
+              </motion.div>
+
+              {/* Center Interactive Wax Seal with Luminous Botanical Halo Ripple */}
+              <div className="relative flex items-center justify-center my-2 sm:my-3">
+                {/* Soft breathing outer ring when sealed; expands smoothly on tap */}
+                <motion.span
+                  aria-hidden="true"
+                  initial={{ scale: 1, opacity: 0.35 }}
+                  animate={
+                    opening
+                      ? { scale: 2.1, opacity: 0 }
+                      : { scale: [1, 1.12, 1], opacity: [0.35, 0.14, 0.35] }
+                  }
+                  transition={
+                    opening
+                      ? { duration: 0.52, ease: [0.16, 1, 0.3, 1] }
+                      : { duration: 3.2, repeat: Infinity, ease: "easeInOut" }
+                  }
+                  style={{ willChange: "transform, opacity" }}
+                  className="absolute w-[116px] h-[116px] rounded-full border border-[var(--sage-deep)]/55 pointer-events-none"
+                />
+
+                {/* Second subtle fine ring */}
+                <motion.span
+                  aria-hidden="true"
+                  initial={{ scale: 1, opacity: 0.22 }}
+                  animate={
+                    opening
+                      ? { scale: 2.6, opacity: 0 }
+                      : { scale: 1, opacity: 0.22 }
+                  }
+                  transition={{ duration: 0.62, ease: [0.16, 1, 0.3, 1] }}
+                  style={{ willChange: "transform, opacity" }}
+                  className="absolute w-[138px] h-[138px] rounded-full border border-[var(--sage-soft)]/50 pointer-events-none"
+                />
+
+                <motion.button
+                  type="button"
+                  onClick={() => handleOpen(audioOptIn)}
+                  disabled={opening}
+                  aria-label={`${wedding.envelope.openCta} — ${wedding.couple.partnerA.shortName} và ${wedding.couple.partnerB.shortName}`}
+                  initial={{ scale: 0.94, opacity: 0 }}
+                  animate={
+                    opening
+                      ? { scale: 0.78, opacity: 0 }
+                      : { scale: 1, opacity: 1 }
+                  }
+                  whileHover={prefersReduced || opening ? undefined : { scale: 1.05 }}
+                  whileTap={prefersReduced || opening ? undefined : { scale: 0.94 }}
+                  transition={{
+                    duration: opening ? 0.32 : 0.6,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  style={{ willChange: "transform, opacity" }}
+                  className="relative z-20 rounded-full cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--dark-forest)] focus-visible:outline-offset-4"
+                >
+                  <WaxSealEmblem
+                    monogram={wedding.couple.monogram}
+                    size={104}
+                    cracked={opening}
+                  />
+                </motion.button>
+              </div>
+
+              {/* Primary CTA ("Mở Thiệp Mời") + Audio Consent */}
+              <motion.div
+                initial={prefersReduced ? undefined : { opacity: 0, y: 12 }}
+                animate={
+                  opening
+                    ? { opacity: 0, y: 12 }
+                    : { opacity: 1, y: 0 }
+                }
+                transition={{ duration: opening ? 0.24 : 0.65, delay: opening ? 0 : 0.1, ease: [0.22, 1, 0.36, 1] }}
+                className="mt-7 sm:mt-9 flex flex-col items-center gap-3 w-full"
+              >
+                <p className="text-[11px] font-medium tracking-[0.22em] uppercase text-[var(--muted-olive)] text-center">
+                  {wedding.envelope.sealLabel}
+                </p>
+
+                <div className="flex items-center justify-center w-full max-w-[260px]">
+                  <button
+                    type="button"
+                    data-testid="open-invitation-cta"
+                    onClick={() => handleOpen(audioOptIn)}
+                    className="w-full min-h-[48px] px-9 rounded-full bg-[var(--dark-forest)] hover:bg-[var(--dark-forest-hover)] text-[var(--warm-white)] border border-[var(--sage-deep)]/40 text-xs sm:text-[13px] font-medium tracking-[0.18em] uppercase transition-colors cursor-pointer shadow-[var(--shadow-card)] active:scale-[0.98]"
+                  >
+                    {wedding.envelope.openCta}
+                  </button>
+                </div>
+
+                {wedding.features.musicEnabled ? (
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={audioOptIn}
+                    onClick={() => setAudioOptIn((v) => !v)}
+                    className="inline-flex items-center gap-2 min-h-[44px] px-4 text-xs text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition-colors cursor-pointer"
+                  >
+                    {audioOptIn ? (
+                      <Music
+                        className="w-3.5 h-3.5 text-[var(--dark-forest)] shrink-0"
+                        strokeWidth={1.75}
+                      />
+                    ) : (
+                      <VolumeX
+                        className="w-3.5 h-3.5 text-[var(--ink-muted)] shrink-0"
+                        strokeWidth={1.75}
+                      />
+                    )}
+                    <span>
+                      {audioOptIn
+                        ? `Bật nhạc lễ đường nhẹ khi mở (${wedding.music.title})`
+                        : "Mở thiệp ở chế độ yên lặng (có thể bật nhạc sau)"}
+                    </span>
+                  </button>
+                ) : null}
+              </motion.div>
+            </div>
+
+            {/* Bottom Couple Monogram & Date Sign-off */}
+            <motion.div
+              animate={{ opacity: opening ? 0 : 1, y: opening ? 10 : 0 }}
+              transition={{ duration: 0.26 }}
+              className="text-center text-[11px] tracking-[0.22em] uppercase text-[var(--soft-text)]"
+            >
+              {wedding.couple.partnerA.shortName} · {wedding.couple.partnerB.shortName} ·{" "}
+              <span className="tabular-nums">{wedding.couple.weddingDateDisplay}</span>
+            </motion.div>
           </div>
         </motion.div>
       ) : null}
