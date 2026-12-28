@@ -139,4 +139,23 @@ Executed via `npm run typecheck && npm test` (`tsc --noEmit` + `vitest run`):
 | 7 | Guestbook `Gửi Lời Chúc` button used dark ink instead of Dark Forest accent & placeholder clipped slightly | Aligned button to `variant="accent"` (`#465B49`) and tightened placeholder | **Verified** |
 | 8 | Envelope total transition (`1.46s`) slightly exceeded `1.35s` probe window | Tightened choreography to `310ms → 880ms` + `320ms` exit (`1.20s` total) | **Verified** — `envelopeClosed: true` across all 7 viewports |
 
-> **Phase 9 Audit Sign-Off:** All 11 Final Acceptance Criteria verified and **Production Ready** on branch `feature/sage-green-cinematic-experience`.
+---
+
+## 4. Follow-Up Upgrade — Continuous Slow Scroll, Official *Lễ Đường* Player & Mobile-First Craft (Round 3 → Round 4)
+
+Verified live in Playwright Chromium against clean production build (`next start -H 127.0.0.1 -p 3019`, ephemeral production secrets + `/tmp` SQLite DB):
+
+### Continuous Slow Auto-Scroll & Official *Lễ Đường* Verification
+- **Continuous Slow Drift (No Slide Jumps):** Measured live on `390×844` mobile after opening envelope: `scrollY` progressed monotonically `0 → 10 → 61 px` across two `1.5s` intervals (`avg 20.3 px/s` during soft 1.8s ramp-up, settling at `36 px/s` mobile / `48 px/s` desktop). Manual wheel halted drift immediately (`Δ ≤ 5px`, `"Tiếp tục trình chiếu"` surfaced); clicking Resume drifted smoothly from the exact current `scrollY` without jumping.
+- **Official *Lễ Đường* (KAI ĐINH — `XqgyD0yadH0`) + Singleton Guard:** Verified `0` YouTube iframes and `0` `HTMLAudioElement` instances before clicking `"Mở Thiệp Mời"`. After click, official `https://www.youtube.com/embed/XqgyD0yadH0` mounted (`autoplay=1`, `0` duplicate local `Audio`), live MV playback confirmed visually in expanded compact Sage Green mini-player (`mobile-390-mv-expanded.png`), pause/resume toggled cleanly, and CSP `frame-src` explicitly restricted to `https://www.youtube.com` & `https://www.youtube-nocookie.com` with zero external `<script>` tags.
+- **7-Viewport Pill Clearance & Overflow (`Round 4`):** `0px` horizontal overflow and `0` console/page/asset errors across all 7 viewports (`360×800` through `1440×900`); bottom floating pill gap on `360×800` is `110px` while playing and `58px` while paused (`Tiếp tục trình chiếu ×` vs music + MV toggle).
+
+### Design Critic Visual Review Loop (Round 3 → Round 4)
+
+| # | Round 3 Visual Finding | Remediation Applied | Round 4 Verification |
+|---|---|---|---|
+| 1 | Mobile `EventSchedule` horizontal scroll tabs clipped the active 2nd tab (`TIỆC CƯỚI — ĐÊM Á...`) off the right edge; time range `18:00 — 21:30` split across 2 lines | Switched event switcher to centered wrapped pill cluster (`flex-wrap justify-center`) and added `whitespace-nowrap` grouping on time & date lines | **Verified** — all 3 tabs 100% readable, time & date neatly aligned |
+| 2 | Desktop `FooterKeepsake` dropped 5th button (`Mở Lại Phong Bì`) alone onto a 2nd row due to `max-w-2xl` | Expanded container to `max-w-4xl` while preserving mobile 2-column grid | **Verified** — single balanced 5-pill row on `1440×900` |
+| 3 | Tablet & Desktop `FloatingMusicPill` clipped last character of `KAI ĐINH · Hải Long & Salim` | Increased button `max-w-[210px]` → `max-w-[244px]` | **Verified** — full artist credit visible without ellipsis |
+
+> **Phase 9 Final Audit Sign-Off:** All 23 Vitest unit/integration tests, 7-viewport Round 4 Playwright checks, security checks, and production build (`213 kB` First Load JS) are **100% PASS** on branch `feature/sage-green-cinematic-experience`.

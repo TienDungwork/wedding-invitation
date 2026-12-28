@@ -20,22 +20,22 @@ export function DressCodeGuide({ wedding }: { wedding: WeddingConfig }) {
             subtitle={dressCode.description}
           />
 
-          <div className="flex flex-wrap items-start justify-center gap-5 sm:gap-8 mt-4">
+          <div className="grid grid-cols-5 gap-2 sm:flex sm:flex-wrap sm:items-start sm:justify-center sm:gap-8 mt-4 max-w-md sm:max-w-none mx-auto">
             {dressCode.swatches.map((swatch) => (
               <div
                 key={swatch.name}
-                className="flex flex-col items-center gap-2 w-24"
+                className="flex flex-col items-center gap-1.5 sm:gap-2 sm:w-24"
               >
                 <span
-                  className="w-14 h-14 sm:w-16 sm:h-16 rounded-full border border-[var(--border-hairline)] shadow-sm ring-4 ring-[var(--bg-elevated)]"
+                  className="w-11 h-11 sm:w-16 sm:h-16 rounded-full border border-[var(--border-hairline)] shadow-sm ring-2 sm:ring-4 ring-[var(--bg-elevated)]"
                   style={{ backgroundColor: swatch.hex }}
                   aria-hidden="true"
                 />
-                <span className="text-xs font-medium text-[var(--ink-primary)]">
+                <span className="text-[10.5px] sm:text-xs font-medium text-[var(--ink-primary)] leading-tight">
                   {swatch.name}
                 </span>
                 {swatch.note ? (
-                  <span className="text-[11px] text-[var(--ink-muted)] leading-tight">
+                  <span className="hidden sm:inline text-[11px] text-[var(--ink-muted)] leading-tight">
                     {swatch.note}
                   </span>
                 ) : null}

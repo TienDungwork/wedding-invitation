@@ -70,7 +70,7 @@ export function LocationNavigation({ wedding }: LocationNavigationProps) {
               <EditorialReveal key={ev.id}>
                 <article className="bg-[var(--bg-elevated)] border border-[var(--border-hairline)] rounded-[6px] shadow-[var(--shadow-card)] overflow-hidden flex flex-col h-full">
                   {/* Deferred Non-Scroll-Trapping Interactive Map Header */}
-                  <div className="relative h-[220px] sm:h-[248px] bg-[var(--bg-surface)] border-b border-[var(--border-hairline)] overflow-hidden">
+                  <div className="relative h-[190px] sm:h-[240px] bg-[var(--bg-surface)] border-b border-[var(--border-hairline)] overflow-hidden">
                     {isMapActive ? (
                       <iframe
                         title={`Bản đồ ${ev.venueName}`}
@@ -148,12 +148,12 @@ export function LocationNavigation({ wedding }: LocationNavigationProps) {
                       ) : null}
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2.5 pt-2 border-t border-[var(--border-hairline)]">
+                    <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 pt-3 border-t border-[var(--border-hairline)]">
                       <a
                         href={ev.directionsUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-[4px] bg-[var(--accent-wax)] hover:bg-[var(--accent-wax-hover)] text-[var(--ink-inverse)] text-xs font-medium tracking-[0.1em] uppercase transition-colors"
+                        className="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-[4px] bg-[var(--accent-wax)] hover:bg-[var(--accent-wax-hover)] text-[var(--ink-inverse)] text-xs font-medium tracking-[0.1em] uppercase transition-colors"
                       >
                         <Navigation className="w-3.5 h-3.5" strokeWidth={1.75} />
                         <span>Chỉ Đường</span>
@@ -162,20 +162,20 @@ export function LocationNavigation({ wedding }: LocationNavigationProps) {
                         href={ev.googleMapsUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-[4px] border border-[var(--border-input)] text-[var(--ink-primary)] text-xs font-medium tracking-[0.1em] uppercase hover:bg-[var(--bg-surface)] transition-colors"
+                        className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 sm:px-4 rounded-[4px] border border-[var(--border-input)] text-[var(--ink-primary)] text-[11px] sm:text-xs font-medium tracking-[0.08em] uppercase hover:bg-[var(--bg-surface)] transition-colors whitespace-nowrap"
                       >
                         <span>Google Maps</span>
-                        <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.6} />
+                        <ExternalLink className="w-3.5 h-3.5 shrink-0" strokeWidth={1.6} />
                       </a>
                       <button
                         type="button"
                         onClick={() => handleCopyAddress(ev.id, ev.address)}
-                        className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-[4px] text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-surface)] transition-colors cursor-pointer"
+                        className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 rounded-[4px] border border-[var(--border-hairline)] sm:border-transparent text-[11px] sm:text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-surface)] transition-colors cursor-pointer whitespace-nowrap"
                       >
                         {copiedId === ev.id ? (
-                          <Check className="w-3.5 h-3.5 text-[var(--state-success)]" />
+                          <Check className="w-3.5 h-3.5 text-[var(--state-success)] shrink-0" />
                         ) : (
-                          <Copy className="w-3.5 h-3.5" strokeWidth={1.6} />
+                          <Copy className="w-3.5 h-3.5 shrink-0" strokeWidth={1.6} />
                         )}
                         <span>
                           {copiedId === ev.id ? "Đã Sao Chép" : "Sao Chép"}

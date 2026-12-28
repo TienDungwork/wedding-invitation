@@ -34,14 +34,19 @@ export function LoveStory({ wedding }: LoveStoryProps) {
         </EditorialReveal>
 
         {/* Editorial Botanical Timeline Container */}
-        <div className="relative mt-8 md:mt-14">
-          {/* Center architectural vertical Sage hairline on desktop */}
+        <div className="relative mt-8 md:mt-14 pl-5 sm:pl-6 md:pl-0">
+          {/* Mobile left vertical Sage hairline */}
+          <div
+            className="md:hidden absolute left-[7px] top-3 bottom-3 w-px bg-[var(--sage-soft)]/75"
+            aria-hidden="true"
+          />
+          {/* Desktop center architectural vertical Sage hairline */}
           <div
             className="hidden md:block absolute left-1/2 top-4 bottom-4 w-px bg-[var(--sage-soft)]/70 -translate-x-1/2"
             aria-hidden="true"
           />
 
-          <div className="space-y-14 md:space-y-24">
+          <div className="space-y-12 md:space-y-24">
             {story.milestones.map((milestone, index) => {
               const isReversed = index % 2 === 1;
               return (
@@ -50,6 +55,13 @@ export function LoveStory({ wedding }: LoveStoryProps) {
                   delay={0.05}
                   className="relative"
                 >
+                  {/* Mobile timeline node marker */}
+                  <div
+                    className="md:hidden absolute -left-[20px] sm:-left-[24px] top-3 w-4 h-4 rounded-full bg-[var(--bg-elevated)] border border-[var(--sage-deep)] flex items-center justify-center z-10"
+                    aria-hidden="true"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--dark-forest)]" />
+                  </div>
                   {/* Desktop botanical timeline node marker */}
                   <div
                     className="hidden md:flex absolute left-1/2 top-8 -translate-x-1/2 w-8 h-8 rounded-full bg-[var(--bg-elevated)] border border-[var(--sage-deep)] items-center justify-center z-10 shadow-xs"

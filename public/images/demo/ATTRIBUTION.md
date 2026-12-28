@@ -16,8 +16,9 @@ All demo photographs in `public/images/demo/` are sourced from **Unsplash** unde
 | `photo-08-champagne-toast.jpg` | Gallery `PHOTO 08` | `photo-1510812431401-41d2bd2722f3` |
 
 ## Audio Assets
-- `public/audio/wedding-aisle-processional.mp3` — **"Lễ Đường Bình Yên (Piano, Strings & Harp — Original Bridal Processional)"**: 100% original D-Major wedding aisle instrumental (60s seamless loop, 192 kbps stereo, felt grand piano + chamber strings + harp arpeggios, concert-hall mastered at `-18 LUFS`) composed specifically for Phase 9 (royalty-free, zero third-party copyright).
-- `public/audio/wedding-serenade.mp3` — **"Serenade in Ivory (Original Instrumental)"**: Previous original synthesized composition retained for backward compatibility. Couples can replace either file via `src/config/weddings/*.ts`.
+- **Official YouTube Embed (`XqgyD0yadH0`)** — **"LỄ ĐƯỜNG của Hải Long & Salim | KAI ĐINH | Official MV"** (channel `Kai Dinh Official`, `https://www.youtube.com/watch?v=XqgyD0yadH0`): embedded legally via the official YouTube IFrame player (`YouTubeAudioBridge.tsx`, origin-pinned `postMessage`, zero third-party script tags, activated strictly after clicking *"Mở Thiệp Mời"*).
+- `public/audio/wedding-aisle-processional.mp3` — **"Lễ Đường Bình Yên (Piano, Strings & Harp — Original Bridal Processional)"**: 100% original D-Major wedding aisle instrumental (60s seamless loop, 192 kbps stereo, felt grand piano + chamber strings + harp arpeggios, concert-hall mastered at `-18 LUFS`), used automatically as a seamless offline/error fallback so music never breaks.
+- `public/audio/wedding-serenade.mp3` — **"Serenade in Ivory (Original Instrumental)"**: Previous original synthesized composition retained for backward compatibility. Couples can customize either YouTube video ID or local MP3 via `src/config/weddings/*.ts`.
 
 ## Replacing Demo Photos
 Simply replace the `.jpg` files in `public/images/demo/` or point `src/config/weddings/demo-editorial.ts` to your own photo folder — zero UI component code edits required.

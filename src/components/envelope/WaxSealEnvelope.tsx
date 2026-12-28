@@ -117,11 +117,11 @@ export function WaxSealEnvelope({
             <BotanicalCornerFlourish position="bottom-left" className="opacity-60" />
             <BotanicalCornerFlourish position="bottom-right" className="opacity-60" />
 
-            {/* Subtle floating botanical sprigs */}
-            <div className="hidden sm:block absolute left-[6%] top-[34%] w-16 opacity-35 animate-botanical-float">
+            {/* Subtle floating botanical sprigs (visible softly on mobile & desktop) */}
+            <div className="absolute left-1 sm:left-[6%] top-[28%] sm:top-[34%] w-10 sm:w-16 opacity-30 sm:opacity-35 animate-botanical-float">
               <BotanicalLeafBranch />
             </div>
-            <div className="hidden sm:block absolute right-[6%] top-[38%] w-14 opacity-30 -scale-x-100 animate-botanical-float-slow">
+            <div className="absolute right-1 sm:right-[6%] top-[32%] sm:top-[38%] w-9 sm:w-14 opacity-25 sm:opacity-30 -scale-x-100 animate-botanical-float-slow">
               <BotanicalLeafBranch />
             </div>
           </div>
@@ -146,7 +146,7 @@ export function WaxSealEnvelope({
             initial={prefersReduced ? undefined : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 w-full max-w-[440px] my-auto py-3 flex flex-col items-center"
+            className="relative z-10 w-full max-w-[360px] sm:max-w-[440px] my-auto py-2 sm:py-3 flex flex-col items-center"
           >
             {/* Recipient Addressing */}
             <motion.div
@@ -155,24 +155,24 @@ export function WaxSealEnvelope({
                 y: stage === "emerging" ? -10 : 0,
               }}
               transition={{ duration: 0.38 }}
-              className="text-center mb-6 sm:mb-8"
+              className="text-center mb-4 sm:mb-8"
             >
               <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--muted-olive)]">
                 {wedding.invitation.salutationPrefix}
               </p>
               <h1
-                className="font-display font-normal text-[var(--ink-primary)] mt-1.5 leading-[1.2] text-balance"
-                style={{ fontSize: "clamp(1.7rem, 5.2vw, 2.45rem)" }}
+                className="font-display font-normal text-[var(--ink-primary)] mt-1 leading-[1.2] text-balance"
+                style={{ fontSize: "clamp(1.6rem, 5vw, 2.45rem)" }}
               >
                 {displayGuest}
               </h1>
-              <p className="font-editorial italic text-[13.5px] sm:text-sm text-[var(--ink-secondary)] mt-2 max-w-xs mx-auto leading-relaxed">
+              <p className="font-editorial italic text-[13px] sm:text-sm text-[var(--ink-secondary)] mt-1.5 max-w-[280px] sm:max-w-xs mx-auto leading-relaxed">
                 {wedding.envelope.invitationLine}
               </p>
             </motion.div>
 
             {/* Physical Layered Sage Cotton Envelope Artifact */}
-            <div className="relative w-full aspect-[16/11] max-w-[420px] perspective-1200">
+            <div className="relative w-full aspect-[16/11] max-w-[336px] sm:max-w-[420px] perspective-1200">
               {/* Back interior of envelope (Pale Sage lined) */}
               <div
                 className="absolute inset-0 rounded-[4px] bg-[var(--sage-pale)] border border-[var(--border-hairline)] overflow-hidden"
@@ -328,7 +328,7 @@ export function WaxSealEnvelope({
             <motion.div
               animate={{ opacity: isOpened ? 0 : 1 }}
               transition={{ duration: 0.24 }}
-              className="mt-7 sm:mt-8 flex flex-col items-center gap-3.5 w-full"
+              className="mt-5 sm:mt-8 flex flex-col items-center gap-3 w-full"
             >
               <p className="text-[11px] font-medium tracking-[0.2em] uppercase text-[var(--muted-olive)] text-center">
                 {wedding.envelope.sealLabel}

@@ -38,53 +38,53 @@ export function FormalInvitation({
 
           {/* Authentic Double-Border Botanical Letterpress Invitation Card */}
           <EditorialReveal delay={0.08}>
-            <div className="letterpress-frame relative px-6 py-10 sm:px-12 sm:py-14 md:px-16 md:py-16 text-center overflow-hidden">
+            <div className="letterpress-frame relative px-4 py-8 sm:px-12 sm:py-14 md:px-16 md:py-16 text-center overflow-hidden">
               <BotanicalCornerFlourish position="top-left" className="opacity-55" />
               <BotanicalCornerFlourish position="top-right" className="opacity-55" />
               <BotanicalCornerFlourish position="bottom-left" className="opacity-50" />
               <BotanicalCornerFlourish position="bottom-right" className="opacity-50" />
 
               <div className="relative z-10">
-                {/* Dual-Family Vietnamese Etiquette Header */}
+                {/* Authentic Side-by-Side Dual-Family Vietnamese Etiquette Header (2 cols on mobile & desktop) */}
                 {invitation.layoutMode === "dual-vietnamese" ? (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-7 sm:gap-10 pb-8 sm:pb-9 border-b border-[var(--border-hairline)]">
-                    <div className="space-y-1.5">
-                      <p className="text-[11px] font-medium tracking-[0.22em] uppercase text-[var(--muted-olive)]">
+                  <div className="grid grid-cols-2 divide-x divide-[var(--border-hairline)] pb-6 sm:pb-9 border-b border-[var(--border-hairline)]">
+                    <div className="space-y-1 pr-3 sm:pr-10">
+                      <p className="text-[10px] sm:text-[11px] font-medium tracking-[0.2em] uppercase text-[var(--muted-olive)]">
                         {invitation.groomFamily.sideLabel}
                       </p>
                       {invitation.groomFamily.fatherName ? (
-                        <p className="font-editorial text-base sm:text-[17px] font-medium text-[var(--ink-primary)]">
+                        <p className="font-editorial text-[13.5px] sm:text-[17px] font-medium text-[var(--ink-primary)] leading-snug">
                           {invitation.groomFamily.fatherName}
                         </p>
                       ) : null}
                       {invitation.groomFamily.motherName ? (
-                        <p className="font-editorial text-base sm:text-[17px] font-medium text-[var(--ink-primary)]">
+                        <p className="font-editorial text-[13.5px] sm:text-[17px] font-medium text-[var(--ink-primary)] leading-snug">
                           {invitation.groomFamily.motherName}
                         </p>
                       ) : null}
                       {invitation.groomFamily.address ? (
-                        <p className="text-xs text-[var(--ink-muted)] pt-1">
+                        <p className="text-[11px] sm:text-xs text-[var(--ink-muted)] pt-0.5 leading-snug">
                           {invitation.groomFamily.address}
                         </p>
                       ) : null}
                     </div>
 
-                    <div className="space-y-1.5 sm:border-l sm:border-[var(--border-hairline)] sm:pl-10">
-                      <p className="text-[11px] font-medium tracking-[0.22em] uppercase text-[var(--muted-olive)]">
+                    <div className="space-y-1 pl-3 sm:pl-10">
+                      <p className="text-[10px] sm:text-[11px] font-medium tracking-[0.2em] uppercase text-[var(--muted-olive)]">
                         {invitation.brideFamily.sideLabel}
                       </p>
                       {invitation.brideFamily.fatherName ? (
-                        <p className="font-editorial text-base sm:text-[17px] font-medium text-[var(--ink-primary)]">
+                        <p className="font-editorial text-[13.5px] sm:text-[17px] font-medium text-[var(--ink-primary)] leading-snug">
                           {invitation.brideFamily.fatherName}
                         </p>
                       ) : null}
                       {invitation.brideFamily.motherName ? (
-                        <p className="font-editorial text-base sm:text-[17px] font-medium text-[var(--ink-primary)]">
+                        <p className="font-editorial text-[13.5px] sm:text-[17px] font-medium text-[var(--ink-primary)] leading-snug">
                           {invitation.brideFamily.motherName}
                         </p>
                       ) : null}
                       {invitation.brideFamily.address ? (
-                        <p className="text-xs text-[var(--ink-muted)] pt-1">
+                        <p className="text-[11px] sm:text-xs text-[var(--ink-muted)] pt-0.5 leading-snug">
                           {invitation.brideFamily.address}
                         </p>
                       ) : null}
@@ -93,7 +93,7 @@ export function FormalInvitation({
                 ) : null}
 
                 {/* Personalized Guest Salutation */}
-                <div className="pt-8 sm:pt-9">
+                <div className="pt-6 sm:pt-9">
                   <p className="text-xs font-medium tracking-[0.2em] uppercase text-[var(--ink-muted)]">
                     {invitation.salutationPrefix}
                   </p>

@@ -75,7 +75,7 @@ export function EventSchedule({ wedding, preferredSide }: EventScheduleProps) {
           <div
             role="tablist"
             aria-label="Chọn sự kiện đám cưới"
-            className="flex flex-wrap items-center justify-center gap-2 pb-2 mb-8"
+            className="flex flex-wrap items-center justify-center gap-2 mb-6 sm:mb-8"
           >
             {enabledEvents.map((ev, idx) => {
               const active = idx === selectedIndex;
@@ -86,7 +86,7 @@ export function EventSchedule({ wedding, preferredSide }: EventScheduleProps) {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSelectedIndex(idx)}
-                  className={`min-h-[44px] px-4 sm:px-5 py-2 rounded-[4px] border text-xs font-medium tracking-[0.11em] uppercase transition-all cursor-pointer ${
+                  className={`min-h-[40px] sm:min-h-[44px] px-3.5 sm:px-5 py-2 rounded-full sm:rounded-[4px] border text-[11px] sm:text-xs font-medium tracking-[0.07em] sm:tracking-[0.11em] uppercase whitespace-nowrap transition-all cursor-pointer ${
                     active
                       ? "bg-[var(--dark-forest)] text-[var(--warm-white)] border-[var(--dark-forest)]"
                       : "bg-[var(--bg-elevated)] text-[var(--ink-secondary)] border-[var(--border-hairline)] hover:border-[var(--sage-deep)]"
@@ -103,7 +103,7 @@ export function EventSchedule({ wedding, preferredSide }: EventScheduleProps) {
         <EditorialReveal key={activeEvent.id}>
           <div className="bg-[var(--bg-elevated)] border border-[var(--border-hairline)] rounded-[6px] shadow-[var(--shadow-card)] overflow-hidden">
             {/* Event Summary Header */}
-            <div className="p-6 sm:p-9 bg-[var(--bg-surface)]/75 border-b border-[var(--border-hairline)] flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="p-5 sm:p-9 bg-[var(--bg-surface)]/75 border-b border-[var(--border-hairline)] flex flex-col md:flex-row md:items-end justify-between gap-5">
               <div>
                 <p className="text-[11px] font-medium tracking-[0.2em] uppercase text-[var(--accent-brass-text)]">
                   {activeEvent.eyebrow}
@@ -111,14 +111,19 @@ export function EventSchedule({ wedding, preferredSide }: EventScheduleProps) {
                 <h3 className="font-display text-2xl sm:text-3xl text-[var(--ink-primary)] mt-1.5 leading-[1.24]">
                   {activeEvent.title}
                 </h3>
-                <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[var(--ink-secondary)]">
-                  <span className="inline-flex items-center gap-1.5 font-medium text-[var(--ink-primary)]">
-                    <Clock className="w-4 h-4 text-[var(--accent-wax)]" strokeWidth={1.6} />
-                    <span className="tabular-nums">{activeEvent.timeDisplay}</span> ·{" "}
-                    {activeEvent.weekdayDisplay}, {activeEvent.dateDisplay}
-                  </span>
+                <div className="mt-3 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-y-1.5 sm:gap-x-5 text-sm text-[var(--ink-secondary)]">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-medium text-[var(--ink-primary)]">
+                    <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                      <Clock className="w-4 h-4 text-[var(--accent-wax)] shrink-0" strokeWidth={1.6} />
+                      <span className="tabular-nums">{activeEvent.timeDisplay}</span>
+                    </span>
+                    <span className="text-[var(--ink-muted)]" aria-hidden="true">·</span>
+                    <span className="whitespace-nowrap">
+                      {activeEvent.weekdayDisplay}, {activeEvent.dateDisplay}
+                    </span>
+                  </div>
                   <span className="inline-flex items-center gap-1.5">
-                    <MapPin className="w-4 h-4 text-[var(--accent-wax)]" strokeWidth={1.6} />
+                    <MapPin className="w-4 h-4 text-[var(--accent-wax)] shrink-0" strokeWidth={1.6} />
                     <span>{activeEvent.venueName}</span>
                   </span>
                 </div>
@@ -130,23 +135,23 @@ export function EventSchedule({ wedding, preferredSide }: EventScheduleProps) {
               </div>
 
               {/* Save-the-Date / Add to Calendar Actions */}
-              <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 shrink-0 w-full sm:w-auto">
                 <a
                   href={`/api/calendar?slug=${encodeURIComponent(wedding.slug)}&eventId=${encodeURIComponent(activeEvent.id)}`}
                   download
-                  className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-[4px] bg-[var(--dark-forest)] text-[var(--warm-white)] text-xs font-medium tracking-[0.1em] uppercase hover:bg-[var(--dark-forest-hover)] transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 sm:px-4 rounded-[4px] bg-[var(--dark-forest)] text-[var(--warm-white)] text-[11px] sm:text-xs font-medium tracking-[0.08em] sm:tracking-[0.1em] uppercase hover:bg-[var(--dark-forest-hover)] transition-colors whitespace-nowrap"
                 >
-                  <CalendarPlus className="w-4 h-4" strokeWidth={1.6} />
+                  <CalendarPlus className="w-4 h-4 shrink-0" strokeWidth={1.6} />
                   <span>Tải Lịch (.ics)</span>
                 </a>
                 <a
                   href={buildGoogleCalendarUrl(wedding, activeEvent)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-[4px] border border-[var(--border-input)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] text-xs font-medium tracking-[0.1em] uppercase hover:bg-[var(--bg-surface)] transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 sm:px-4 rounded-[4px] border border-[var(--border-input)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] text-[11px] sm:text-xs font-medium tracking-[0.08em] sm:tracking-[0.1em] uppercase hover:bg-[var(--bg-surface)] transition-colors whitespace-nowrap"
                 >
-                  <span>Google Calendar</span>
-                  <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.6} />
+                  <span>Google Cal</span>
+                  <ExternalLink className="w-3.5 h-3.5 shrink-0" strokeWidth={1.6} />
                 </a>
               </div>
             </div>

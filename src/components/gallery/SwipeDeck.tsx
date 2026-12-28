@@ -79,7 +79,7 @@ export function SwipeDeck({
             return (
               <div
                 key={photo.id}
-                className="pl-3 sm:pl-5 flex-[0_0_88%] sm:flex-[0_0_72%] md:flex-[0_0_62%] lg:flex-[0_0_54%] min-w-0"
+                className="pl-3 sm:pl-5 flex-[0_0_84%] sm:flex-[0_0_72%] md:flex-[0_0_62%] lg:flex-[0_0_54%] min-w-0"
               >
                 <div
                   className={`relative bg-[var(--bg-elevated)] p-2.5 sm:p-3.5 border border-[var(--border-hairline)] rounded-[3px] shadow-[var(--shadow-card)] transition-all duration-500 ${

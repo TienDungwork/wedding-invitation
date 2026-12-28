@@ -1,7 +1,7 @@
 "use client";
 
 import { Gift, Menu, Palette, QrCode, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { ThemePreset, WeddingConfig } from "@/config/schema";
 
 interface TopNavChromeProps {
@@ -29,6 +29,16 @@ export function TopNavChrome({
 }: TopNavChromeProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [themeMenuOpen, setThemeMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 44);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const navLinks = [
     { id: "story", label: "Câu Chuyện", enabled: wedding.features.loveStoryEnabled },
@@ -41,22 +51,45 @@ export function TopNavChrome({
     { id: "guestbook", label: "Lời Chúc", enabled: wedding.features.guestbookEnabled },
   ].filter((item) => item.enabled);
 
+  // On mobile (< 1024px) at scroll top, float transparently over the full-bleed Hero photo
+  const isTransparentHeroMobile = !scrolled && !drawerOpen;
+
   return (
-    <header className="fixed top-0 inset-x-0 z-40 bg-[var(--bg-canvas)]/90 backdrop-blur-md border-b border-[var(--border-hairline)]/85 pt-[env(safe-area-inset-top)]">
-      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+    <header
+      className={`fixed top-0 inset-x-0 z-40 pt-[env(safe-area-inset-top)] transition-all duration-300 ${
+        isTransparentHeroMobile
+          ? "bg-transparent lg:bg-[var(--bg-canvas)]/90 lg:backdrop-blur-md lg:border-b lg:border-[var(--border-hairline)]/85"
+          : "bg-[var(--bg-canvas)]/92 backdrop-blur-md border-b border-[var(--border-hairline)]/85"
+      }`}
+    >
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
         {/* Monogram Home Link */}
         <a
           href="#hero"
-          className="inline-flex items-center gap-2.5 min-h-[44px] pr-2 text-[var(--ink-primary)] shrink-0"
+          className={`inline-flex items-center gap-2 min-h-[44px] pr-2 shrink-0 transition-colors ${
+            isTransparentHeroMobile
+              ? "text-[var(--warm-white)] lg:text-[var(--ink-primary)] drop-shadow-[0_1px_4px_rgba(24,33,26,0.45)] lg:drop-shadow-none"
+              : "text-[var(--ink-primary)]"
+          }`}
         >
           <span
-            className="w-2 h-2 rounded-full bg-[var(--sage-deep)] shrink-0"
+            className={`w-2 h-2 rounded-full shrink-0 ${
+              isTransparentHeroMobile
+                ? "bg-[var(--sage-pale)] lg:bg-[var(--sage-deep)]"
+                : "bg-[var(--sage-deep)]"
+            }`}
             aria-hidden="true"
           />
           <span className="font-display text-xl sm:text-2xl tracking-[0.06em]">
             {wedding.couple.monogram}
           </span>
-          <span className="hidden sm:inline text-[11px] tracking-[0.18em] uppercase text-[var(--muted-olive)] border-l border-[var(--border-hairline)] pl-2.5 tabular-nums">
+          <span
+            className={`hidden sm:inline text-[11px] tracking-[0.18em] uppercase border-l pl-2.5 tabular-nums ${
+              isTransparentHeroMobile
+                ? "text-[var(--warm-white)]/85 border-white/30 lg:text-[var(--muted-olive)] lg:border-[var(--border-hairline)]"
+                : "text-[var(--muted-olive)] border-[var(--border-hairline)]"
+            }`}
+          >
             {wedding.couple.weddingDateDisplay}
           </span>
         </a>
@@ -99,7 +132,11 @@ export function TopNavChrome({
                 onClick={() => setThemeMenuOpen((v) => !v)}
                 aria-label="Đổi sắc độ bảng màu Sage"
                 aria-expanded={themeMenuOpen}
-                className="inline-flex items-center justify-center w-11 h-11 rounded-full text-[var(--ink-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--dark-forest)] transition-colors cursor-pointer"
+                className={`inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full transition-colors cursor-pointer ${
+                  isTransparentHeroMobile
+                    ? "text-[var(--warm-white)] hover:bg-white/15 lg:text-[var(--ink-secondary)] lg:hover:bg-[var(--bg-surface)] lg:hover:text-[var(--dark-forest)]"
+                    : "text-[var(--ink-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--dark-forest)]"
+                }`}
                 title="Đổi sắc độ hiển thị"
               >
                 <Palette className="w-[18px] h-[18px]" strokeWidth={1.6} />
@@ -141,7 +178,11 @@ export function TopNavChrome({
               type="button"
               onClick={onOpenGift}
               aria-label="Mở hộp mừng cưới"
-              className="inline-flex items-center justify-center w-11 h-11 rounded-full text-[var(--ink-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--dark-forest)] transition-colors cursor-pointer"
+              className={`inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full transition-colors cursor-pointer ${
+                isTransparentHeroMobile
+                  ? "text-[var(--warm-white)] hover:bg-white/15 lg:text-[var(--ink-secondary)] lg:hover:bg-[var(--bg-surface)] lg:hover:text-[var(--dark-forest)]"
+                  : "text-[var(--ink-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--dark-forest)]"
+              }`}
               title="Hộp mừng cưới"
             >
               <Gift className="w-[18px] h-[18px]" strokeWidth={1.6} />
@@ -153,7 +194,11 @@ export function TopNavChrome({
               type="button"
               onClick={onOpenShare}
               aria-label="Chia sẻ và mã QR thiệp cưới"
-              className="inline-flex items-center justify-center w-11 h-11 rounded-full text-[var(--ink-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--dark-forest)] transition-colors cursor-pointer"
+              className={`inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full transition-colors cursor-pointer ${
+                isTransparentHeroMobile
+                  ? "text-[var(--warm-white)] hover:bg-white/15 lg:text-[var(--ink-secondary)] lg:hover:bg-[var(--bg-surface)] lg:hover:text-[var(--dark-forest)]"
+                  : "text-[var(--ink-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--dark-forest)]"
+              }`}
               title="Chia sẻ thiệp & mã QR"
             >
               <QrCode className="w-[18px] h-[18px]" strokeWidth={1.6} />
@@ -165,7 +210,11 @@ export function TopNavChrome({
             onClick={() => setDrawerOpen((v) => !v)}
             aria-label={drawerOpen ? "Đóng menu" : "Mở menu điều hướng"}
             aria-expanded={drawerOpen}
-            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full text-[var(--ink-primary)] hover:bg-[var(--bg-surface)] transition-colors cursor-pointer"
+            className={`lg:hidden inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full transition-colors cursor-pointer ${
+              isTransparentHeroMobile
+                ? "text-[var(--warm-white)] hover:bg-white/15"
+                : "text-[var(--ink-primary)] hover:bg-[var(--bg-surface)]"
+            }`}
           >
             {drawerOpen ? (
               <X className="w-5 h-5" strokeWidth={1.6} />
@@ -180,7 +229,7 @@ export function TopNavChrome({
       {drawerOpen ? (
         <nav
           aria-label="Menu di động"
-          className="lg:hidden border-t border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-5 py-4 shadow-lg"
+          className="lg:hidden border-t border-[var(--border-hairline)] bg-[var(--bg-elevated)]/98 backdrop-blur-md px-4 py-3.5 shadow-lg"
         >
           <div className="grid grid-cols-2 gap-1.5">
             {navLinks.map((link) => (

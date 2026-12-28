@@ -69,17 +69,17 @@ export function EditorialHero({
             }}
             aria-hidden="true"
           />
-          {/* Subtle inner fine botanical hairline border on mobile cover */}
+          {/* Subtle inner fine botanical hairline border on full-bleed mobile cover */}
           <div
-            className="absolute inset-x-3 top-[calc(4.75rem+env(safe-area-inset-top))] bottom-[calc(0.85rem+env(safe-area-inset-bottom))] border border-[var(--sage-pale)]/30 pointer-events-none"
+            className="absolute inset-x-3 top-[calc(3.85rem+env(safe-area-inset-top))] bottom-[calc(0.85rem+env(safe-area-inset-bottom))] border border-[var(--sage-pale)]/30 pointer-events-none"
             aria-hidden="true"
           />
         </div>
 
-        {/* Masthead top bar — keeps couple portrait clear in upper-middle band */}
+        {/* Masthead top bar — sits gracefully beneath transparent mobile header, leaving couple faces clear */}
         <motion.div
           {...stagger(0.08)}
-          className="relative z-10 pt-[calc(5.25rem+env(safe-area-inset-top))] px-6 text-center"
+          className="relative z-10 pt-[calc(4.5rem+env(safe-area-inset-top))] px-6 text-center"
         >
           <p className="text-[10.5px] font-medium tracking-[0.26em] uppercase text-[var(--warm-white)]/95 drop-shadow-[0_1px_4px_rgba(24,33,26,0.45)]">
             {wedding.hero.issueLabel}
@@ -92,7 +92,7 @@ export function EditorialHero({
         </motion.div>
 
         {/* Lower-Third Editorial Masthead Typography */}
-        <div className="relative z-10 px-6 pb-[calc(4.75rem+env(safe-area-inset-bottom))] pt-24 text-center text-[var(--warm-white)]">
+        <div className="relative z-10 px-5 sm:px-6 pb-[calc(4.4rem+env(safe-area-inset-bottom))] pt-20 text-center text-[var(--warm-white)]">
           <motion.p
             {...stagger(0.18)}
             className="text-[11px] font-medium tracking-[0.24em] uppercase text-[var(--sage-pale)] tabular-nums"

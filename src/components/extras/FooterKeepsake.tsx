@@ -51,7 +51,7 @@ export function FooterKeepsake({
       <OrganicSectionWave fillVar="var(--bg-surface)" />
 
       <div className="bg-[var(--bg-surface)] paper-grain pt-14 pb-[calc(6rem+env(safe-area-inset-bottom))] px-5 text-center">
-        <div className="max-w-2xl mx-auto">
+        <div className="max-w-4xl mx-auto">
           <p className="font-display text-4xl sm:text-5xl text-[var(--dark-forest)] tracking-[0.06em]">
             {wedding.couple.monogram}
           </p>
@@ -64,28 +64,28 @@ export function FooterKeepsake({
           <BotanicalSprigDivider className="my-6" />
 
           {/* Interactive Keepsake Actions */}
-          <div className="flex flex-wrap items-center justify-center gap-2.5">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center gap-2 sm:gap-2.5 max-w-sm sm:max-w-none mx-auto">
             <button
               type="button"
               onClick={handleCopyHashtag}
-              className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-hairline)] text-xs font-medium tracking-[0.08em] text-[var(--ink-primary)] hover:border-[var(--dark-forest)] transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 sm:px-4 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-hairline)] text-[11px] sm:text-xs font-medium tracking-[0.06em] text-[var(--ink-primary)] hover:border-[var(--dark-forest)] transition-colors cursor-pointer"
             >
               {copiedHash ? (
-                <Check className="w-3.5 h-3.5 text-[var(--state-success)]" />
+                <Check className="w-3.5 h-3.5 text-[var(--state-success)] shrink-0" />
               ) : (
-                <Copy className="w-3.5 h-3.5 text-[var(--muted-olive)]" />
+                <Copy className="w-3.5 h-3.5 text-[var(--muted-olive)] shrink-0" />
               )}
-              <span>{wedding.couple.hashtag}</span>
+              <span className="truncate">{wedding.couple.hashtag}</span>
             </button>
 
             {wedding.features.giftBoxEnabled ? (
               <button
                 type="button"
                 onClick={onOpenGift}
-                className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-hairline)] text-xs font-medium text-[var(--ink-primary)] hover:border-[var(--dark-forest)] hover:text-[var(--dark-forest)] transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 sm:px-4 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-hairline)] text-[11px] sm:text-xs font-medium text-[var(--ink-primary)] hover:border-[var(--dark-forest)] hover:text-[var(--dark-forest)] transition-colors cursor-pointer"
               >
-                <Gift className="w-3.5 h-3.5" strokeWidth={1.6} />
-                <span>{wedding.giftBox.ctaLabel}</span>
+                <Gift className="w-3.5 h-3.5 shrink-0" strokeWidth={1.6} />
+                <span className="truncate">{wedding.giftBox.ctaLabel}</span>
               </button>
             ) : null}
 
@@ -93,10 +93,10 @@ export function FooterKeepsake({
               <button
                 type="button"
                 onClick={onOpenShare}
-                className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-hairline)] text-xs font-medium text-[var(--ink-primary)] hover:border-[var(--dark-forest)] transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 sm:px-4 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-hairline)] text-[11px] sm:text-xs font-medium text-[var(--ink-primary)] hover:border-[var(--dark-forest)] transition-colors cursor-pointer"
               >
-                <QrCode className="w-3.5 h-3.5" strokeWidth={1.6} />
-                <span>Mã QR &amp; Chia Sẻ</span>
+                <QrCode className="w-3.5 h-3.5 shrink-0" strokeWidth={1.6} />
+                <span className="truncate">Mã QR &amp; Chia Sẻ</span>
               </button>
             ) : null}
 
@@ -105,10 +105,10 @@ export function FooterKeepsake({
                 type="button"
                 data-cinematic-control="true"
                 onClick={onRestartPresentation}
-                className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-hairline)] text-xs font-medium text-[var(--dark-forest)] hover:border-[var(--dark-forest)] transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 sm:px-4 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-hairline)] text-[11px] sm:text-xs font-medium text-[var(--dark-forest)] hover:border-[var(--dark-forest)] transition-colors cursor-pointer"
               >
-                <Play className="w-3.5 h-3.5" strokeWidth={1.6} />
-                <span>Trình Chiếu Tự Động</span>
+                <Play className="w-3.5 h-3.5 shrink-0" strokeWidth={1.6} />
+                <span className="truncate">Trình Chiếu Lại</span>
               </button>
             ) : null}
 
@@ -116,9 +116,9 @@ export function FooterKeepsake({
               <button
                 type="button"
                 onClick={onReplayEnvelope}
-                className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-hairline)] text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:border-[var(--dark-forest)] transition-colors cursor-pointer"
+                className="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-hairline)] text-[11px] sm:text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:border-[var(--dark-forest)] transition-colors cursor-pointer"
               >
-                <MailOpen className="w-3.5 h-3.5" strokeWidth={1.6} />
+                <MailOpen className="w-3.5 h-3.5 shrink-0" strokeWidth={1.6} />
                 <span>Mở Lại Phong Bì</span>
               </button>
             ) : null}
