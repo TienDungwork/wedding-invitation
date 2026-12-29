@@ -106,7 +106,7 @@ export function FormalInvitation({
                 </div>
 
                 <p className="font-editorial text-[15px] sm:text-[17px] leading-[1.85] text-[var(--ink-secondary)] max-w-xl mx-auto mt-4">
-                  Trân trọng báo tin lễ thành hôn của hai con chúng tôi:
+                  Trân trọng báo tin lễ thành hôn của chúng mình:
                 </p>
 
                 {/* Full Formal Names */}

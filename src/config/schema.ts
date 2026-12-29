@@ -126,6 +126,8 @@ export const GiftAccountSchema = z.object({
   branch: z.string().optional(),
   qrPayload: z.string().min(1),
   qrImageSrc: z.string().optional(),
+  /** Chưa có thông tin tài khoản: ẩn QR, số tài khoản và nút sao chép */
+  pending: z.boolean().optional(),
 });
 
 export const FaqItemSchema = z.object({

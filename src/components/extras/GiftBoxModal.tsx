@@ -133,7 +133,11 @@ export function GiftBoxModal({ wedding, open, onClose }: GiftBoxModalProps) {
               <div className="flex items-center gap-5 sm:gap-7">
                 {/* Left: QR Code */}
                 <div className="w-[132px] h-[132px] sm:w-[158px] sm:h-[158px] shrink-0 bg-white p-1.5 rounded-[4px] border border-[var(--border-hairline)]/60 shadow-xs flex items-center justify-center">
-                  {active.qrImageSrc ? (
+                  {active.pending ? (
+                    <p className="text-xs text-center text-[var(--ink-muted)]">
+                      Mã QR đang cập nhật
+                    </p>
+                  ) : active.qrImageSrc ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={active.qrImageSrc}
@@ -167,13 +171,14 @@ export function GiftBoxModal({ wedding, open, onClose }: GiftBoxModalProps) {
                   <button
                     type="button"
                     onClick={handleCopyNumber}
+                    disabled={active.pending}
                     title="Nhấn để sao chép số tài khoản"
                     className="group inline-flex items-center gap-2 text-left cursor-pointer"
                   >
                     <span className="font-editorial text-[16px] sm:text-[18px] tracking-[0.04em] tabular-nums text-[var(--ink-primary)] group-hover:text-[var(--accent-wax)] transition-colors">
                       {active.accountNumber}
                     </span>
-                    {copiedAcc ? (
+                    {active.pending ? null : copiedAcc ? (
                       <Check
                         className="w-3.5 h-3.5 text-[var(--state-success)] shrink-0"
                         strokeWidth={2}
@@ -186,9 +191,11 @@ export function GiftBoxModal({ wedding, open, onClose }: GiftBoxModalProps) {
                     )}
                   </button>
 
-                  <p className="font-editorial text-[15px] sm:text-[17px] text-[var(--ink-secondary)] mt-1">
-                    {active.bankName}
-                  </p>
+                  {active.pending ? null : (
+                    <p className="font-editorial text-[15px] sm:text-[17px] text-[var(--ink-secondary)] mt-1">
+                      {active.bankName}
+                    </p>
+                  )}
                 </div>
               </div>
             </div>
